@@ -269,6 +269,40 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 14px calc(var(--nav-h) + 
 .ri.link { background: rgba(255,255,255,0.15); }
 .builds { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .qfooter { margin-top: 24px; }
+
+/* ---------- Tutor ---------- */
+textarea, select { font: inherit; color: inherit; }
+.tutor-note { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.tutor-signin { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(124, 92, 255, 0.12); border: 1px solid rgba(124, 92, 255, 0.4); font-weight: 700; }
+.cp { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); margin-bottom: 12px; min-width: 0; }
+.cp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cp-prompt { margin: 0 0 10px; font-weight: 700; overflow-wrap: anywhere; }
+.cp textarea, .ask-box input, .ask-box select { display: block; width: 100%; max-width: 100%; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,0.25); }
+.cp textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+.ask-box input, .ask-box select { min-height: 44px; }
+.ask-box select { background: var(--bg2); }
+.cp .row, .ask-box .row { margin-top: 10px; }
+.tutor-hint { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 209, 102, 0.08); border: 1px solid rgba(255, 209, 102, 0.3); font-size: 15px; }
+.tutor-result { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--line); }
+.tutor-result.pass { border-color: rgba(52, 211, 153, 0.5); }
+.tutor-result.almost { border-color: rgba(255, 176, 32, 0.5); }
+.tutor-result.err { border-color: rgba(255, 93, 115, 0.5); }
+.tutor-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; }
+.tutor-next { margin-top: 8px; color: var(--muted); }
+.verdict { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 900; border: 1px solid var(--line2); background: rgba(255,255,255,0.08); color: var(--text); }
+.verdict.pass { background: rgba(52, 211, 153, 0.18); border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+.verdict.almost { background: rgba(255, 176, 32, 0.16); border-color: rgba(255, 176, 32, 0.55); color: #ffe08a; }
+.verdict.not_yet { background: rgba(255,255,255,0.08); color: var(--muted); }
+.tutor-when { font-size: 13px; color: var(--dim); }
+.earlier { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.earlier li { padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,0.18); border: 1px solid var(--line); min-width: 0; }
+.chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.bubble { max-width: 88%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.user { align-self: flex-end; background: rgba(124, 92, 255, 0.25); border: 1px solid rgba(124, 92, 255, 0.45); border-bottom-right-radius: 4px; }
+.bubble.tutor { align-self: flex-start; background: rgba(255,255,255,0.07); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.ask-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.ask-row input { flex: 1 1 200px; width: auto; }
+.tutor-progress { margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.3); font-weight: 700; }
 .done-banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.06)); border: 1px solid rgba(52, 211, 153, 0.45); font-weight: 800; margin-bottom: 14px; }
 .done-banner .big { font-size: 28px; }
 .undo-row { display: flex; justify-content: center; margin-top: 12px; flex-direction: column; align-items: center; gap: 4px; }
@@ -1424,16 +1458,27 @@ function viewQuest(num) {
   const tmpl = s.template ? `<h2>📝 Handoff note template</h2><pre class="template" id="tmplText">${esc(HANDOFF_TEMPLATE)}</pre>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-action="copy-template">📋 Copy template</button><button type="button" class="btn sm" data-action="download-template">⬇️ Download .md</button></div>` : "";
   const bossBlocked = bossBeaten(w.num);
+  const cps = CHECKPOINTS_BY_QUEST[s.num] || [];
+  const tutorOn = cps.length > 0 && Tutor.signedIn();
+  if (tutorOn) Tutor.ensureAnswers(s.num);
+  const tutorAll = tutorOn && Tutor.questPassed(s.num);
   let footer;
   if (d) {
     const after = nextMove();
     const nextBtn = after
       ? `<button type="button" class="btn ${after.type === "boss" ? "danger" : "primary"} xl" data-action="go" data-href="${after.href}">${after.type === "boss" ? `⚔️ Next move: fight ${esc(after.world.boss.name)}` : `Next move: Step ${after.step.num} ▶`}</button>`
       : `<button type="button" class="btn gold xl" data-action="go" data-href="#/map">🏆 All done! Back to map</button>`;
-    footer = `<div class="done-banner"><span class="big" aria-hidden="true">🎉</span><span>Quest complete · +${s.xp} XP earned<br><span class="small muted">${esc(niceDate(state.completedSteps[s.num]))}</span></span></div>
+    footer = `<div class="done-banner"><span class="big" aria-hidden="true">🎉</span><span>${tutorAll ? "All checkpoints passed · quest complete" : "Quest complete"} · +${s.xp} XP earned<br><span class="small muted">${esc(niceDate(state.completedSteps[s.num]))}</span></span></div>
       ${nextBtn}
       <div class="undo-row"><button type="button" class="btn ghost sm" data-action="undo" data-num="${s.num}" ${bossBlocked ? "disabled" : ""}>↩ Undo (misclick?)</button>
       ${bossBlocked ? `<span class="small muted">Boss ${w.num} is beaten, so undo the boss first.</span>` : ""}</div>`;
+  } else if (tutorAll) {
+    footer = `<div class="tutor-progress">🧑‍🏫 All checkpoints passed.</div>
+      <button type="button" class="btn primary xl" id="completeBtn" data-action="complete" data-num="${s.num}">✅ Complete quest · +${s.xp} XP</button>`;
+  } else if (tutorOn) {
+    const prog = Tutor.progress(s.num);
+    footer = `<div class="tutor-progress" id="tutorProgress-${s.num}">🧑‍🏫 ${prog ? `Checkpoints passed: ${prog.passed} of ${prog.total}. Pass them all and the quest completes itself (+${s.xp} XP).` : "Loading your checkpoints…"}</div>
+      <div class="undo-row"><button type="button" class="btn ghost sm" id="completeBtn" data-action="complete" data-num="${s.num}">Mark complete without tutor</button></div>`;
   } else {
     footer = `<button type="button" class="btn primary xl" id="completeBtn" data-action="complete" data-num="${s.num}">✅ Complete quest · +${s.xp} XP</button>
       <p class="small muted" style="text-align:center;margin:10px 0 0">Tap this when the “done when” check is true.</p>`;
@@ -1444,10 +1489,11 @@ function viewQuest(num) {
       <div class="chips"><span class="chip">STEP ${s.num}</span>${trackChip(s.track)}<span class="chip">⏱ ${esc(s.time)}</span><span class="chip xp">+${s.xp} XP</span></div>
       <h1 tabindex="-1">${esc(s.title)}</h1>
       ${isNext ? `<div class="next-flag">🎯 This is your next move. Just this one.</div>` : ""}
-      <h2>🧭 To-do <span class="count">${ticked} of ${s.do.length} ticked</span></h2>
+      <h2>🧭 Optional to-dos <span class="count">${ticked} of ${s.do.length} ticked</span></h2>
       <ul class="todos">${todos}</ul>
       <h2>✅ Done when</h2>
       <div class="done-when"><p>${fmt(s.doneWhen)}</p></div>
+      ${cps.length ? Tutor.sectionHtml(s.num) : ""}
       ${res}${tmpl}
       <div class="builds"><span aria-hidden="true">${w.boss.emoji}</span><span>Builds toward Boss ${w.num}: ${esc(w.boss.name)}</span></div>
       <div class="qfooter">${footer}</div>
@@ -1647,7 +1693,10 @@ function render() {
   const key = r.name + "/" + (r.arg || "");
   const routeChanged = key !== lastRouteKey;
   lastRouteKey = key;
-  const activeId = !routeChanged && document.activeElement && document.activeElement.id;
+  const activeEl = !routeChanged ? document.activeElement : null;
+  const activeId = activeEl && activeEl.id;
+  let selStart = null, selEnd = null, taScroll = 0;
+  try { if (activeEl && /^(TEXTAREA|INPUT)$/.test(activeEl.tagName) && typeof activeEl.selectionStart === "number") { selStart = activeEl.selectionStart; selEnd = activeEl.selectionEnd; taScroll = activeEl.scrollTop; } } catch (e) { /* type without selection */ }
   let html;
   switch (r.name) {
     case "map": html = viewMap(); break;
@@ -1672,7 +1721,13 @@ function render() {
     document.title = (h ? h.textContent.trim() + " · " : "") + "Amjad's Quest";
   } else {
     main.querySelectorAll(".screen").forEach(s => { s.style.animation = "none"; });
-    if (activeId) { const el = document.getElementById(activeId); if (el) el.focus({ preventScroll: true }); }
+    if (activeId) {
+      const el = document.getElementById(activeId);
+      if (el && !el.disabled) {
+        el.focus({ preventScroll: true });
+        if (selStart !== null) { try { el.setSelectionRange(selStart, selEnd); el.scrollTop = taScroll; } catch (e) { /* not a text field */ } }
+      }
+    }
   }
   updateNavDots();
 }
@@ -1967,6 +2022,8 @@ const Sync = (() => {
   let client = null, user = null, status = "off", libState = "idle";
   let lastRemoteAt = null, pushTimer = null, retryTimer = null, retryDelay = 5000, lastPull = 0;
   let chain = Promise.resolve();
+  const authListeners = [];
+  const notifyAuth = () => authListeners.forEach(fn => { try { fn(user); } catch (e) { /* listener error */ } });
   const signedIn = () => !!(client && user);
   const enqueue = fn => (chain = chain.then(fn, fn));
 
@@ -2028,6 +2085,7 @@ const Sync = (() => {
       if (lsGet(SUPABASE_SESSION_KEY)) status = "pending";
       cleanAuthHash();
       paint();
+      setTimeout(notifyAuth, 0);
       return;
     }
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -2044,16 +2102,19 @@ const Sync = (() => {
           cleanAuthHash();
           if (event === "SIGNED_IN") toast({ kind: "info", icon: "☁️", title: "Signed in", sub: "Syncing your progress…" });
           pull(true);
+          notifyAuth();
         }, 0);
       } else if (!next && prevId) {
         lastRemoteAt = null;
         setStatus("off");
+        setTimeout(notifyAuth, 0);
       }
       paint();
     });
     try { await client.auth.getSession(); } catch (e) { /* handled by auth state */ }
     cleanAuthHash();
     paint();
+    if (!user) setTimeout(notifyAuth, 0); // the tutor stops showing "Connecting…"
   }
 
   function pull(force) {
@@ -2165,7 +2226,9 @@ const Sync = (() => {
     if (!client) return;
     clearTimeout(pushTimer); clearTimeout(retryTimer);
     try { await client.auth.signOut(); } catch (e) { /* local session is cleared anyway */ }
+    const had = !!user;
     user = null; lastRemoteAt = null;
+    if (had) setTimeout(notifyAuth, 0);
     lsSet(K_PENDING, null); lsSet(K_SYNCED, null);
     setStatus("off");
     toast({ kind: "info", icon: "👋", title: "Signed out", sub: "Your progress stays saved on this device." });
@@ -2183,7 +2246,314 @@ const Sync = (() => {
     init, changed, panelHtml, sendLink, signOut,
     syncNow: () => { if (signedIn()) { lastPull = Date.now(); enqueue(() => run("pull")); } },
     retry: () => { libState = "idle"; start(); },
+    // Small helpers for the tutor. They don't change how sync works.
+    isSignedIn: signedIn,
+    getClient: () => client,
+    getUserId: () => (user ? user.id : null),
+    authPending: () => !client && libState !== "failed" && !!lsGet(SUPABASE_SESSION_KEY),
+    onAuthChange: fn => { authListeners.push(fn); },
   };
+})();
+
+// =====================================================================
+// AI TUTOR. Checkpoints per quest, checked by the `coach` Edge Function (Gemini).
+// The browser never sees the Gemini key; the function looks up the rubric itself.
+// =====================================================================
+const TUTOR_QUESTIONS = {"version":1,"title":"Amjad's Quest: tutor checkpoints","about":"Checkpoints for the in-app AI tutor. quest_id matches the step num in index.html (WORLDS[].steps[].num). kind is 'knowledge' (there is a right answer), 'hands_on' (he did something and reports or pastes it), or 'reflective' (personal; the rubric only checks that the answer is specific). example_answer is a passing example, used by the tutor as a reference. It is never shown to Amjad before he passes.","quests":[{"quest_id":"1.1","quest_title":"Clear your back burner","world":"Base Camp","kind":"reflective","checkpoints":[{"id":"1.1-c1","kind":"reflective","prompt":"List the open tasks and projects you have going right now. Next to each one, mark it: finish, park, or drop.","rubric":["Lists at least two specific tasks or projects, by name (not just 'stuff' or 'projects').","Each item has a mark: finish, park, or drop.","At most two items are marked as active or finish."],"hint":"Start with whatever is on your mind a lot. Write each one on its own line, then add finish, park, or drop.","example_answer":"1. IAM job search: finish\n2. FDE labs: finish\n3. Amazon Ergo setup: park (blocked by AWS)\n4. YouTube channel ideas: park\n5. Old homelab rebuild: drop"},{"id":"1.1-c2","kind":"reflective","prompt":"Which one or two things stay active? Why those, and what will you do with the rest?","rubric":["Names one or two specific active items.","Gives a reason for choosing them (for example, Dad's goal of an IAM job within about 3 months).","Says what happens to the parked or dropped items, such as where the list is kept or when to look at it again."],"hint":"Think about Dad's main goal. Which items move you toward it directly?","example_answer":"The IAM job search and the FDE labs stay active, because Dad wants me in an IAM or Entra job within about 3 months. Everything else is parked in one note that I'll review at the end of the month."}]},{"quest_id":"1.2","quest_title":"Rewrite your resume headline","world":"Base Camp","kind":"hands_on","checkpoints":[{"id":"1.2-c1","kind":"hands_on","prompt":"Paste your new resume headline and the pitch line under it. Also tell me where you updated it: resume, LinkedIn, or both.","rubric":["The headline names your identity focus, such as IAM, Identity & Access, or Entra, and mentions AI tools or building.","The pitch line includes at least two of: US citizen, strong communicator or presenter, 4–5 years in tech support and networking.","The headline is short, about 15 words or fewer.","Says whether the resume, LinkedIn, or both now show the new wording."],"hint":"The roadmap suggests something like \"Identity & Access Admin building AI tools\". Put your pitch on the line right under it.","example_answer":"Headline: Identity & Access Admin building AI tools\nPitch: US citizen, strong communicator and presenter, 4–5 years in tech support and networking.\nUpdated on both my resume and LinkedIn."}]},{"quest_id":"1.3","quest_title":"Pick one AI tool for career planning","world":"Base Camp","kind":"reflective","checkpoints":[{"id":"1.3-c1","kind":"reflective","prompt":"Which AI tool did you pick as your career planner, and why? Which tool's daily updates did you turn off? (Turning off updates is enough. Don't delete the tool.)","rubric":["Names one specific tool as the career planner.","Gives a reason for picking it.","Names the other tool and says its daily updates are turned off, or explains why that doesn't apply."],"hint":"Pick the one you actually open when you plan your week. Then name the other one and say what you changed in its settings.","example_answer":"I picked Grok Bot as my career planner because it already keeps my roadmap and tracks my progress. I turned off the daily updates on the other tool but kept my account."}]},{"quest_id":"1.4","quest_title":"Set up your weekly job-application habit","world":"Base Camp","kind":"hands_on","checkpoints":[{"id":"1.4-c1","kind":"hands_on","prompt":"Describe your application tracker. Where is it (a spreadsheet, a note, an app)? What columns does it have? Which companies are at the top?","rubric":["Says where the tracker lives.","Includes the columns company, role, date applied and status (extra columns are fine).","Lists TCS, Wipro, Infosys and Cognizant at the top."],"hint":"You can paste the header row of your tracker, then list the first four companies.","example_answer":"It's a Google Sheet. Columns: Company | Role | Date applied | Status | Notes. The top rows are TCS, Wipro, Infosys and Cognizant."},{"id":"1.4-c2","kind":"reflective","prompt":"On which days and at what time will you apply each week? How many applications per session are you aiming for?","rubric":["Names specific days or a schedule.","Gives a time or a length for each session.","Gives a number of applications per session or per week."],"hint":"The roadmap's weekly rhythm uses Mon, Wed and Fri for applications, about 30 minutes each.","example_answer":"Monday, Wednesday and Friday evenings, 30 minutes each. I'll aim for 2 applications per session, so about 6 a week."}]},{"quest_id":"2.1","quest_title":"Learn MCP basics and terminology","world":"The Protocol Plains","kind":"knowledge","checkpoints":[{"id":"2.1-c1","kind":"knowledge","prompt":"In your own words, in two sentences: what is MCP, and what problem does it solve?","rubric":["Says MCP (Model Context Protocol) is a standard or open protocol for connecting AI apps to outside systems.","Mentions what it connects to: tools, data sources or workflows.","Explains the problem: without a standard, every AI app needs its own custom integration for every tool.","Is about two sentences and in his own words."],"hint":"The intro page compares MCP to a USB-C port for AI applications. Why is one standard plug useful?","example_answer":"MCP is an open standard that lets AI applications like Claude connect to outside tools and data, such as files, databases or calendars. It solves the problem of building a separate custom connection for every AI app and every tool, because one standard works everywhere."},{"id":"2.1-c2","kind":"knowledge","prompt":"Explain each of these in one sentence: host, client, server.","rubric":["Host: the AI application (for example Claude Desktop or VS Code) that coordinates and manages one or more MCP clients.","Client: a part inside the host that keeps a dedicated connection to one MCP server.","Server: a program that provides tools, data or prompts (context) to clients, and can run locally or remotely."],"hint":"Picture the AI app as a building (host). Inside it, each phone line (client) goes to one outside service (server).","example_answer":"Host: the AI application, like Claude Desktop, that manages the connections. Client: a component inside the host that keeps a connection to one MCP server. Server: a program that gives the client tools or data, running on my laptop or remotely."},{"id":"2.1-c3","kind":"knowledge","prompt":"Explain each of these in one sentence, with a small example: tool, resource, prompt.","rubric":["Tool: an action the AI model can choose to run, such as search files, query a database or send a message.","Resource: data the application provides as context, such as a file's contents or a database record.","Prompt: a reusable prompt template, often picked by the user, such as a 'summarize this document' template.","Gives an example for at least two of the three."],"hint":"Think about who decides to use each one: the model picks tools, the app supplies resources, and the user often picks prompts.","example_answer":"Tool: something the model can run, like 'list files in a folder'. Resource: data given to the model as context, like the contents of notes.md. Prompt: a ready-made template the user selects, like 'write a handoff note for this task'."}]},{"quest_id":"2.2","quest_title":"Write a handoff doc at the end of every task","world":"The Protocol Plains","kind":"hands_on","checkpoints":[{"id":"2.2-c1","kind":"hands_on","prompt":"Paste a handoff note you wrote for a real task. Use the template: what got done, what's next, and where things are.","rubric":["Has a 'What got done' part that names a real task and what was finished.","Has a 'What's next' part with at least one concrete next step.","Has a 'Where things are' part with a file path, folder or link.","Is short and clear enough that you could pick the task up again a week later."],"hint":"Copy the handoff template from this quest, fill it in for your last task, and paste it here.","example_answer":"# Handoff: Set up phone + laptop sync\n## What got done\n- Added cloud sync to the quest game and published it on GitHub Pages.\n## What's next\n- Test the magic-link sign-in on my phone.\n## Where things are\n- Files: C:\\Users\\Amjad\\amjads-quest\\index.html\n- Links: https://amjad-khan-cyber.github.io/amjads-quest/"},{"id":"2.2-c2","kind":"reflective","prompt":"Where will you keep your handoff notes, and when will you write them?","rubric":["Names one folder or place where the notes will be kept.","The folder is one single place, not spread across several apps or notes.","Says when a note gets written, for example at the end of every task or every Sunday."],"hint":"One folder is the goal, so you never have to search for the last note.","example_answer":"I'll keep them in C:\\Users\\Amjad\\second-brain\\handoffs. I'll write one at the end of every task, plus a weekly note on Sunday."}]},{"quest_id":"2.3","quest_title":"Set up Gmail dot and plus addresses with filters","world":"The Protocol Plains","kind":"knowledge","checkpoints":[{"id":"2.3-c1","kind":"knowledge","prompt":"Your Gmail is amjad@example.com. Give one dot version and one plus version of it. Do both still arrive in the same inbox? Why?","rubric":["Gives a dot version, such as am.jad@example.com or amj.ad@example.com.","Gives a plus version, such as amjad+jobs@example.com.","Says yes, both arrive in the same inbox.","Explains that Gmail ignores dots in the username and ignores everything after the + sign."],"hint":"Gmail treats a.b@ and ab@ as the same address. Anything after a + is a tag that Gmail ignores when delivering.","example_answer":"Dot version: am.jad@example.com. Plus version: amjad+jobs@example.com. Yes, both land in the same inbox, because Gmail ignores dots in the username and ignores the + and everything after it."},{"id":"2.3-c2","kind":"hands_on","prompt":"Describe the Gmail filter you created. Which address version is in the To: field, and what label or action does the filter apply? You can paste a screenshot description or the filter settings.","rubric":["Names a specific address version used in the To: field (a dot or plus version).","Names the label or action, such as Jobs or Newsletters, or skip the inbox.","Says the filter was created, or describes the steps taken to create it."],"hint":"In Gmail, open search options, put your address version in To:, click Create filter, then tick Apply the label.","example_answer":"Filter: To: amjad+jobs@example.com, action: apply the label Jobs. I created it from Gmail search options > Create filter."}]},{"quest_id":"3.1","quest_title":"Read the SC-300 skills outline","world":"The Certification Citadel","kind":"knowledge","checkpoints":[{"id":"3.1-c1","kind":"knowledge","prompt":"List the four skill areas of the SC-300 exam (skills measured as of October 28, 2026).","rubric":["Implement and manage user identities.","Implement authentication and access management.","Plan and implement workload identities.","Plan and automate identity governance.","Wording can be close, but all four areas must be there."],"hint":"Look at 'Skills at a glance' in the study guide. Each area is worth about 20–30% of the exam.","example_answer":"1. Implement and manage user identities\n2. Implement authentication and access management\n3. Plan and implement workload identities\n4. Plan and automate identity governance"},{"id":"3.1-c2","kind":"reflective","prompt":"Which of the four areas do you already know from your IAM work (AD and Entra), and which do you need to study most? Give a short reason for each.","rubric":["Names at least one area he already knows, with a reason tied to his work.","Names at least one area he needs to study most, with a reason.","Uses the real exam area names."],"hint":"Think about what you do every week at work. Which exam topics sound familiar, and which sound new?","example_answer":"I already know 'Implement and manage user identities' because I manage users and groups in AD and Entra every day. I need to study 'Plan and implement workload identities' most, because I haven't worked much with managed identities or app registrations."}]},{"quest_id":"3.2","quest_title":"Start the Microsoft Learn SC-300 path","world":"The Certification Citadel","kind":"knowledge","checkpoints":[{"id":"3.2-c1","kind":"knowledge","prompt":"From the Microsoft Learn path, explain in your own words the difference between a Microsoft Entra user, a group, and a guest (external) user. When would you use each?","rubric":["User: an identity for a person in your tenant, such as an employee, used to sign in and get access.","Group: a collection of users (or devices) so you can give access to many people at once.","Guest or external user: someone from outside your organization, invited to your tenant, with limited access by default.","Gives a 'when to use' for at least one of them."],"hint":"Think of a new employee, a department that all needs the same app, and a contractor from another company.","example_answer":"A user is one person's account in our tenant, like a new employee. A group holds many users so I can give a whole team access to an app in one step. A guest is someone from outside, like a vendor, who I invite into our tenant with limited access."},{"id":"3.2-c2","kind":"reflective","prompt":"Which modules of the path have you finished so far? Pick one thing you learned that was new to you, and explain it in two or three sentences.","rubric":["Says which modules are finished, or how far along he is (all four modules complete is the quest's done-when).","Names one specific topic that was new.","Explains that topic in his own words."],"hint":"If nothing felt new, pick the topic you'd find hardest to explain to a beginner and explain it.","example_answer":"I finished modules 1 and 2 of 4. New to me: administrative units. They let you limit an admin's role to part of the tenant, like only the users in one department, instead of the whole tenant."}]},{"quest_id":"3.3","quest_title":"Watch John Savill's SC-300 Study Cram","world":"The Certification Citadel","kind":"reflective","checkpoints":[{"id":"3.3-c1","kind":"reflective","prompt":"List two or three topics from the Study Cram that were new to you or that you want to review. For one of them, write what you remember about it.","rubric":["Lists at least two specific topics (for example Conditional Access, PIM, access reviews, managed identities).","Explains one of them in his own words, even briefly.","Says roughly how much of the video he has watched, if not all of it."],"hint":"Pause the video when something is new and jot it down. Those notes are your answer.","example_answer":"Topics to review: Privileged Identity Management (PIM), access reviews, and managed identities. PIM lets admins get a role only when they need it (eligible), for a limited time, sometimes with approval. I watched about 2 of the 3 hours."}]},{"quest_id":"3.4","quest_title":"Try OpenCode and switch models mid-session","world":"The Certification Citadel","kind":"hands_on","checkpoints":[{"id":"3.4-c1","kind":"hands_on","prompt":"Which command in OpenCode lets you pick or switch models? Paste or describe what you saw: the first model, the question you asked, the second model, and how the two answers were different.","rubric":["Names /models as the command to pick or switch models.","Names two different models used in the same session.","Describes the question asked.","Notes at least one difference between the two answers (length, detail, speed or style)."],"hint":"Type /models in OpenCode. Ask something small like 'Explain what a service principal is in two sentences.'","example_answer":"The command is /models. First model: model A. I asked 'Explain what a service principal is in two sentences.' Then I switched with /models to model B and asked the same thing. Model A gave a short plain answer; model B added an example with an app registration."}]},{"quest_id":"3.5","quest_title":"Follow Matt Palmer","world":"The Certification Citadel","kind":"reflective","checkpoints":[{"id":"3.5-c1","kind":"reflective","prompt":"Did you subscribe on YouTube and connect on LinkedIn? Name one video or post of his you watched or read, and one idea from it you could use.","rubric":["Says whether he follows on YouTube, LinkedIn, or both.","Names one specific video or post, or describes its topic.","Names one idea he could use for his FDE labs or job search."],"hint":"One sentence per question is enough. Be specific about the idea.","example_answer":"I subscribed on YouTube and sent a LinkedIn connection request. I watched a video about building apps with AI coding agents. One idea: write a clear spec file before asking the AI to code, which is what I'm doing with this tutor."}]},{"quest_id":"4.1","quest_title":"Test yourself on SC-300","world":"The Interview Arena","kind":"knowledge","checkpoints":[{"id":"4.1-c1","kind":"reflective","prompt":"What score did you get on your SC-300 practice assessment? Which exam areas did you miss the most questions in?","rubric":["Gives a score or percentage.","Names at least one specific exam area or topic where he missed questions.","If he hasn't taken it yet, says so and gives a plan for when he will."],"hint":"The practice assessment is linked from the SC-300 study guide. Dad's rule: testing is about 70% of the effort.","example_answer":"I scored 68%. I missed the most in workload identities (app registrations and managed identities) and in identity governance (PIM)."},{"id":"4.1-c2","kind":"knowledge","prompt":"Pick one question you got wrong. What did you answer, what was the right answer, and why was yours wrong?","rubric":["Describes the question or its topic.","Says what he answered and what the correct answer was.","Explains why the correct answer is right, in his own words.","Says how he'll remember it or what he'll review."],"hint":"Don't paste exam dumps. Just describe the topic and the mix-up in your own words.","example_answer":"The question was about letting an Azure VM access Key Vault without storing a password. I picked a service principal with a client secret. The right answer was a managed identity, because Azure manages the credentials for you, so there's no secret to store or rotate. I'll remember: Azure resource to Azure resource = managed identity."}]},{"quest_id":"4.2","quest_title":"Browse Grok Bot templates","world":"The Interview Arena","kind":"reflective","checkpoints":[{"id":"4.2-c1","kind":"reflective","prompt":"Which bot template did you pick? How would it help with your job applications or your FDE labs?","rubric":["Names one specific template.","Explains how it helps with job applications or FDE labs.","Says what he would use it for first."],"hint":"Look for a template that saves you time on a weekly task, like tracking applications or studying.","example_answer":"I picked a job-search template. It can track my applications and remind me to follow up. First I'd use it to check my tracker every Monday."}]},{"quest_id":"4.3","quest_title":"Set up a shared second brain folder","world":"The Interview Arena","kind":"hands_on","checkpoints":[{"id":"4.3-c1","kind":"hands_on","prompt":"Where is your second brain folder, and what notes are in it? List at least three files.","rubric":["Gives the folder path or location.","Lists at least three notes or files by name.","Includes handoff notes or MCP notes, as the quest asks."],"hint":"In PowerShell, `Get-ChildItem` in the folder lists the files. You can paste that output.","example_answer":"Folder: C:\\Users\\Amjad\\second-brain\n- handoff-sync.md\n- mcp-notes.md\n- sc300-review-topics.md"}]},{"quest_id":"4.4","quest_title":"Practice IAM interviews","world":"The Interview Arena","kind":"knowledge","checkpoints":[{"id":"4.4-c1","kind":"knowledge","prompt":"Interview question: a user says they can't sign in to Microsoft 365, and MFA keeps failing. Walk me through how you would troubleshoot it.","rubric":["Starts by gathering facts: the exact error, which device or app, and whether it worked before.","Checks the account: enabled or blocked, licensed, and password or lockout state.","Checks the sign-in logs in the Microsoft Entra admin center for the failure reason and Conditional Access result.","Checks MFA methods: registered methods, lost or new phone, and options like a Temporary Access Pass.","Ends with fixing the cause and confirming the user can sign in."],"hint":"Think like a help desk to IAM escalation: ask, check the account, check the logs, check MFA, fix, confirm.","example_answer":"First I'd ask for the exact error and whether they changed phones. I'd check that the account is enabled and licensed. Then I'd open the Entra sign-in logs to see the failure code and whether a Conditional Access policy blocked it. I'd check their registered MFA methods; if they got a new phone, I'd reset their methods or give a Temporary Access Pass so they can register again. Finally I'd have them sign in while I watch to confirm it works."},{"id":"4.4-c2","kind":"reflective","prompt":"Write one of your three interview stories using STAR: Situation, Task, Action, Result. Keep it general: no employer names, customer names or confidential details.","rubric":["Has a Situation: what was going on.","Has a Task: what you were responsible for.","Has an Action: what you did, with at least one specific step.","Has a Result: what changed or improved.","Contains no employer, customer or other confidential details."],"hint":"Pick a real problem you solved with AD, Entra, access or onboarding. Two or three sentences per letter is plenty.","example_answer":"Situation: New starters were waiting days for access to the apps they needed. Task: I was asked to speed up account and access setup. Action: I created a standard set of groups for each role and a checklist for onboarding, and used group-based access so one step gave the right apps. Result: New starters had access on day one, and access requests dropped."}]}]};
+const CHECKPOINTS_BY_QUEST = Object.fromEntries(TUTOR_QUESTIONS.quests.map(q => [q.quest_id, q.checkpoints]));
+const CHECKPOINT_BY_ID = {};
+TUTOR_QUESTIONS.quests.forEach(q => q.checkpoints.forEach(cp => { CHECKPOINT_BY_ID[cp.id] = Object.assign({ quest_id: q.quest_id }, cp); }));
+const COACH_URL = SUPABASE_URL + "/functions/v1/coach";
+
+/* TUTOR-PURE-START: plain functions, no outside references (unit-tested by test-tutor.html) */
+const COACH_MESSAGES = {
+  sign_in_required: "Sign in under More to use the tutor.",
+  tutor_busy: "The free tutor is busy or hit today's free limit. Try again in a minute, or tomorrow.",
+  tutor_not_configured: "The tutor isn't set up yet.",
+  generic: "The tutor couldn't answer just now. Try again.",
+};
+// Friendly message for a coach error (HTTP status + error code from the function).
+function mapCoachError(status, code, retryAfterMinutes) {
+  if (code === "rate_limited") {
+    const n = Math.max(1, Math.round(Number(retryAfterMinutes)) || 60);
+    return `You've used your 30 tutor checks for this hour. Try again in about ${n} minute${n === 1 ? "" : "s"}.`;
+  }
+  if (code === "sign_in_required" || (!code && status === 401)) return COACH_MESSAGES.sign_in_required;
+  if (code === "tutor_busy" || (!code && status === 429)) return COACH_MESSAGES.tutor_busy;
+  if (code === "tutor_not_configured" || (!code && status === 503)) return COACH_MESSAGES.tutor_not_configured;
+  return COACH_MESSAGES.generic;
+}
+// Newest answer row per checkpoint id: { "2.1-c1": row, ... }.
+function latestByCheckpoint(answers) {
+  const out = {};
+  (Array.isArray(answers) ? answers : []).forEach(a => {
+    if (!a || !a.checkpoint_id) return;
+    const cur = out[a.checkpoint_id];
+    if (!cur || (Date.parse(a.created_at) || 0) > (Date.parse(cur.created_at) || 0)) out[a.checkpoint_id] = a;
+  });
+  return out;
+}
+// True only when every checkpoint of the quest has at least one saved "pass".
+function questPassedByTutor(questId, answers, checkpointsByQuest) {
+  const cps = (checkpointsByQuest && checkpointsByQuest[questId]) || [];
+  if (!cps.length) return false;
+  const rows = Array.isArray(answers) ? answers : [];
+  return cps.every(cp => rows.some(a => a && a.checkpoint_id === cp.id && a.verdict === "pass"));
+}
+/* TUTOR-PURE-END */
+
+const Tutor = (() => {
+  const VERDICT_UI = { pass: ["✅", "Pass"], almost: ["🟡", "Almost"], not_yet: ["🔁", "Not yet"] };
+  let gen = 0;                 // bumps on sign-in/out so stale replies are ignored
+  let answers = {}, loading = {}, loadErr = {}, localRows = {};
+  let checking = {}, results = {}, chats = {}, chatBusy = {}, chatErr = {};
+  const drafts = {};           // element id → typed-but-not-sent text (survives re-renders)
+  const hints = {}, earlierOpen = {}, chatCp = {};
+
+  const mock = () => window.__mockTutor || (window.__mockCoach ? { coach: window.__mockCoach } : null);
+  function signedIn() {
+    const m = mock();
+    if (m && typeof m.signedIn === "boolean") return m.signedIn;
+    return Sync.isSignedIn();
+  }
+  const onQuest = num => { const r = parseRoute(); return r.name === "quest" && r.arg === num; };
+  const rerender = num => { if ((num === undefined ? parseRoute().name === "quest" : onQuest(num)) && !bossFighting) render(); };
+  const newestFirst = rows => rows.slice().sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+  const when = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+  const badge = v => { const u = VERDICT_UI[v] || VERDICT_UI.not_yet; return `<span class="verdict ${VERDICT_UI[v] ? v : "not_yet"}">${u[0]} ${u[1]}</span>`; };
+
+  function reset() {
+    gen++;
+    answers = {}; loading = {}; loadErr = {}; localRows = {};
+    checking = {}; results = {}; chats = {}; chatBusy = {}; chatErr = {};
+  }
+
+  // ---------- Past answers ----------
+  async function fetchAnswers(num) {
+    const m = mock();
+    if (m && m.answers) return (await m.answers(num)) || [];
+    const c = Sync.getClient();
+    if (!c || !Sync.isSignedIn()) throw new Error("signed out");
+    const { data, error } = await c.from("quest_answers")
+      .select("id, checkpoint_id, answer, verdict, feedback, created_at")
+      .eq("quest_id", num).order("created_at", { ascending: false }).limit(300);
+    if (error) throw error;
+    return data || [];
+  }
+  function ensureAnswers(num) {
+    if (answers[num] || loading[num] || loadErr[num] || !signedIn()) return;
+    loading[num] = true;
+    const myGen = gen;
+    Promise.resolve().then(() => fetchAnswers(num)).then(rows => {
+      if (myGen !== gen) return;
+      const seen = new Set(rows.map(r => String(r.id)));
+      answers[num] = newestFirst(rows.concat((localRows[num] || []).filter(r => !seen.has(String(r.id)))));
+    }, () => { if (myGen === gen) loadErr[num] = true; })
+      .finally(() => { if (myGen !== gen) return; loading[num] = false; rerender(num); });
+  }
+  function reload(num) { loadErr[num] = false; ensureAnswers(num); rerender(num); }
+  function progress(num) {
+    const rows = answers[num];
+    if (!rows) return null;
+    const cps = CHECKPOINTS_BY_QUEST[num] || [];
+    return { passed: cps.filter(cp => rows.some(a => a.checkpoint_id === cp.id && a.verdict === "pass")).length, total: cps.length };
+  }
+  const questPassed = num => !!answers[num] && questPassedByTutor(num, answers[num], CHECKPOINTS_BY_QUEST);
+
+  // ---------- Calling the function ----------
+  async function callCoach(body) {
+    const m = mock();
+    if (m && m.coach) {
+      let res;
+      try { res = (await m.coach(JSON.parse(JSON.stringify(body)))) || {}; } catch (e) { return { ok: false, status: 0, data: {} }; }
+      const status = res.status || (res.error ? 400 : 200);
+      return { ok: !res.error && status < 300, status, data: res };
+    }
+    const c = Sync.getClient();
+    let token = null;
+    try { if (c) { const { data } = await c.auth.getSession(); token = data && data.session && data.session.access_token; } } catch (e) { /* treated as signed out */ }
+    if (!token) return { ok: false, status: 401, data: { error: "sign_in_required" } };
+    try {
+      const r = await fetch(COACH_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + token },
+        body: JSON.stringify(body),
+      });
+      let data = {};
+      try { data = (await r.json()) || {}; } catch (e) { /* not JSON */ }
+      return { ok: r.ok && !data.error, status: r.status, data };
+    } catch (e) {
+      return { ok: false, status: 0, data: {} };
+    }
+  }
+  const errorFrom = res => ({ error: mapCoachError(res.status, res.data && res.data.error, res.data && res.data.retry_after_minutes), code: (res.data && res.data.error) || (res.status === 401 ? "sign_in_required" : "") });
+
+  // ---------- Check an answer ----------
+  async function check(cpId) {
+    const cp = CHECKPOINT_BY_ID[cpId];
+    if (!cp || checking[cpId]) return;
+    const num = cp.quest_id;
+    if (!signedIn()) { toast({ kind: "info", icon: "🔑", title: "Sign in under More to use the tutor" }); return; }
+    const taId = "cpa-" + cpId, el = document.getElementById(taId);
+    const answer = ((el ? el.value : drafts[taId]) || "").trim();
+    if (!answer) { toast({ kind: "info", icon: "✍️", title: "Write your answer first" }); if (el) el.focus(); return; }
+    checking[cpId] = true; results[cpId] = null;
+    rerender(num);
+    const myGen = gen;
+    const res = await callCoach({ mode: "check", quest_id: num, checkpoint_id: cpId, answer: answer.slice(0, 4000) });
+    if (myGen !== gen) return;
+    checking[cpId] = false;
+    const d = res.data || {};
+    if (!res.ok || !VERDICT_UI[d.verdict]) {
+      results[cpId] = res.ok ? { error: mapCoachError(502, "tutor_bad_response") } : errorFrom(res);
+      rerender(num);
+      return;
+    }
+    const saved = d.saved !== false;
+    const r = { verdict: d.verdict, feedback: String(d.feedback || ""), next_hint: String(d.next_hint || ""), saved, at: d.created_at || nowIso() };
+    results[cpId] = r;
+    if (saved) {
+      const row = { id: d.id != null ? d.id : "local-" + Date.now(), checkpoint_id: cpId, answer, verdict: r.verdict, feedback: r.feedback, created_at: r.at };
+      (localRows[num] = localRows[num] || []).push(row);
+      if (answers[num]) answers[num].unshift(row);
+    }
+    if (r.verdict === "pass") Sound.play("check");
+    if (r.verdict === "pass" && saved && maybeComplete(num, cpId)) return;
+    rerender(num);
+  }
+
+  // Signed in + every checkpoint passed → complete the quest like completeStep does.
+  function maybeComplete(num, cpId) {
+    const s = STEP_BY_NUM[num];
+    if (!s || stepDone(num) || !signedIn() || !worldUnlocked(s.world) || !questPassed(num)) return false;
+    completeStep(num, document.getElementById("cpbtn-" + cpId));
+    toast({ kind: "info", icon: "🧑‍🏫", title: "All checkpoints passed · quest complete", sub: `+${s.xp} XP` });
+    return true;
+  }
+
+  // ---------- Ask the tutor ----------
+  function selectedCp(num) {
+    const cps = CHECKPOINTS_BY_QUEST[num] || [];
+    if (chatCp[num] && cps.some(c => c.id === chatCp[num])) return chatCp[num];
+    const rows = answers[num] || [];
+    const open = cps.find(cp => !rows.some(a => a.checkpoint_id === cp.id && a.verdict === "pass"));
+    return (open || cps[0] || {}).id || null;
+  }
+  async function ask(num) {
+    if (chatBusy[num] || !CHECKPOINTS_BY_QUEST[num]) return;
+    if (!signedIn()) { toast({ kind: "info", icon: "🔑", title: "Sign in under More to use the tutor" }); return; }
+    const id = "ask-" + num, el = document.getElementById(id);
+    const question = ((el ? el.value : drafts[id]) || "").trim().slice(0, 1000);
+    if (!question) { toast({ kind: "info", icon: "💬", title: "Type a question first" }); if (el) el.focus(); return; }
+    const chat = chats[num] || (chats[num] = []);
+    const history = chat.slice(-10).map(m => ({ role: m.role, text: m.text.slice(0, 2000) }));
+    const cpId = selectedCp(num);
+    chat.push({ role: "user", text: question });
+    drafts[id] = ""; chatBusy[num] = true; chatErr[num] = null;
+    rerender(num);
+    const myGen = gen;
+    const body = { mode: "ask", quest_id: num, history, question };
+    if (cpId) body.checkpoint_id = cpId;
+    const res = await callCoach(body);
+    if (myGen !== gen) return;
+    chatBusy[num] = false;
+    const reply = res.ok && typeof res.data.reply === "string" ? res.data.reply.trim() : "";
+    if (!reply) {
+      chat.pop();                                   // take the question back so he can resend it
+      if (!drafts[id]) drafts[id] = question;
+      chatErr[num] = res.ok ? mapCoachError(502, "tutor_bad_response") : errorFrom(res).error;
+    } else {
+      chat.push({ role: "tutor", text: reply });
+    }
+    rerender(num);
+  }
+
+  // ---------- HTML ----------
+  function resultBlock(r, label) {
+    return `<div class="tutor-result ${r.verdict}" role="status"><div class="cp-head">${badge(r.verdict)}<span class="tutor-when">${esc(label)}</span></div>
+      ${r.feedback ? `<p class="tutor-text">${esc(r.feedback)}</p>` : ""}
+      ${r.next_hint ? `<p class="tutor-text tutor-next">💡 ${esc(r.next_hint)}</p>` : ""}</div>`;
+  }
+  function checkpointHtml(cp, i, total, on, rows) {
+    const id = cp.id, taId = "cpa-" + id, busy = !!checking[id], res = results[id];
+    const mine = rows.filter(a => a.checkpoint_id === id);
+    const passed = mine.some(a => a.verdict === "pass");
+    const shownLatest = res ? res.saved : !!mine.length;
+    const earlier = shownLatest ? mine.slice(1) : mine;
+    let result = "";
+    if (busy) result = `<div class="tutor-result" role="status">🧑‍🏫 Tutor is thinking…</div>`;
+    else if (res && res.error) result = `<div class="tutor-result err" role="alert">⚠️ ${esc(res.error)}${res.code === "sign_in_required" ? ` <button type="button" class="btn sm" data-action="go" data-href="#/more">Go to More</button>` : ""}</div>`;
+    else if (res) result = resultBlock(res, "Just now") + (res.saved ? "" : `<p class="small muted">This answer couldn't be saved, so it doesn't count yet. Check it again in a moment.</p>`);
+    else if (mine.length) result = resultBlock(mine[0], "Last answer · " + when(mine[0].created_at));
+    const open = !!earlierOpen[id];
+    return `<div class="cp" id="cp-${id}">
+      <div class="cp-head"><span class="chip">Checkpoint ${i + 1} of ${total}</span>${passed ? badge("pass") : ""}</div>
+      <p class="cp-prompt">${esc(cp.prompt)}</p>
+      <label for="${taId}" class="sr-only">Your answer to checkpoint ${i + 1}</label>
+      <textarea id="${taId}" rows="5" maxlength="4000" data-draft placeholder="Type your answer here…">${esc(drafts[taId] || "")}</textarea>
+      <div class="row">
+        ${on ? `<button type="button" class="btn primary" id="cpbtn-${id}" data-action="tutor-check" data-cp="${id}" ${busy ? "disabled" : ""}>${busy ? "Tutor is thinking…" : "Check my answer"}</button>`
+             : `<span class="small muted">Sign in under More to use the tutor</span>`}
+        <button type="button" class="btn ghost" id="cphint-${id}" data-action="tutor-hint" data-cp="${id}" aria-expanded="${!!hints[id]}">💡 Hint</button>
+        ${earlier.length ? `<button type="button" class="btn ghost sm" id="cpold-${id}" data-action="tutor-earlier" data-cp="${id}" aria-expanded="${open}">Earlier attempts (${earlier.length})</button>` : ""}
+      </div>
+      ${hints[id] ? `<div class="tutor-hint">💡 ${esc(cp.hint)}</div>` : ""}
+      ${result}
+      ${open && earlier.length ? `<ul class="earlier">${earlier.map(a => `<li><div class="cp-head">${badge(a.verdict)}<span class="tutor-when">${esc(when(a.created_at))}</span></div>
+        <p class="tutor-text">${esc(a.answer || "")}</p>${a.feedback ? `<p class="tutor-text tutor-next">${esc(a.feedback)}</p>` : ""}</li>`).join("")}</ul>` : ""}
+    </div>`;
+  }
+  function askHtml(num, cps, on) {
+    const chat = chats[num] || [], busy = !!chatBusy[num], sel = selectedCp(num), id = "ask-" + num;
+    const short = t => (t.length > 60 ? t.slice(0, 57).trimEnd() + "…" : t);
+    return `<h2>💬 Ask the tutor</h2>
+      <div class="ask-box">
+        ${chat.length ? `<div class="chat" id="chat-${num}">${chat.map(m => `<div class="bubble ${m.role === "user" ? "user" : "tutor"}"><span class="sr-only">${m.role === "user" ? "You" : "Tutor"}: </span>${esc(m.text)}</div>`).join("")}</div>`
+          : `<p class="small muted" style="margin:0 0 10px">Stuck? Ask about this quest. The chat stays only until you close the app.</p>`}
+        ${busy ? `<p class="small muted" role="status">🧑‍🏫 Tutor is thinking…</p>` : ""}
+        ${chatErr[num] ? `<div class="tutor-result err" role="alert" style="margin:0 0 10px">⚠️ ${esc(chatErr[num])}</div>` : ""}
+        ${cps.length > 1 ? `<label for="askcp-${num}" class="small muted" style="display:block;margin-bottom:6px">Question about</label>
+          <select id="askcp-${num}" data-action="tutor-cp" data-num="${num}">${cps.map((cp, i) => `<option value="${cp.id}" ${cp.id === sel ? "selected" : ""}>Checkpoint ${i + 1}: ${esc(short(cp.prompt))}</option>`).join("")}</select>` : ""}
+        <div class="ask-row" style="margin-top:10px">
+          <label for="${id}" class="sr-only">Your question for the tutor</label>
+          <input type="text" id="${id}" maxlength="1000" data-draft autocomplete="off" placeholder="Ask the tutor a question…" value="${esc(drafts[id] || "")}">
+          ${on ? `<button type="button" class="btn primary" id="asksend-${num}" data-action="tutor-send" data-num="${num}" ${busy ? "disabled" : ""}>Send</button>` : ""}
+        </div>
+        ${on ? "" : `<p class="small muted" style="margin:8px 0 0">Sign in under More to use the tutor</p>`}
+      </div>`;
+  }
+  function sectionHtml(num) {
+    const cps = CHECKPOINTS_BY_QUEST[num] || [];
+    if (!cps.length) return "";
+    const on = signedIn();
+    const rows = answers[num] || [];
+    const prog = on ? progress(num) : null;
+    let top = "";
+    if (!on) {
+      top = !mock() && Sync.authPending()
+        ? `<div class="tutor-signin" role="status">⏳ Connecting to your account…</div>`
+        : `<div class="tutor-signin"><span>🔑 Sign in under More to use the tutor</span><button type="button" class="btn sm" data-action="go" data-href="#/more">Go to More</button></div>`;
+    } else if (loading[num] && !answers[num]) {
+      top = `<p class="small muted" role="status">Loading your past answers…</p>`;
+    } else if (loadErr[num]) {
+      top = `<div class="row small muted"><span>Couldn't load your past answers.</span><button type="button" class="btn ghost sm" data-action="tutor-reload" data-num="${num}">Try again</button></div>`;
+    }
+    return `<h2>🧑‍🏫 Checkpoints ${prog ? `<span class="count">${prog.passed} of ${prog.total} passed</span>` : ""}</h2>
+      <p class="tutor-note">🔒 Your answers are sent to Google's free Gemini service to be checked. Don't paste passwords, keys or work-confidential info.</p>
+      ${top}
+      <div class="tutor">${cps.map((cp, i) => checkpointHtml(cp, i, cps.length, on, rows)).join("")}</div>
+      ${askHtml(num, cps, on)}`;
+  }
+
+  // ---------- Small UI state ----------
+  const toggleHint = id => { const cp = CHECKPOINT_BY_ID[id]; if (!cp) return; hints[id] = !hints[id]; rerender(cp.quest_id); };
+  const toggleEarlier = id => { const cp = CHECKPOINT_BY_ID[id]; if (!cp) return; earlierOpen[id] = !earlierOpen[id]; rerender(cp.quest_id); };
+  const setDraft = (id, v) => { drafts[id] = v; };
+  const setChatCp = (num, id) => { chatCp[num] = id; };
+
+  Sync.onAuthChange(() => { reset(); rerender(); });
+
+  return { signedIn, ensureAnswers, reload, progress, questPassed, sectionHtml, check, ask, toggleHint, toggleEarlier, setDraft, setChatCp, reset };
 })();
 
 // =====================================================================
@@ -2212,7 +2582,18 @@ document.addEventListener("click", e => {
     case "sync-now": Sync.syncNow(); break;
     case "sync-signout": Sync.signOut(); break;
     case "sync-retry": Sync.retry(); break;
+    case "tutor-check": Tutor.check(el.dataset.cp); break;
+    case "tutor-hint": Tutor.toggleHint(el.dataset.cp); break;
+    case "tutor-earlier": Tutor.toggleEarlier(el.dataset.cp); break;
+    case "tutor-send": Tutor.ask(el.dataset.num); break;
+    case "tutor-reload": Tutor.reload(el.dataset.num); break;
   }
+});
+
+// Keep typed-but-not-sent tutor text, so a re-render (sync, focus) never wipes it.
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el && el.id && el.dataset && "draft" in el.dataset) Tutor.setDraft(el.id, el.value);
 });
 
 document.addEventListener("change", e => {
@@ -2233,6 +2614,8 @@ document.addEventListener("change", e => {
     }
   } else if (a === "daily") {
     setDaily(el.dataset.id, el.checked);
+  } else if (a === "tutor-cp") {
+    Tutor.setChatCp(el.dataset.num, el.value);
   } else if (a === "boss-confirm") {
     const b = $("#defeatBtn");
     if (b) b.disabled = !el.checked;
@@ -2243,6 +2626,9 @@ document.addEventListener("change", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target && e.target.id === "nameInput") { e.preventDefault(); saveName(); }
   if (e.key === "Enter" && e.target && e.target.id === "syncEmail") { e.preventDefault(); Sync.sendLink(); }
+  const t = e.target;
+  if (e.key === "Enter" && t && t.tagName === "INPUT" && /^ask-/.test(t.id || "") && !e.isComposing) { e.preventDefault(); Tutor.ask(t.id.slice(4)); }
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && t && t.tagName === "TEXTAREA" && /^cpa-/.test(t.id || "")) { e.preventDefault(); Tutor.check(t.id.slice(4)); }
 });
 
 $("#importFile").addEventListener("change", e => {
@@ -2278,7 +2664,8 @@ if (!state.onboarded) setTimeout(showWelcome, 350);
 })();
 Sync.init();
 
-window.__amjadsQuest = { getState: () => JSON.parse(JSON.stringify(state)), totalXp, levelFor, mergeProgress };
+window.__amjadsQuest = { getState: () => JSON.parse(JSON.stringify(state)), totalXp, levelFor, mergeProgress,
+  tutor: { mapCoachError, latestByCheckpoint, questPassedByTutor, CHECKPOINTS_BY_QUEST, reset: () => { Tutor.reset(); render(); } } };
 })();
 </script>
 </body>
