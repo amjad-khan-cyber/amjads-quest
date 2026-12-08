@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0f1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Amjad's Quest">
+<title>Amjad's Quest: One Step at a Time</title>
+<style>
+:root {
+  --bg: #0c0f1d;
+  --bg2: #121731;
+  --card: #1a2042;
+  --card2: #222a55;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.16);
+  --text: #f3f5ff;
+  --muted: #b0b8dc;
+  --dim: #7d86ad;
+  --xp: #ffd166;
+  --xp2: #ffb020;
+  --accent: #7c5cff;
+  --accent2: #22d3ee;
+  --good: #34d399;
+  --flame: #ff8a3d;
+  --danger: #ff5d73;
+  --radius: 18px;
+  --hud-h: 64px;
+  --nav-h: 66px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 110% 20%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(800px 600px at 50% 120%, rgba(255, 138, 61, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--accent2); }
+:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; border-radius: 10px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1:focus { outline: none; }
+code { background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 15, 29, 0.78);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.hud-inner {
+  max-width: 760px; margin: 0 auto; height: var(--hud-h);
+  display: flex; align-items: center; gap: 10px; padding: 0 12px;
+}
+.lvl-orb {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 900; font-size: 18px;
+  background: radial-gradient(circle at 30% 30%, #ffe39a, var(--xp2));
+  color: #3a2300; box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.25), 0 4px 0 #b36b00;
+  border: 0; position: relative;
+}
+.lvl-orb small { position: absolute; top: -6px; right: -8px; font-size: 9px; background: var(--accent); color: #fff; padding: 1px 5px; border-radius: 99px; font-weight: 800; letter-spacing: .04em; }
+.hud-mid { flex: 1; min-width: 0; }
+.hud-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.hud-name { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+.hud-rank { font-size: 12px; color: var(--xp); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xpbar { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; margin-top: 5px; border: 1px solid var(--line); }
+.xpfill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--xp2), var(--xp)); box-shadow: 0 0 12px rgba(255, 209, 102, 0.6); transition: width 0.8s cubic-bezier(.2,.9,.2,1); position: relative; }
+.xpfill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transform: translateX(-100%); animation: shine 2.6s infinite; }
+@keyframes shine { 60%, 100% { transform: translateX(100%); } }
+.xptext { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud.bump .xpbar { animation: bump 0.5s; }
+@keyframes bump { 30% { transform: scaleY(1.5); } }
+.hud-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px;
+  border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); font-weight: 800; font-size: 14px;
+}
+.hud-chip:hover { background: rgba(255,255,255,0.1); }
+.hud-chip .ico { font-size: 16px; }
+.hud-chip.flame.on { background: rgba(255, 138, 61, 0.16); border-color: rgba(255, 138, 61, 0.4); }
+.mute-btn { width: 44px; justify-content: center; padding: 0; }
+.hud-chip { height: 44px; min-width: 44px; justify-content: center; }
+.sync-dot { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); align-self: center; }
+.sync-dot[hidden] { display: none; }
+.sync-dot[data-state=ok] { background: var(--good); box-shadow: 0 0 6px rgba(52, 211, 153, 0.7); }
+.sync-dot[data-state=syncing] { background: var(--accent2); animation: syncBlink 1s infinite; }
+.sync-dot[data-state=pending] { background: var(--xp2); }
+.sync-dot[data-state=error] { background: var(--danger); }
+@keyframes syncBlink { 50% { opacity: 0.3; } }
+.sync-who { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.sync-who .em { font-weight: 800; overflow-wrap: anywhere; }
+
+/* ---------- Layout ---------- */
+main { max-width: 760px; margin: 0 auto; padding: 16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
+.screen { animation: enter 0.28s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+.card { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.card + .card, .card + .section, .section + .card, .section + .section { margin-top: 16px; }
+.section-title { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 22px 4px 10px; }
+.page-head { margin: 4px 4px 14px; }
+.page-head h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; }
+.page-head p { margin: 6px 0 0; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line2);
+  background: rgba(255,255,255,0.07); font-weight: 800; text-decoration: none; color: var(--text);
+  transition: transform 0.08s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.btn:hover:not(:disabled) { background: rgba(255,255,255,0.12); }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn:disabled { opacity: 0.45; }
+.btn.primary { background: linear-gradient(180deg, #8f74ff, #6a46ff); border-color: transparent; box-shadow: 0 5px 0 #4627c4, 0 10px 24px rgba(124, 92, 255, 0.35); color: #fff; }
+.btn.primary:active:not(:disabled) { box-shadow: 0 3px 0 #4627c4; }
+.btn.gold { background: linear-gradient(180deg, #ffe08a, #ffb020); border-color: transparent; color: #3a2300; box-shadow: 0 5px 0 #b36b00, 0 10px 24px rgba(255, 176, 32, 0.3); }
+.btn.gold:active:not(:disabled) { box-shadow: 0 3px 0 #b36b00; }
+.btn.fire { background: linear-gradient(180deg, #ffa25e, #ff6a2b); border-color: transparent; color: #2d0d00; box-shadow: 0 5px 0 #b33d0a, 0 10px 24px rgba(255, 106, 43, 0.3); }
+.btn.fire:active:not(:disabled) { box-shadow: 0 3px 0 #b33d0a; }
+.btn.danger { background: linear-gradient(180deg, #ff7a8c, #ec3a55); border-color: transparent; color: #fff; box-shadow: 0 5px 0 #a3182f, 0 10px 24px rgba(236, 58, 85, 0.3); }
+.btn.danger:active:not(:disabled) { box-shadow: 0 3px 0 #a3182f; }
+.btn.ghost { background: transparent; }
+.btn.xl { width: 100%; min-height: 58px; font-size: 18px; border-radius: 18px; }
+.btn.sm { min-height: 44px; padding: 6px 12px; font-size: 14px; border-radius: 12px; }
+.back-btn { margin: 0 0 12px; min-height: 44px; padding: 6px 12px 6px 8px; font-size: 14px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.08); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.xp { background: rgba(255, 209, 102, 0.14); border-color: rgba(255, 209, 102, 0.35); color: var(--xp); }
+.chip.job { background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.35); color: #7fe7f7; }
+.chip.fde { background: rgba(124, 92, 255, 0.16); border-color: rgba(124, 92, 255, 0.45); color: #c4b5ff; }
+.chip.habits { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); color: #86efc4; }
+.chip.good { background: rgba(52, 211, 153, 0.15); border-color: rgba(52, 211, 153, 0.4); color: #86efc4; }
+.chip.warn { background: rgba(255, 138, 61, 0.14); border-color: rgba(255, 138, 61, 0.4); color: #ffbb8c; }
+
+/* ---------- Next move ---------- */
+.next-move { position: relative; overflow: hidden; border: 1px solid rgba(124, 92, 255, 0.5); background: linear-gradient(135deg, rgba(124, 92, 255, 0.28), rgba(34, 211, 238, 0.10) 60%, rgba(26, 32, 66, 0.9)); }
+.next-move.boss { border-color: rgba(255, 93, 115, 0.55); background: linear-gradient(135deg, rgba(255, 93, 115, 0.28), rgba(124, 92, 255, 0.14) 60%, rgba(26, 32, 66, 0.9)); }
+.next-move::before { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%); }
+.eyebrow { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--xp); }
+.next-move h2 { font-size: 21px; font-weight: 900; margin: 6px 0 8px; }
+.next-move .row { margin-bottom: 14px; }
+.overall { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- Map ---------- */
+.map-wrap { position: relative; margin-top: 18px; padding: 12px 6px 4px; border-radius: 24px; background: radial-gradient(circle at 50% 30%, rgba(124,92,255,0.12), transparent 70%), rgba(255,255,255,0.02); border: 1px solid var(--line); overflow: hidden; }
+.map { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 360 / 710; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seg-base { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 14; stroke-linecap: round; }
+.seg-dash { fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+.seg-lit { fill: none; stroke: url(#litGrad); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.55)); }
+.deco { font-size: 22px; opacity: 0.55; }
+.node {
+  position: absolute; transform: translate(-50%, -50%); width: 25%; max-width: 104px; aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0;
+  background: conic-gradient(var(--ring) calc(var(--p) * 1%), rgba(255,255,255,0.12) 0);
+  display: grid; place-items: center; box-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 12px 30px rgba(0,0,0,0.4);
+  transition: transform 0.15s;
+}
+.node:hover:not(:disabled) { transform: translate(-50%, -50%) scale(1.05); }
+.node:active:not(:disabled) { transform: translate(-50%, -48%) scale(0.98); }
+.node .face { width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 50%; display: grid; place-items: center; font-size: clamp(28px, 9vw, 44px); background: radial-gradient(circle at 35% 30%, #3a4485, #1d2350); }
+.node.active { --ring: var(--accent2); }
+.node.active .face { background: radial-gradient(circle at 35% 30%, #6a55ff, #2c2380); }
+.node.active::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid rgba(34, 211, 238, 0.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { transform: scale(0.95); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.node.complete { --ring: var(--xp); }
+.node.complete .face { background: radial-gradient(circle at 35% 30%, #ffe08a, #c77d00); }
+.node.locked { --ring: transparent; filter: grayscale(1); opacity: 0.6; }
+.node.locked .face { background: radial-gradient(circle at 35% 30%, #2b2f45, #171a2a); }
+.node .lock, .node .tick { position: absolute; right: -2px; bottom: -2px; width: 32%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: clamp(12px, 3.5vw, 17px); border: 3px solid var(--bg); }
+.node .lock { background: #3b4060; }
+.node .tick { background: var(--good); color: #052e1e; font-weight: 900; }
+.node.finish { width: 18%; --ring: rgba(255,209,102,0.25); }
+.node.finish.complete { --ring: var(--xp); }
+.node-label { position: absolute; transform: translateY(-50%); width: 50%; pointer-events: none; }
+.node-label.right { text-align: left; }
+.node-label.left { text-align: right; }
+.node-label .wn { font-size: 11px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.node-label .wt { font-weight: 900; font-size: clamp(14px, 4vw, 17px); line-height: 1.15; margin: 2px 0 4px; }
+.node-label .ws { font-size: 12px; color: var(--muted); }
+.node-label.locked .wt { color: var(--muted); }
+.you-pin { position: absolute; transform: translate(-50%, -100%); pointer-events: none; animation: bob 1.6s ease-in-out infinite; z-index: 3; }
+.you-pin span { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: #1b1440; font-weight: 900; font-size: 12px; padding: 4px 9px; border-radius: 99px; box-shadow: 0 6px 14px rgba(0,0,0,0.4); white-space: nowrap; }
+.you-pin span::after { content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff; border-bottom: 0; }
+@keyframes bob { 50% { transform: translate(-50%, calc(-100% - 6px)); } }
+.map-hint { text-align: center; color: var(--muted); font-size: 13px; margin: 8px 0 4px; }
+
+/* ---------- World ---------- */
+.world-hero { display: flex; gap: 16px; align-items: center; }
+.world-emoji { flex: none; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; font-size: 42px; background: radial-gradient(circle at 35% 30%, #6a55ff, #2c2380); box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+.world-hero h1 { font-size: 24px; font-weight: 900; }
+.world-hero p { margin: 4px 0 0; color: var(--muted); }
+.progress { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; margin-top: 14px; }
+.progress > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.6s; }
+.qlist { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.qrow {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 0 rgba(0,0,0,0.25); transition: transform 0.1s, background 0.15s;
+}
+.qrow:hover:not(:disabled) { background: var(--card2); }
+.qrow:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.qnum { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; font-size: 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--line2); }
+.qrow.done .qnum { background: var(--good); color: #052e1e; border-color: transparent; font-size: 20px; }
+.qrow.next { border-color: rgba(34, 211, 238, 0.6); background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), var(--card)); }
+.qrow.next .qnum { background: var(--accent2); color: #032a33; border-color: transparent; }
+.qmain { flex: 1; min-width: 0; }
+.qtitle { display: block; font-weight: 800; }
+.qrow.done .qtitle { color: var(--muted); }
+.qmeta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; align-items: center; font-size: 12px; color: var(--muted); }
+.next-tag { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: #032a33; background: var(--accent2); padding: 2px 7px; border-radius: 6px; }
+.qrow.boss { background: linear-gradient(90deg, rgba(255, 93, 115, 0.18), var(--card)); border-color: rgba(255, 93, 115, 0.35); }
+.qrow.boss .qnum { background: rgba(255, 93, 115, 0.25); font-size: 22px; }
+.qrow.boss.ready { border-color: rgba(255, 93, 115, 0.8); animation: glow 1.8s infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 4px rgba(255, 93, 115, 0.18), 0 4px 0 rgba(0,0,0,0.25); } }
+.qrow.boss.beaten .qnum { background: var(--xp); color: #3a2300; }
+.locked-note { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px dashed var(--line2); color: var(--muted); margin-top: 12px; }
+
+/* ---------- Quest card ---------- */
+.qcard { padding: 20px; }
+.qcard .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.qcard h1 { font-size: 26px; font-weight: 900; margin: 12px 0 6px; letter-spacing: -0.01em; }
+.next-flag { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 800; color: #7fe7f7; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35); padding: 5px 10px; border-radius: 10px; margin-top: 4px; }
+.qcard h2 { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
+.qcard h2 .count { margin-left: auto; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.todo { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); cursor: pointer; transition: background 0.15s; }
+.todo:hover { background: rgba(255,255,255,0.07); }
+.todo input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 8px; border: 2px solid var(--line2); background: rgba(0,0,0,0.2); display: grid; place-items: center; cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.todo input::after { content: "✓"; font-weight: 900; color: #052e1e; font-size: 16px; transform: scale(0); transition: transform 0.15s; }
+.todo input:checked { background: var(--good); border-color: var(--good); }
+.todo input:checked::after { transform: scale(1); }
+.todo input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3); }
+.todo input:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.done-when { padding: 14px; border-radius: 14px; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.3); }
+.done-when p { margin: 0; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.res-btn { justify-content: flex-start; }
+.res-btn .ext { margin-left: auto; opacity: 0.7; }
+.ri { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 900; }
+.ri.yt { background: #ff0033; color: #fff; }
+.ri.ms { background: linear-gradient(135deg, #f25022 0 25%, #7fba00 25% 50%, #00a4ef 50% 75%, #ffb900 75%); }
+.ri.mcp { background: #fff; color: #111; }
+.ri.oc { background: #111; color: #fff; border: 1px solid #555; font-family: ui-monospace, Menlo, monospace; }
+.ri.gm { background: #fff; color: #ea4335; }
+.ri.li { background: #0a66c2; color: #fff; }
+.ri.link { background: rgba(255,255,255,0.15); }
+.builds { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.qfooter { margin-top: 24px; }
+.done-banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.06)); border: 1px solid rgba(52, 211, 153, 0.45); font-weight: 800; margin-bottom: 14px; }
+.done-banner .big { font-size: 28px; }
+.undo-row { display: flex; justify-content: center; margin-top: 12px; flex-direction: column; align-items: center; gap: 4px; }
+.template { position: relative; background: #0a0d1a; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; white-space: pre-wrap; color: #d8def8; margin: 0; overflow-x: auto; }
+
+/* ---------- Boss ---------- */
+.arena { position: relative; overflow: hidden; text-align: center; padding: 22px 18px 20px; border-color: rgba(255, 93, 115, 0.35); background: radial-gradient(circle at 50% 35%, rgba(255, 93, 115, 0.25), transparent 60%), linear-gradient(180deg, #2a1838, #141028); }
+.arena.locked { filter: grayscale(0.85); }
+.arena::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 74px; height: 22px; border-radius: 50%; background: rgba(0,0,0,0.45); filter: blur(6px); }
+.boss-tag { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: #ffb3bf; background: rgba(255, 93, 115, 0.16); border: 1px solid rgba(255, 93, 115, 0.4); padding: 4px 10px; border-radius: 99px; }
+.boss-sprite { position: relative; z-index: 1; font-size: 104px; line-height: 1; margin: 18px 0 14px; display: inline-block; animation: idle 2.2s ease-in-out infinite; }
+@keyframes idle { 50% { transform: translateY(-6px) scale(1.02); } }
+.boss-sprite.hit { animation: hit 0.32s; }
+@keyframes hit { 0% { transform: translateX(0); filter: brightness(1); } 20% { transform: translateX(-14px) rotate(-6deg); filter: brightness(2.2) saturate(0.2); } 50% { transform: translateX(10px) rotate(4deg); } 100% { transform: translateX(0); } }
+.boss-sprite.defeated { animation: ko 0.9s forwards; }
+@keyframes ko { 30% { transform: scale(1.15) rotate(-8deg); filter: brightness(2); } 100% { transform: translateY(30px) rotate(90deg) scale(0.6); opacity: 0.25; filter: grayscale(1); } }
+.boss-sprite.dead { animation: none; transform: translateY(30px) rotate(90deg) scale(0.6); opacity: 0.25; filter: grayscale(1); }
+.arena.flash { animation: flash 0.25s; }
+@keyframes flash { 30% { background-color: rgba(255,255,255,0.25); } }
+.boss-name { position: relative; z-index: 1; font-size: 22px; font-weight: 900; }
+.hp { position: relative; z-index: 1; margin-top: 12px; text-align: left; }
+.hp-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #ffb3bf; margin-bottom: 6px; letter-spacing: 0.06em; }
+.hpbar { height: 18px; border-radius: 99px; background: rgba(0,0,0,0.45); border: 2px solid rgba(255,255,255,0.15); overflow: hidden; position: relative; }
+.hpfill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff3d5a, #ff8a3d); border-radius: 99px; transition: width 0.3s ease-out; }
+.hpghost { position: absolute; left: 0; top: 0; height: 100%; width: 100%; background: rgba(255,255,255,0.5); transition: width 0.7s 0.2s ease-in; border-radius: 99px; }
+.dmg { position: absolute; z-index: 5; font-weight: 900; font-size: 28px; color: #fff; text-shadow: 0 3px 0 #a3182f, 0 0 12px rgba(255, 61, 90, 0.8); pointer-events: none; animation: dmg 0.8s ease-out forwards; }
+@keyframes dmg { from { transform: translate(-50%, 0) scale(0.6); opacity: 1; } 30% { transform: translate(-50%, -24px) scale(1.2); } to { transform: translate(-50%, -70px) scale(1); opacity: 0; } }
+.confirm { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: rgba(255, 93, 115, 0.08); border: 1px solid rgba(255, 93, 115, 0.3); cursor: pointer; margin: 16px 0 14px; }
+.confirm input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 8px; border: 2px solid rgba(255, 93, 115, 0.6); display: grid; place-items: center; cursor: pointer; }
+.confirm input::after { content: "✓"; font-weight: 900; color: #fff; transform: scale(0); transition: transform 0.15s; }
+.confirm input:checked { background: var(--danger); border-color: var(--danger); }
+.confirm input:checked::after { transform: scale(1); }
+.req-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.req-list li { display: flex; gap: 10px; align-items: center; }
+.req-list .ok { color: var(--good); font-weight: 900; }
+.victory { text-align: center; padding: 6px 0 14px; }
+.victory .big { font-size: 46px; }
+.victory h2 { font-size: 24px; font-weight: 900; color: var(--xp); margin-top: 4px; }
+
+/* ---------- Trophies ---------- */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.badge { position: relative; text-align: center; padding: 18px 12px 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 209, 102, 0.16), var(--card)); border: 1px solid rgba(255, 209, 102, 0.4); box-shadow: 0 4px 0 rgba(0,0,0,0.25); }
+.badge .medal { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; background: radial-gradient(circle at 35% 30%, #ffe9a8, #e09a10); box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.25), 0 6px 0 #9a5d00; }
+.badge h3 { font-size: 15px; font-weight: 900; }
+.badge p { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.badge .when { margin-top: 8px; font-size: 11px; color: var(--xp); font-weight: 800; }
+.badge.locked { background: rgba(255,255,255,0.03); border-color: var(--line); }
+.badge.locked .medal { background: #262b45; box-shadow: 0 6px 0 #14172a; filter: grayscale(1); }
+.badge.locked .medal span { opacity: 0.35; }
+.badge.locked h3 { color: var(--muted); }
+.badge .lockico { position: absolute; top: 10px; right: 12px; font-size: 14px; opacity: 0.8; }
+
+/* ---------- Rewards ---------- */
+.reward { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 0 rgba(0,0,0,0.25); }
+.reward + .reward { margin-top: 10px; }
+.reward .lv { flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-weight: 900; text-align: center; line-height: 1; background: rgba(255,255,255,0.07); border: 1px solid var(--line2); }
+.reward .lv small { display: block; font-size: 10px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 3px; }
+.reward .lv b { font-size: 20px; }
+.reward.unlocked .lv { background: radial-gradient(circle at 35% 30%, #ffe39a, var(--xp2)); color: #3a2300; border-color: transparent; }
+.reward.unlocked .lv small { color: #6b4300; }
+.reward.claimed { opacity: 0.85; }
+.reward .rmain { flex: 1; min-width: 0; }
+.reward .rt { font-weight: 900; }
+.reward .rr { margin-top: 3px; color: var(--muted); font-size: 14px; }
+.reward.unlocked .rr { color: var(--text); }
+.reward .ract { flex: none; }
+@media (max-width: 480px) { .reward { flex-wrap: wrap; } .reward .ract { width: 100%; } .reward .ract .btn { width: 100%; } }
+
+/* ---------- Streak ---------- */
+.flames { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+@media (min-width: 640px) { .flames { grid-template-columns: repeat(12, 1fr); gap: 8px; } }
+.flame-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 0.8; border-radius: 14px; border: 1px solid var(--line2); background: rgba(255,255,255,0.04); padding: 4px; }
+.flame-slot .f { font-size: 24px; line-height: 1; filter: grayscale(1); opacity: 0.25; transition: transform 0.2s; }
+.flame-slot .w { font-size: 11px; font-weight: 900; color: var(--muted); }
+.flame-slot.on { background: radial-gradient(circle at 50% 35%, rgba(255, 138, 61, 0.45), rgba(255, 138, 61, 0.08)); border-color: rgba(255, 138, 61, 0.6); }
+.flame-slot.on .f { filter: none; opacity: 1; }
+.flame-slot.on .w { color: #ffd2b0; }
+.flame-slot.current { box-shadow: 0 0 0 3px var(--accent2); }
+.flame-slot:disabled { opacity: 0.55; }
+.flame-slot.pop .f { animation: flamepop 0.6s; }
+@keyframes flamepop { 40% { transform: scale(1.8) rotate(-10deg); } }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.stat { text-align: center; padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+.stat b { display: block; font-size: 24px; font-weight: 900; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+/* ---------- Today ---------- */
+.today-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); cursor: pointer; }
+.today-item + .today-item { margin-top: 10px; }
+.today-item input { appearance: none; -webkit-appearance: none; flex: none; width: 30px; height: 30px; margin: 0; border-radius: 50%; border: 2px solid var(--line2); display: grid; place-items: center; cursor: pointer; transition: background 0.15s; }
+.today-item input::after { content: "✓"; font-weight: 900; color: #052e1e; transform: scale(0); transition: transform 0.15s; }
+.today-item input:checked { background: var(--good); border-color: var(--good); }
+.today-item input:checked::after { transform: scale(1); }
+.today-item .tt { font-weight: 800; }
+.today-item .td { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.today-item.checked .tt { text-decoration: line-through; color: var(--muted); }
+table.rhythm { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rhythm th, .rhythm td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rhythm th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.rhythm tr.today td { background: rgba(34, 211, 238, 0.08); }
+.rhythm tr.today td:first-child { box-shadow: inset 3px 0 0 var(--accent2); font-weight: 800; }
+
+/* ---------- More ---------- */
+.field { display: flex; gap: 8px; flex-wrap: wrap; }
+.field input[type=text], .field input[type=email] { flex: 1; min-width: 160px; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,0.25); }
+.parked { list-style: none; padding: 0; margin: 0; }
+.parked li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.parked li:last-child { border-bottom: 0; }
+.parked .pt { font-weight: 800; }
+.parked .pd { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.callout { padding: 16px; border-radius: 16px; background: linear-gradient(90deg, rgba(255, 209, 102, 0.14), rgba(255, 209, 102, 0.03)); border: 1px solid rgba(255, 209, 102, 0.35); }
+.callout b { color: var(--xp); }
+.footnote { text-align: center; color: var(--dim); font-size: 12px; margin-top: 22px; }
+
+/* ---------- Bottom nav ---------- */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(12, 15, 29, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
+}
+.nav-inner { max-width: 760px; margin: 0 auto; height: var(--nav-h); display: grid; grid-template-columns: repeat(6, 1fr); }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 11px; font-weight: 800; border-radius: 14px; margin: 6px 2px; position: relative; }
+.tab .ti { font-size: 21px; line-height: 1; transition: transform 0.15s; }
+.tab[aria-current="page"] { color: var(--text); background: rgba(124, 92, 255, 0.18); }
+.tab[aria-current="page"] .ti { transform: translateY(-2px) scale(1.1); }
+.tab .dot { position: absolute; top: 6px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; display: grid; place-items: center; }
+
+/* ---------- Overlays ---------- */
+.toasts { position: fixed; z-index: 70; top: calc(var(--hud-h) + 10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { pointer-events: auto; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(90deg, #2d2563, #1c2148); border: 1px solid rgba(255, 209, 102, 0.5); box-shadow: 0 12px 30px rgba(0,0,0,0.5); animation: toastIn 0.4s cubic-bezier(.2,1.4,.4,1); text-align: left; width: 100%; color: var(--text); }
+.toast.out { animation: toastOut 0.3s forwards; }
+.toast .ti { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: radial-gradient(circle at 35% 30%, #ffe9a8, #e09a10); }
+.toast.info .ti { background: rgba(255,255,255,0.12); }
+.toast.info { border-color: var(--line2); }
+.toast .tk { font-size: 11px; font-weight: 900; letter-spacing: 0.1em; color: var(--xp); text-transform: uppercase; }
+.toast .tm { font-weight: 800; }
+.toast .ts { font-size: 13px; color: var(--muted); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-14px); } }
+.xp-pop { position: fixed; z-index: 80; pointer-events: none; font-weight: 900; font-size: 30px; color: var(--xp); text-shadow: 0 3px 0 #9a5d00, 0 0 18px rgba(255, 209, 102, 0.8); transform: translate(-50%, -50%); animation: xpPop 1.4s cubic-bezier(.2,.9,.2,1) forwards; white-space: nowrap; }
+.xp-pop.minus { color: #c9cfe8; text-shadow: 0 3px 0 #333a5c; font-size: 22px; }
+@keyframes xpPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.4); } 15% { opacity: 1; transform: translate(-50%, -60%) scale(1.25); } 30% { transform: translate(-50%, -70%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -260%) scale(0.9); } }
+.modal-back { position: fixed; inset: 0; z-index: 90; background: rgba(5, 6, 15, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; animation: fadeIn 0.2s; }
+.modal-back.out { animation: fadeOut 0.18s forwards; }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+.modal { width: min(440px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: linear-gradient(180deg, #252c5c, #161b3a); border: 1px solid var(--line2); border-radius: 24px; padding: 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); animation: modalIn 0.35s cubic-bezier(.2,1.3,.4,1); }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.85) translateY(20px); } }
+.modal > h2 { font-size: 22px; font-weight: 900; }
+.modal-body { margin-top: 10px; color: var(--muted); }
+.modal-body p { margin: 0 0 10px; }
+.modal-body strong { color: var(--text); }
+.modal-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.modal-actions .btn { flex: 1; min-width: 130px; }
+.modal.levelup { text-align: center; border-color: rgba(255, 209, 102, 0.6); background: radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.35), transparent 60%), linear-gradient(180deg, #2b2463, #161b3a); }
+.modal.levelup > h2 { font-size: 34px; color: var(--xp); letter-spacing: 0.02em; text-shadow: 0 3px 0 #9a5d00; }
+.lu-orb { width: 110px; height: 110px; margin: 10px auto 8px; border-radius: 50%; display: grid; place-items: center; font-size: 48px; font-weight: 900; color: #3a2300; background: radial-gradient(circle at 30% 30%, #fff1c2, var(--xp2)); box-shadow: 0 0 0 8px rgba(255, 209, 102, 0.2), 0 0 60px rgba(255, 209, 102, 0.6), 0 8px 0 #9a5d00; animation: orbIn 0.8s cubic-bezier(.2,1.5,.4,1); }
+@keyframes orbIn { from { transform: scale(0) rotate(-180deg); } }
+.lu-rank { font-size: 22px; font-weight: 900; color: var(--text); }
+.lu-reward { margin-top: 14px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--line2); color: var(--text); }
+.welcome-steps { margin: 12px 0 0; padding-left: 20px; }
+.welcome-steps li { margin: 6px 0; }
+.modal label.lbl { display: block; font-weight: 800; color: var(--text); margin: 12px 0 6px; font-size: 14px; }
+.modal input[type=text] { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,0.3); }
+canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
+
+@media (max-width: 420px) {
+  .hud-inner { gap: 7px; padding: 0 8px; }
+  .hud-chip { padding: 0 7px; font-size: 13px; }
+  .page-head h1 { font-size: 23px; }
+  .qcard h1 { font-size: 23px; }
+  .boss-sprite { font-size: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="hud" id="hud">
+  <div class="hud-inner">
+    <button class="lvl-orb" id="hudLevel" type="button" aria-label="Level and rewards"><span id="hudLevelNum">1</span><small>LV</small></button>
+    <div class="hud-mid">
+      <div class="hud-top"><span class="sync-dot" id="syncDot" role="img" hidden></span><span class="hud-name" id="hudName">Amjad</span><span class="hud-rank" id="hudRank">Help Desk Recruit</span></div>
+      <div class="xpbar" role="progressbar" aria-label="Experience toward next level" id="hudXpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xpfill" id="hudXpFill"></div></div>
+      <div class="xptext" id="hudXpText">0 XP</div>
+    </div>
+    <button class="hud-chip flame" id="hudStreak" type="button" aria-label="Application streak"><span class="ico" aria-hidden="true">🔥</span><span id="hudStreakNum">0</span></button>
+    <button class="hud-chip" id="hudBadges" type="button" aria-label="Badges"><span class="ico" aria-hidden="true">🏅</span><span id="hudBadgeNum">0</span></button>
+    <button class="hud-chip mute-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span aria-hidden="true" id="muteIco">🔇</span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="tab" href="#/map" data-tab="map"><span class="ti" aria-hidden="true">🗺️</span>Map</a>
+    <a class="tab" href="#/today" data-tab="today"><span class="ti" aria-hidden="true">☀️</span>Today</a>
+    <a class="tab" href="#/streak" data-tab="streak"><span class="ti" aria-hidden="true">🔥</span>Streak</a>
+    <a class="tab" href="#/trophies" data-tab="trophies"><span class="ti" aria-hidden="true">🏆</span>Trophies</a>
+    <a class="tab" href="#/rewards" data-tab="rewards"><span class="ti" aria-hidden="true">🎁</span>Rewards</a>
+    <a class="tab" href="#/more" data-tab="more"><span class="ti" aria-hidden="true">⚙️</span>More</a>
+  </div>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+
+<script>
+(function () {
+'use strict';
+
+// =====================================================================
+// CONTENT (from Amjad's roadmap canvas)
+// =====================================================================
+const LEVELS = [
+  { level: 1, title: "Help Desk Recruit", minXp: 0, reward: "Pick your favorite snack for study night" },
+  { level: 2, title: "Password Reset Ranger", minXp: 300, reward: "A movie or show night with no studying" },
+  { level: 3, title: "Group Policy Paladin", minXp: 700, reward: "Your favorite meal, ordered or cooked" },
+  { level: 4, title: "Conditional Access Knight", minXp: 1100, reward: "A small treat for your setup, like a new mouse or headphones" },
+  { level: 5, title: "Identity Guardian", minXp: 1600, reward: "One small gadget you've been eyeing" },
+  { level: 6, title: "Forward Deployed Hero", minXp: 2100, reward: "A day off just for fun, your choice" },
+];
+
+const BADGES = [
+  { name: "First Blood", how: "Finish your first step", icon: "🗡️" },
+  { name: "Backlog Buster", how: "Step 1.1: clear your back burner", icon: "🧹" },
+  { name: "MCP Initiate", how: "Step 2.1: learn MCP basics", icon: "🔌" },
+  { name: "Handoff Hero", how: "Step 2.2: write handoff notes", icon: "📝" },
+  { name: "Inbox Ninja", how: "Step 2.3: set up Gmail filters", icon: "🥷" },
+  { name: "Model Switcher", how: "Step 3.4: switch models in OpenCode", icon: "🔀" },
+  { name: "Streak: 3 Weeks", how: "Send applications 3 weeks in a row", icon: "🔥" },
+  { name: "Streak: 6 Weeks", how: "Send applications 6 weeks in a row", icon: "☄️" },
+  { name: "Cert Crusher", how: "Beat the World 3 boss: 80%+ on an SC-300 practice test", icon: "📜" },
+  { name: "Boss Slayer", how: "Beat all 4 bosses", icon: "👑" },
+];
+
+const WORLDS = [
+  {
+    num: 1, weeks: "Weeks 1–2", world: "Base Camp", quest: "Clear the deck and fix your pitch", focus: "Job track", emoji: "🏕️",
+    steps: [
+      { num: "1.1", title: "Clear your back burner", time: "20 min", track: "Habits", xp: 50,
+        do: [
+          "Write down every open task and project you have going, on paper or in one note.",
+          "Mark each one: finish it, park it, or drop it.",
+          "Keep at most two active: the IAM job search and the FDE labs. Everything else waits.",
+        ],
+        doneWhen: "You have one list, and only two things on it are active.", resources: [] },
+      { num: "1.2", title: "Rewrite your resume headline", time: "30 min", track: "Job", xp: 75,
+        do: [
+          "Change the headline to something like “Identity & Access Admin building AI tools”.",
+          "Add one line under it with your pitch: US citizen, strong communicator and presenter, 4–5 years in tech support and networking.",
+        ],
+        doneWhen: "Your resume and LinkedIn headline both show the new wording.", resources: [] },
+      { num: "1.3", title: "Pick one AI tool for career planning", time: "15 min", track: "Habits", xp: 50,
+        do: [
+          "Choose one AI tool to help with your career plan.",
+          "Turn off the other tool's daily updates. Don't delete it.",
+        ],
+        doneWhen: "One tool is your career planner, and the other one's daily updates are off.", resources: [] },
+      { num: "1.4", title: "Set up your weekly job-application habit", time: "30 min setup", track: "Job", xp: 75,
+        do: [
+          "Make one simple list to track applications: company, role, date applied, status.",
+          "Add TCS, Wipro, Infosys, and Cognizant at the top.",
+          "Apply every week from now on. Small and steady beats big and rare.",
+        ],
+        doneWhen: "Your tracker exists, and you sent at least one application this week.", resources: [] },
+    ],
+    boss: { name: "The Application Gatekeeper", emoji: "🗿", time: "About 1 hr",
+      challenge: "Submit 5 job applications using your new headline.",
+      winWhen: "5 applications are logged in your tracker, all sent with the new headline.", xp: 150 },
+  },
+  {
+    num: 2, weeks: "Weeks 3–4", world: "The Protocol Plains", quest: "Learn MCP and good habits", focus: "FDE track, plus habits", emoji: "🌾",
+    steps: [
+      { num: "2.1", title: "Learn MCP basics and terminology", time: "45 min", track: "FDE", xp: 100,
+        do: [
+          "Watch the short explainer video once, without taking notes.",
+          "Read the official intro page.",
+          "In your own words, write what these mean: host, client, server, tool, resource, prompt.",
+        ],
+        doneWhen: "You can explain MCP in two sentences, like: MCP is a standard way for AI apps to connect to tools and data.",
+        resources: [
+          { label: "Watch video", href: "https://www.youtube.com/watch?v=7j_NE6Pjv-E" },
+          { label: "Open docs", href: "https://modelcontextprotocol.io/docs/getting-started/intro" },
+        ] },
+      { num: "2.2", title: "Write a handoff doc at the end of every task", time: "10 min per task", track: "Habits", xp: 75,
+        do: [
+          "When a task ends, write a short note: what got done, what's next, and where the files are.",
+          "Keep the notes in one folder so you can pick up where you stopped.",
+        ],
+        doneWhen: "You have written a handoff note for at least two tasks.", resources: [], template: true },
+      { num: "2.3", title: "Set up Gmail dot and plus addresses with filters", time: "30 min", track: "Habits", xp: 75,
+        do: [
+          "Pick a few versions of your Gmail address, such as one with dots and one with +jobs.",
+          "In Gmail, create a filter where To: is that version, and give it a label like Jobs or Newsletters.",
+        ],
+        doneWhen: "At least one filter labels mail sent to one of your address versions.",
+        resources: [
+          { label: "Dots explained", href: "https://support.google.com/mail/answer/7436150?hl=en" },
+          { label: "Filter steps", href: "https://support.google.com/mail/answer/6579?hl=en" },
+        ] },
+    ],
+    boss: { name: "The Context Keeper", emoji: "🐙", time: "About 15 min",
+      challenge: "Teach MCP back in 5 minutes, then write a handoff note for that session.",
+      winWhen: "You explained host, client, server, and tool without notes, and the handoff note is saved.", xp: 100 },
+  },
+  {
+    num: 3, weeks: "Weeks 5–8", world: "The Certification Citadel", quest: "SC-300 prep and trying OpenCode", focus: "Job track first, light FDE", emoji: "🏰",
+    steps: [
+      { num: "3.1", title: "Read the SC-300 skills outline", time: "20 min", track: "Job", xp: 50,
+        do: [
+          "Skim the official exam study guide and look at the four skill areas.",
+          "Mark which areas you already know from your IAM job and which are new.",
+        ],
+        doneWhen: "You know the four exam areas and which ones you need to study most.",
+        resources: [ { label: "Study guide", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300" } ] },
+      { num: "3.2", title: "Start the Microsoft Learn SC-300 path", time: "2–3 hrs a week", track: "Job", xp: 250,
+        do: [
+          "Work through “Implement an identity management solution using Microsoft Entra ID”, one module at a time.",
+          "The other SC-300 learning paths on Microsoft Learn come after this one.",
+          "Do the exercises. You already know a lot of this from work, so it should feel familiar.",
+        ],
+        doneWhen: "All four modules in the path are complete.",
+        resources: [ { label: "Open path", href: "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/" } ] },
+      { num: "3.3", title: "Watch John Savill's SC-300 Study Cram", time: "About 3 hrs, in parts", track: "Job", xp: 200,
+        do: [
+          "Watch it in 30–45 minute pieces over a few sessions.",
+          "Pause and note anything that is new to you.",
+        ],
+        doneWhen: "You watched the whole video and have a short list of topics to review.",
+        resources: [ { label: "Watch video", href: "https://www.youtube.com/watch?v=LGpgqRVG65g" } ] },
+      { num: "3.4", title: "Try OpenCode and switch models mid-session", time: "45 min", track: "FDE", xp: 100,
+        do: [
+          "Install OpenCode on your Windows laptop, following the Intro docs.",
+          "Start it and type `/models` to pick a model.",
+          "Ask a small question, switch to another model with `/models`, and ask again.",
+        ],
+        doneWhen: "You switched models once in the same session and saw both answers.",
+        resources: [
+          { label: "Open docs", href: "https://opencode.ai/docs/" },
+          { label: "Model switching", href: "https://opencode.ai/docs/models/" },
+        ] },
+      { num: "3.5", title: "Follow Matt Palmer", time: "10 min", track: "FDE", xp: 50,
+        do: [
+          "Subscribe to his YouTube channel and connect with him on LinkedIn.",
+          "Watch one video when you have spare time.",
+        ],
+        doneWhen: "You follow him on both.",
+        resources: [
+          { label: "YouTube channel", href: "https://www.youtube.com/@mattpalmer" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/matt-palmer" },
+        ] },
+    ],
+    boss: { name: "The Exam Warden", emoji: "🧙", time: "About 1 hr",
+      challenge: "Take a full SC-300 practice test and score 80% or higher.",
+      winWhen: "One practice test shows 80% or more. If you miss, review the wrong answers and try again.", xp: 200 },
+  },
+  {
+    num: 4, weeks: "Weeks 9–12", world: "The Interview Arena", quest: "Test, apply, and interview", focus: "Job track", emoji: "🏟️",
+    steps: [
+      { num: "4.1", title: "Test yourself on SC-300", time: "2–3 hrs a week", track: "Job", xp: 250,
+        do: [
+          "Take the practice assessment linked from the SC-300 study guide.",
+          "Review every wrong answer and write down why it was wrong.",
+          "Dad's rule: testing is about 70% of the effort, so give this real time.",
+        ],
+        doneWhen: "You scored well on a practice test and can explain your missed questions.",
+        resources: [ { label: "Study guide", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300" } ] },
+      { num: "4.2", title: "Browse Grok Bot templates", time: "20 min", track: "FDE", xp: 50,
+        do: [
+          "Look through the bot templates in the app with me.",
+          "Pick one or two that help with job applications or your FDE labs.",
+        ],
+        doneWhen: "You picked at least one template to use.", resources: [] },
+      { num: "4.3", title: "Set up a shared second brain folder", time: "30 min", track: "Habits", xp: 75,
+        do: [
+          "Make one folder for skills, notes, and memory that you and your AI tools can use.",
+          "Add your handoff notes and what you learned about MCP.",
+        ],
+        doneWhen: "The folder exists and holds at least three notes.", resources: [] },
+      { num: "4.4", title: "Practice IAM interviews", time: "1 hr, twice", track: "Job", xp: 200,
+        do: [
+          "Ask your AI tool to run a mock interview for an Entra ID / IAM admin role.",
+          "Prepare three short stories from your work: a problem, what you did, and the result.",
+        ],
+        doneWhen: "You finished two mock interviews and have three stories ready.", resources: [] },
+    ],
+    boss: { name: "The Hiring Panel", emoji: "🐲", time: "About 1 hr",
+      challenge: "Sit a full mock IAM interview, about 45–60 minutes, and use your three stories.",
+      winWhen: "You finished the full interview and wrote down two things to improve.", xp: 250 },
+  },
+];
+
+const HANDOFF_TEMPLATE = `# Handoff: <task name>
+Date:
+
+## What got done
+- 
+
+## What's next
+- 
+
+## Where things are
+- Files:
+- Links:
+
+## Notes for next time
+- `;
+
+const DAILY_QUESTS = [
+  { id: "ai", lead: "10 min", title: "Use one AI subscription for something small", detail: "Ask it a question, fix a prompt, or try a new feature." },
+  { id: "apply", lead: "30 min", title: "One apply session", detail: "On Mon, Wed, or Fri: send a few applications and log them.", days: [1, 3, 5] },
+];
+
+const RHYTHM = [
+  { when: "Mon, Wed, Fri", what: "Job applications, a few each day", time: "30 min", days: [1, 3, 5] },
+  { when: "Tue, Thu", what: "Current quest (SC-300 or FDE)", time: "45 min", days: [2, 4] },
+  { when: "Saturday", what: "One longer study block, a boss battle, or a mock interview", time: "1–2 hrs", days: [6] },
+  { when: "Sunday", what: "Rest, then a 10-minute handoff note for the week", time: "10 min", days: [0] },
+  { when: "Every day", what: "Use one of your AI subscriptions for something small", time: "10 min", days: [0, 1, 2, 3, 4, 5, 6] },
+];
+
+const PARKED = [
+  { title: "Amazon Ergo on AWS Bedrock", detail: "AWS blocks your account with a 403: “not available for this account”. Wait until AWS opens it or Dad explains how he connected.", status: "Blocked", tone: "warn" },
+  { title: "Ergo as a cheap worker and checker", detail: "Using Ergo for small tasks and to check Claude or Grok output. Starts after Ergo access works.", status: "Waiting on Ergo" },
+  { title: "Orca", detail: "Dad said to skip it for now.", status: "Later" },
+  { title: "AI controlling your phone over USB", detail: "A fun experiment for later.", status: "Later" },
+  { title: "AI Board of Advisors (Nate Herk video)", detail: "On your future learning list. Optional.", status: "Later" },
+];
+const BOARD_VIDEO = "https://www.youtube.com/watch?v=7GTWAXCTy0o";
+const DAD_TRACKER = "https://cursor.com/canvas/store-108925b6-f361-4e12-a47a-6b5a39e9f740/d7f404fd-7343-4cde-97b4-f8345c9f0e35";
+
+const WEEK1_START = new Date(2026, 11, 7); // Mon Dec 7, 2026 (local time)
+const STREAK_WEEKS = 12;
+const STORAGE_KEY = "amjads-quest-v1";
+
+const ALL_STEPS = WORLDS.flatMap(w => w.steps.map(s => Object.assign({}, s, { world: w })));
+const STEP_BY_NUM = Object.fromEntries(ALL_STEPS.map(s => [s.num, s]));
+const MAX_XP = ALL_STEPS.reduce((a, s) => a + s.xp, 0) + WORLDS.reduce((a, w) => a + w.boss.xp, 0);
+
+// =====================================================================
+// HELPERS
+// =====================================================================
+const $ = (sel, root) => (root || document).querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad2 = n => String(n).padStart(2, "0");
+const dateKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const todayKey = () => dateKey(new Date());
+const nowIso = () => new Date().toISOString();
+const shortDate = d => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+const niceDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); };
+
+function weekIndexFor(date) {
+  const a = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const days = Math.round((a - WEEK1_START) / 86400000);
+  return Math.floor(days / 7);
+}
+function weekStart(i) { return new Date(WEEK1_START.getFullYear(), WEEK1_START.getMonth(), WEEK1_START.getDate() + i * 7); }
+
+// =====================================================================
+// STATE
+// =====================================================================
+function defaults() {
+  return {
+    version: 1,
+    playerName: "Amjad",
+    completedSteps: {},
+    subtasks: {},
+    bossesBeaten: {},
+    badges: {},
+    streakWeeks: Array(STREAK_WEEKS).fill(false),
+    claimedRewards: {},
+    daily: { date: todayKey(), checks: {} },
+    muted: true,
+    onboarded: false,
+  };
+}
+
+function toDateMap(v, validKeys) {
+  const out = {};
+  if (Array.isArray(v)) {
+    v.forEach(k => { k = String(k); if (validKeys.includes(k)) out[k] = nowIso(); });
+  } else if (v && typeof v === "object") {
+    Object.keys(v).forEach(k => {
+      if (!validKeys.includes(String(k))) return;
+      const val = v[k];
+      if (val === false || val == null) return;
+      out[String(k)] = typeof val === "string" ? val : nowIso();
+    });
+  }
+  return out;
+}
+
+function normalize(raw) {
+  const d = defaults();
+  if (!raw || typeof raw !== "object") return d;
+  if (typeof raw.playerName === "string" && raw.playerName.trim()) d.playerName = raw.playerName.trim().slice(0, 30);
+  d.completedSteps = toDateMap(raw.completedSteps, ALL_STEPS.map(s => s.num));
+  d.bossesBeaten = toDateMap(raw.bossesBeaten, WORLDS.map(w => String(w.num)));
+  d.badges = toDateMap(raw.badges || raw.badgesEarned, BADGES.map(b => b.name));
+  d.claimedRewards = toDateMap(raw.claimedRewards, LEVELS.map(l => String(l.level)));
+  if (raw.subtasks && typeof raw.subtasks === "object") {
+    ALL_STEPS.forEach(s => {
+      const arr = raw.subtasks[s.num];
+      if (Array.isArray(arr)) d.subtasks[s.num] = s.do.map((_, i) => arr[i] === true);
+    });
+  }
+  const weeks = Array.isArray(raw.streakWeeks) ? raw.streakWeeks : (Array.isArray(raw.applicationWeeks) ? raw.applicationWeeks : null);
+  if (weeks) d.streakWeeks = Array.from({ length: STREAK_WEEKS }, (_, i) => weeks[i] === true);
+  if (raw.daily && typeof raw.daily === "object" && typeof raw.daily.date === "string") {
+    const checks = {};
+    if (raw.daily.checks && typeof raw.daily.checks === "object") {
+      DAILY_QUESTS.forEach(q => { if (raw.daily.checks[q.id] === true) checks[q.id] = true; });
+    }
+    d.daily = { date: raw.daily.date, checks };
+  }
+  if (typeof raw.muted === "boolean") d.muted = raw.muted;
+  if (typeof raw.onboarded === "boolean") d.onboarded = raw.onboarded;
+  else if (Object.keys(d.completedSteps).length) d.onboarded = true;
+  return d;
+}
+
+/* MERGE-START: pure function, no outside references (unit-tested by test-merge.html) */
+// Merge two progress objects without losing progress:
+// - completedSteps, bossesBeaten, badges (or badgesEarned): union (earliest date kept)
+// - streakWeeks (or applicationWeeks): per-week max
+// - any number field present in both (XP-like counters): max
+// - every other field: the value from the side with the newer updated_at
+function mergeProgress(local, localAt, remote, remoteAt) {
+  local = local && typeof local === "object" ? local : {};
+  remote = remote && typeof remote === "object" ? remote : {};
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  const lt = Date.parse(localAt) || 0, rt = Date.parse(remoteAt) || 0;
+  const newer = rt > lt ? remote : local, older = newer === local ? remote : local;
+  const out = clone(Object.assign({}, older, newer));
+  const UNION = ["completedSteps", "bossesBeaten", "badges", "badgesEarned"];
+  const WEEKS = ["streakWeeks", "applicationWeeks"];
+
+  function asEntries(v) {
+    const m = {};
+    if (Array.isArray(v)) v.forEach(k => { m[String(k)] = true; });
+    else if (v && typeof v === "object") Object.keys(v).forEach(k => { if (v[k] !== false && v[k] != null) m[k] = v[k]; });
+    return m;
+  }
+  function union(a, b) {
+    if ((Array.isArray(a) || a == null) && (Array.isArray(b) || b == null)) {
+      const seen = new Set(), res = [];
+      (a || []).concat(b || []).forEach(k => { const s = String(k); if (!seen.has(s)) { seen.add(s); res.push(k); } });
+      return res;
+    }
+    const ma = asEntries(a), mb = asEntries(b), res = {};
+    new Set(Object.keys(ma).concat(Object.keys(mb))).forEach(k => {
+      const x = ma[k], y = mb[k];
+      const dx = typeof x === "string" ? Date.parse(x) : NaN, dy = typeof y === "string" ? Date.parse(y) : NaN;
+      if (!isNaN(dx) && !isNaN(dy)) res[k] = dx <= dy ? x : y;
+      else if (!isNaN(dx)) res[k] = x;
+      else if (!isNaN(dy)) res[k] = y;
+      else res[k] = x !== undefined ? x : y;
+    });
+    return res;
+  }
+  function cellMax(x, y) {
+    if (typeof x === "number" || typeof y === "number") return Math.max(Number(x) || 0, Number(y) || 0);
+    return x === true || y === true;
+  }
+  function weekMax(a, b) {
+    if (Array.isArray(a) || Array.isArray(b)) {
+      a = Array.isArray(a) ? a : []; b = Array.isArray(b) ? b : [];
+      return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => cellMax(a[i], b[i]));
+    }
+    const oa = a && typeof a === "object" ? a : {}, ob = b && typeof b === "object" ? b : {}, res = {};
+    new Set(Object.keys(oa).concat(Object.keys(ob))).forEach(k => { res[k] = cellMax(oa[k], ob[k]); });
+    return res;
+  }
+
+  UNION.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = union(local[k], remote[k]); });
+  WEEKS.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = weekMax(local[k], remote[k]); });
+  Object.keys(out).forEach(k => {
+    if (UNION.includes(k) || WEEKS.includes(k)) return;
+    const a = local[k], b = remote[k];
+    if (typeof a === "number" && typeof b === "number" && isFinite(a) && isFinite(b)) out[k] = Math.max(a, b);
+  });
+  return out;
+}
+/* MERGE-END */
+
+// Extra localStorage keys used by cloud sync (progress itself stays in STORAGE_KEY).
+const K_UPDATED = STORAGE_KEY + ":updatedAt";   // when local progress last changed
+const K_SYNCED = STORAGE_KEY + ":lastSynced";   // when the last successful sync finished
+const K_PENDING = STORAGE_KEY + ":syncPending"; // "1" when a change still needs uploading
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } };
+
+let storageWarned = false;
+let lastSavedJson = lsGet(STORAGE_KEY);
+function load() {
+  try {
+    const txt = localStorage.getItem(STORAGE_KEY);
+    if (txt) return normalize(JSON.parse(txt));
+  } catch (e) { /* fall through to defaults */ }
+  return defaults();
+}
+function save() {
+  const json = JSON.stringify(state);
+  try {
+    localStorage.setItem(STORAGE_KEY, json);
+  } catch (e) {
+    if (!storageWarned) {
+      storageWarned = true;
+      toast({ kind: "info", icon: "⚠️", title: "Couldn't save progress", sub: "Your browser blocked local storage. Use Export to back up." });
+    }
+  }
+  if (json !== lastSavedJson) {
+    lastSavedJson = json;
+    lsSet(K_UPDATED, nowIso());
+    Sync.changed();
+  }
+}
+
+let state = load();
+
+function ensureDaily() {
+  const t = todayKey();
+  if (state.daily.date !== t) {
+    state.daily = { date: t, checks: {} };
+    save();
+    return true;
+  }
+  return false;
+}
+
+// =====================================================================
+// GAME RULES
+// =====================================================================
+const stepDone = num => !!state.completedSteps[num];
+const bossBeaten = n => !!state.bossesBeaten[String(n)];
+const worldStepsDone = w => w.steps.filter(s => stepDone(s.num)).length;
+const worldUnlocked = w => w.num === 1 || bossBeaten(w.num - 1);
+const bossUnlocked = w => worldUnlocked(w) && worldStepsDone(w) === w.steps.length;
+const worldComplete = w => worldStepsDone(w) === w.steps.length && bossBeaten(w.num);
+const worldProgress = w => (worldStepsDone(w) + (bossBeaten(w.num) ? 1 : 0)) / (w.steps.length + 1);
+
+function totalXp() {
+  let xp = 0;
+  WORLDS.forEach(w => {
+    w.steps.forEach(s => { if (stepDone(s.num)) xp += s.xp; });
+    if (bossBeaten(w.num)) xp += w.boss.xp;
+  });
+  return xp;
+}
+function levelFor(xp) { let l = LEVELS[0]; LEVELS.forEach(x => { if (xp >= x.minXp) l = x; }); return l; }
+function nextLevelFor(xp) { return LEVELS.find(l => xp < l.minXp) || null; }
+
+function nextMove() {
+  for (const w of WORLDS) {
+    if (!worldUnlocked(w)) return null;
+    for (const s of w.steps) if (!stepDone(s.num)) return { type: "step", step: s, world: w, href: `#/quest/${s.num}` };
+    if (!bossBeaten(w.num)) return { type: "boss", world: w, href: `#/boss/${w.num}` };
+  }
+  return null;
+}
+
+function currentWeekIndex() { return weekIndexFor(new Date()); }
+function streakStats() {
+  const w = state.streakWeeks;
+  let best = 0, run = 0;
+  w.forEach(v => { run = v ? run + 1 : 0; if (run > best) best = run; });
+  const cur = currentWeekIndex();
+  let i = Math.min(cur, STREAK_WEEKS - 1);
+  if (i >= 0 && !w[i] && cur <= STREAK_WEEKS - 1) i--;
+  let current = 0;
+  for (; i >= 0 && w[i]; i--) current++;
+  return { best, current, weeksDone: w.filter(Boolean).length, cur };
+}
+
+const BADGE_RULES = {
+  "First Blood": () => Object.keys(state.completedSteps).length > 0,
+  "Backlog Buster": () => stepDone("1.1"),
+  "MCP Initiate": () => stepDone("2.1"),
+  "Handoff Hero": () => stepDone("2.2"),
+  "Inbox Ninja": () => stepDone("2.3"),
+  "Model Switcher": () => stepDone("3.4"),
+  "Streak: 3 Weeks": () => streakStats().best >= 3,
+  "Streak: 6 Weeks": () => streakStats().best >= 6,
+  "Cert Crusher": () => bossBeaten(3),
+  "Boss Slayer": () => WORLDS.every(w => bossBeaten(w.num)),
+};
+
+function syncBadges() {
+  const gained = [];
+  BADGES.forEach(b => {
+    const ok = BADGE_RULES[b.name]();
+    if (ok && !state.badges[b.name]) { state.badges[b.name] = nowIso(); gained.push(b); }
+    else if (!ok && state.badges[b.name]) { delete state.badges[b.name]; }
+  });
+  return gained;
+}
+
+// Call after every progress change. Handles saving, HUD, badges and level-ups.
+function afterChange(prevXp, opts) {
+  opts = opts || {};
+  const gained = syncBadges();
+  save();
+  const xp = totalXp();
+  const prevLevel = levelFor(prevXp).level;
+  const newLevel = levelFor(xp);
+  const leveled = newLevel.level > prevLevel;
+  updateHUD({ animate: true, leveled });
+  updateNavDots();
+  const toastDelay = opts.toastDelay != null ? opts.toastDelay : 450;
+  gained.forEach((b, i) => setTimeout(() => {
+    toast({ icon: b.icon, kicker: "Badge unlocked!", title: b.name, sub: b.how, href: "#/trophies" });
+    Sound.play("badge");
+  }, toastDelay + i * 650));
+  if (leveled) setTimeout(() => showLevelUp(newLevel), toastDelay + 400);
+}
+
+// =====================================================================
+// SOUND (WebAudio, generated, no files)
+// =====================================================================
+const Sound = {
+  ctx: null,
+  ensure() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq, start, dur, type, vol, slideTo) {
+    const ctx = this.ctx, t0 = ctx.currentTime + start;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  },
+  noise(start, dur, vol) {
+    const ctx = this.ctx, t0 = ctx.currentTime + start;
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const src = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    f.type = "lowpass"; f.frequency.value = 1400;
+    g.gain.value = vol || 0.2;
+    src.buffer = buf; src.connect(f).connect(g).connect(ctx.destination);
+    src.start(t0);
+  },
+  play(name) {
+    if (state.muted) return;
+    try {
+      if (!this.ensure()) return;
+      const seq = (notes, step, type, vol) => notes.forEach((n, i) => this.tone(n, i * step, step * 1.8, type, vol));
+      switch (name) {
+        case "tap": this.tone(740, 0, 0.05, "square", 0.04); break;
+        case "check": this.tone(880, 0, 0.09, "triangle", 0.09, 1320); break;
+        case "uncheck": this.tone(660, 0, 0.08, "triangle", 0.06, 440); break;
+        case "complete": seq([523, 659, 784, 1047], 0.075, "triangle", 0.12); break;
+        case "level": seq([523, 659, 784, 1047, 784, 1047, 1319], 0.1, "square", 0.06); break;
+        case "badge": seq([1319, 1760, 2093], 0.07, "sine", 0.09); break;
+        case "hit": this.noise(0, 0.14, 0.25); this.tone(180, 0, 0.16, "sawtooth", 0.08, 60); break;
+        case "victory": seq([392, 523, 659, 784, 1047, 1319], 0.09, "square", 0.06); break;
+        case "undo": this.tone(520, 0, 0.18, "triangle", 0.08, 260); break;
+        case "claim": seq([784, 988, 1175, 1568], 0.08, "sine", 0.1); break;
+        case "flame": this.noise(0, 0.25, 0.12); seq([440, 660, 880], 0.07, "triangle", 0.08); break;
+      }
+    } catch (e) { /* audio is optional */ }
+  },
+};
+
+// =====================================================================
+// EFFECTS
+// =====================================================================
+function toast(o) {
+  const box = $("#toasts");
+  const el = document.createElement(o.href ? "button" : "div");
+  if (o.href) el.type = "button";
+  el.className = "toast" + (o.kind === "info" ? " info" : "");
+  el.innerHTML = `<span class="ti" aria-hidden="true">${esc(o.icon || "✨")}</span><span>${o.kicker ? `<span class="tk">${esc(o.kicker)}</span><br>` : ""}<span class="tm">${esc(o.title)}</span>${o.sub ? `<br><span class="ts">${esc(o.sub)}</span>` : ""}</span>`;
+  if (o.href) el.addEventListener("click", () => { location.hash = o.href; dismiss(); });
+  box.appendChild(el);
+  let gone = false;
+  function dismiss() { if (gone) return; gone = true; el.classList.add("out"); setTimeout(() => el.remove(), 300); }
+  setTimeout(dismiss, o.duration || 3800);
+}
+
+function xpPop(text, x, y, minus) {
+  const el = document.createElement("div");
+  el.className = "xp-pop" + (minus ? " minus" : "");
+  el.textContent = text;
+  el.setAttribute("aria-hidden", "true");
+  el.style.left = x + "px"; el.style.top = y + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1500);
+}
+function popFrom(el, text, minus) {
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  xpPop(text, r.left + r.width / 2, r.top + r.height / 2, minus);
+}
+
+function confetti(count) {
+  if (reducedMotion()) return;
+  const c = document.createElement("canvas");
+  c.className = "confetti";
+  c.setAttribute("aria-hidden", "true");
+  document.body.appendChild(c);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const colors = ["#ffd166", "#ffb020", "#7c5cff", "#22d3ee", "#34d399", "#ff5d73", "#ffffff"];
+  const parts = Array.from({ length: count || 180 }, (_, i) => {
+    const fromLeft = i % 2 === 0;
+    return {
+      x: fromLeft ? -10 : W + 10, y: H * (0.55 + Math.random() * 0.3),
+      vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 9), vy: -(9 + Math.random() * 11),
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 10, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4,
+      color: colors[i % colors.length], shape: Math.random() < 0.3 ? "c" : "r",
+    };
+  });
+  const start = performance.now();
+  (function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    let alive = 0;
+    parts.forEach(p => {
+      p.vy += 0.32; p.vx *= 0.99; p.vy *= 0.99;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y < H + 20) alive++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.color;
+      if (p.shape === "c") { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 2);
+      ctx.restore();
+    });
+    if (alive && t - start < 4500) requestAnimationFrame(frame); else c.remove();
+  })(start);
+}
+
+// =====================================================================
+// MODALS
+// =====================================================================
+let modalOpen = false;
+function openModal(o) {
+  return new Promise(resolve => {
+    const prev = document.activeElement;
+    const back = document.createElement("div");
+    back.className = "modal-back";
+    back.innerHTML = `<div class="modal ${o.className || ""}" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      ${o.top || ""}<h2 id="modalTitle">${o.title}</h2>
+      <div class="modal-body">${o.body || ""}</div>
+      <div class="modal-actions">${o.actions.map((a, i) => `<button type="button" class="btn ${a.cls || ""}" data-mi="${i}">${a.label}</button>`).join("")}</div>
+    </div>`;
+    document.body.appendChild(back);
+    modalOpen = true;
+    const modal = back.firstElementChild;
+    function close(value) {
+      const inputs = {};
+      modal.querySelectorAll("input").forEach(inp => { if (inp.name) inputs[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; });
+      document.removeEventListener("keydown", onKey, true);
+      back.classList.add("out");
+      setTimeout(() => back.remove(), 180);
+      modalOpen = false;
+      if (prev && prev.focus && document.contains(prev)) prev.focus();
+      resolve({ value, inputs });
+    }
+    function onKey(e) {
+      if (e.key === "Escape" && o.dismissable !== false) { e.preventDefault(); close(null); }
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type === "text") { e.preventDefault(); const p = o.actions.findIndex(a => a.primary); close(o.actions[p >= 0 ? p : 0].value); }
+      if (e.key === "Tab") {
+        const f = Array.from(modal.querySelectorAll("button, input, a[href]")).filter(x => !x.disabled);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+    document.addEventListener("keydown", onKey, true);
+    back.addEventListener("click", e => {
+      const b = e.target.closest("[data-mi]");
+      if (b) { Sound.play("tap"); close(o.actions[+b.dataset.mi].value); }
+      else if (e.target === back && o.dismissable !== false) close(null);
+    });
+    const focusEl = modal.querySelector("input[type=text]") || modal.querySelector(".btn.primary, .btn.gold, .btn.danger") || modal.querySelector("button");
+    setTimeout(() => focusEl && focusEl.focus(), 30);
+  });
+}
+const confirmModal = (title, body, okLabel, okCls) =>
+  openModal({ title, body, actions: [{ label: "Cancel", value: false, cls: "ghost" }, { label: okLabel, value: true, cls: okCls || "primary", primary: true }] })
+    .then(r => r.value === true);
+
+function showLevelUp(lvl) {
+  confetti(220);
+  Sound.play("level");
+  const claimed = !!state.claimedRewards[lvl.level];
+  openModal({
+    className: "levelup",
+    top: `<div class="lu-orb" aria-hidden="true">${lvl.level}</div>`,
+    title: "LEVEL UP!",
+    body: `<p class="lu-rank">Level ${lvl.level} · ${esc(lvl.title)}</p>
+      <p>Nice work, ${esc(state.playerName)}. You earned this.</p>
+      <div class="lu-reward">🎁 <strong>Reward unlocked:</strong> ${esc(lvl.reward)}</div>`,
+    actions: claimed
+      ? [{ label: "Keep going ▶", value: "ok", cls: "gold", primary: true }]
+      : [{ label: "Later", value: "ok", cls: "ghost" }, { label: "Claim it 🎁", value: "claim", cls: "gold", primary: true }],
+  }).then(r => {
+    if (r.value === "claim") claimReward(lvl.level, null);
+  });
+}
+
+// =====================================================================
+// HUD + NAV
+// =====================================================================
+let hudShownXp = null;
+function updateHUD(o) {
+  o = o || {};
+  const xp = totalXp();
+  const lvl = levelFor(xp), nxt = nextLevelFor(xp);
+  const pct = nxt ? Math.round(((xp - lvl.minXp) / (nxt.minXp - lvl.minXp)) * 100) : 100;
+  $("#hudLevelNum").textContent = lvl.level;
+  $("#hudName").textContent = state.playerName;
+  $("#hudRank").textContent = lvl.title;
+  $("#hudLevel").setAttribute("aria-label", `Level ${lvl.level}, ${lvl.title}. Open rewards`);
+  const text = nxt ? `${xp} XP · ${nxt.minXp - xp} to Lv ${nxt.level}` : `${xp} XP · Max level!`;
+  const fill = $("#hudXpFill"), bar = $("#hudXpBar");
+  bar.setAttribute("aria-valuenow", String(pct));
+  bar.setAttribute("aria-valuetext", text);
+  if (o.animate && o.leveled && !reducedMotion()) {
+    fill.style.width = "100%";
+    setTimeout(() => {
+      fill.style.transition = "none"; fill.style.width = "0%";
+      void fill.offsetWidth;
+      fill.style.transition = ""; fill.style.width = pct + "%";
+    }, 850);
+  } else {
+    fill.style.width = pct + "%";
+  }
+  if (o.animate && hudShownXp != null && hudShownXp !== xp && !reducedMotion()) {
+    const from = hudShownXp, to = xp, t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 800);
+      const v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      const n = nextLevelFor(v), l = levelFor(v);
+      $("#hudXpText").textContent = k < 1 ? (n ? `${v} XP · ${n.minXp - v} to Lv ${n.level}` : `${v} XP`) : text;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    const hud = $("#hud"); hud.classList.remove("bump"); void hud.offsetWidth; hud.classList.add("bump");
+  } else {
+    $("#hudXpText").textContent = text;
+  }
+  hudShownXp = xp;
+  const st = streakStats();
+  $("#hudStreakNum").textContent = st.current;
+  $("#hudStreak").classList.toggle("on", st.current > 0);
+  $("#hudStreak").setAttribute("aria-label", `Application streak: ${st.current} week${st.current === 1 ? "" : "s"}. Open streak`);
+  const bc = Object.keys(state.badges).length;
+  $("#hudBadgeNum").textContent = bc;
+  $("#hudBadges").setAttribute("aria-label", `${bc} of ${BADGES.length} badges. Open trophy room`);
+  $("#muteIco").textContent = state.muted ? "🔇" : "🔊";
+  $("#muteBtn").setAttribute("aria-pressed", String(!state.muted));
+  $("#muteBtn").setAttribute("aria-label", state.muted ? "Sound off. Turn sound on" : "Sound on. Turn sound off");
+}
+
+function claimableCount() {
+  const lvl = levelFor(totalXp()).level;
+  return LEVELS.filter(l => l.level <= lvl && !state.claimedRewards[l.level]).length;
+}
+function updateNavDots() {
+  document.querySelectorAll(".tab .dot").forEach(d => d.remove());
+  const add = (tab, n, label) => {
+    if (!n) return;
+    const a = document.querySelector(`.tab[data-tab="${tab}"]`);
+    const d = document.createElement("span"); d.className = "dot"; d.textContent = n; d.setAttribute("aria-label", label);
+    a.appendChild(d);
+  };
+  add("rewards", claimableCount(), "rewards ready to claim");
+}
+
+// =====================================================================
+// VIEWS
+// =====================================================================
+function trackChip(t) { return `<span class="chip ${t.toLowerCase()}">${esc(t)}</span>`; }
+
+function resIcon(href) {
+  if (/youtube\.com/.test(href)) return `<span class="ri yt" aria-hidden="true">▶</span>`;
+  if (/microsoft\.com/.test(href)) return `<span class="ri ms" aria-hidden="true"></span>`;
+  if (/modelcontextprotocol/.test(href)) return `<span class="ri mcp" aria-hidden="true">⌁</span>`;
+  if (/opencode\.ai/.test(href)) return `<span class="ri oc" aria-hidden="true">&gt;_</span>`;
+  if (/google\.com\/mail|support\.google/.test(href)) return `<span class="ri gm" aria-hidden="true">M</span>`;
+  if (/linkedin\.com/.test(href)) return `<span class="ri li" aria-hidden="true">in</span>`;
+  return `<span class="ri link" aria-hidden="true">↗</span>`;
+}
+function resButton(r) {
+  return `<a class="btn res-btn" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer">${resIcon(r.href)}<span>${esc(r.label)}</span><span class="ext" aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>`;
+}
+
+function nextMoveCard() {
+  const nm = nextMove();
+  const doneSteps = Object.keys(state.completedSteps).length;
+  const doneBosses = Object.keys(state.bossesBeaten).length;
+  const overall = `<div class="overall"><span class="chip">✅ ${doneSteps} of ${ALL_STEPS.length} steps</span><span class="chip">⚔️ ${doneBosses} of ${WORLDS.length} bosses</span><span class="chip xp">⭐ ${totalXp()} / ${MAX_XP} XP</span></div>`;
+  if (!nm) {
+    return `<section class="card next-move" aria-labelledby="nmTitle">
+      <div class="eyebrow">Roadmap complete</div>
+      <h2 id="nmTitle">🏆 Every quest and boss is done!</h2>
+      <p class="muted">You're a Forward Deployed Hero. Keep the weekly application streak alive and go claim your rewards.</p>
+      <a class="btn gold" href="#/rewards">Open rewards 🎁</a>${overall}</section>`;
+  }
+  if (nm.type === "boss") {
+    const b = nm.world.boss;
+    return `<section class="card next-move boss" aria-labelledby="nmTitle">
+      <div class="eyebrow">Your one next move</div>
+      <h2 id="nmTitle">${b.emoji} Boss battle: ${esc(b.name)}</h2>
+      <div class="row"><span class="chip">World ${nm.world.num} · ${esc(nm.world.world)}</span><span class="chip">⏱ ${esc(b.time)}</span><span class="chip xp">+${b.xp} XP</span></div>
+      <button type="button" class="btn danger xl" data-action="go" data-href="${nm.href}">⚔️ Face the boss</button>${overall}</section>`;
+  }
+  const s = nm.step;
+  return `<section class="card next-move" aria-labelledby="nmTitle">
+    <div class="eyebrow">Your one next move</div>
+    <h2 id="nmTitle">Step ${s.num} · ${esc(s.title)}</h2>
+    <div class="row"><span class="chip">World ${nm.world.num} · ${esc(nm.world.world)}</span><span class="chip">⏱ ${esc(s.time)}</span><span class="chip xp">+${s.xp} XP</span></div>
+    <button type="button" class="btn primary xl" data-action="go" data-href="${nm.href}">Start quest ▶</button>${overall}</section>`;
+}
+
+const MAP_POS = { 1: [92, 82], 2: [268, 236], 3: [92, 396], 4: [268, 552], finish: [180, 650] };
+const MAP_SEGS = [
+  "M92,82 C92,170 268,148 268,236",
+  "M268,236 C268,326 92,306 92,396",
+  "M92,396 C92,486 268,462 268,552",
+  "M268,552 C268,612 180,600 180,650",
+];
+
+function viewMap() {
+  const nm = nextMove();
+  const curWorld = nm ? nm.world.num : null;
+  const allDone = WORLDS.every(worldComplete);
+  const pct = (x, total) => (x / total * 100).toFixed(3) + "%";
+  const segs = MAP_SEGS.map((d, i) => `<path class="seg-base" d="${d}"/><path class="seg-dash" d="${d}"/>${bossBeaten(i + 1) ? `<path class="seg-lit" d="${d}"/>` : ""}`).join("");
+  const nodes = WORLDS.map(w => {
+    const [x, y] = MAP_POS[w.num];
+    const unlocked = worldUnlocked(w), complete = worldComplete(w);
+    const cls = complete ? "complete" : unlocked ? "active" : "locked";
+    const done = worldStepsDone(w) + (bossBeaten(w.num) ? 1 : 0), total = w.steps.length + 1;
+    const status = complete ? "Complete" : unlocked ? `${done} of ${total} done` : "Locked";
+    const side = x < 180 ? "right" : "left";
+    const labelPos = side === "right" ? `left:${pct(x + 58, 360)}` : `right:${pct(360 - x + 58, 360)}`;
+    return `<button type="button" class="node ${cls}" style="left:${pct(x, 360)};top:${pct(y, 710)};--p:${Math.round(worldProgress(w) * 100)}"
+        data-action="go" data-href="#/world/${w.num}" aria-label="World ${w.num}: ${esc(w.world)}. ${status}.">
+        <span class="face" aria-hidden="true">${w.emoji}</span>
+        ${complete ? `<span class="tick" aria-hidden="true">✓</span>` : !unlocked ? `<span class="lock" aria-hidden="true">🔒</span>` : ""}
+      </button>
+      <div class="node-label ${side} ${unlocked ? "" : "locked"}" style="${labelPos};top:${pct(y, 710)}" aria-hidden="true">
+        <div class="wn">World ${w.num} · ${esc(w.weeks)}</div>
+        <div class="wt">${esc(w.world)}</div>
+        <div class="ws">${complete ? "⭐ Complete" : unlocked ? `${done}/${total} quests${bossUnlocked(w) && !bossBeaten(w.num) ? " · ⚔️ Boss ready" : ""}` : `🔒 Beat Boss ${w.num - 1} to unlock`}</div>
+      </div>`;
+  }).join("");
+  const [fx, fy] = MAP_POS.finish;
+  const finish = `<button type="button" class="node finish ${allDone ? "complete" : "locked"}" style="left:${pct(fx, 360)};top:${pct(fy, 710)};--p:${allDone ? 100 : 0}" data-action="go" data-href="${allDone ? "#/rewards" : "#/map"}" aria-label="Finish line: land the IAM job. ${allDone ? "Reached" : "Not reached yet"}." ${allDone ? "" : "disabled"}><span class="face" aria-hidden="true">🏆</span></button>
+    <div class="node-label right ${allDone ? "" : "locked"}" style="left:${pct(fx + 44, 360)};top:${pct(fy, 710)}" aria-hidden="true"><div class="wn">Finish line</div><div class="wt">Land the IAM job</div></div>`;
+  let pin = "";
+  if (curWorld) {
+    const [px, py] = MAP_POS[curWorld];
+    pin = `<div class="you-pin" style="left:${pct(px, 360)};top:calc(${pct(py, 710)} - min(13vw, 58px))" aria-hidden="true"><span>📍 ${esc(state.playerName)}</span></div>`;
+  }
+  const deco = `<text class="deco" x="250" y="110">🌲</text><text class="deco" x="290" y="140">🌲</text><text class="deco" x="20" y="250">⛰️</text>
+    <text class="deco" x="300" y="380">✨</text><text class="deco" x="40" y="540">🌵</text><text class="deco" x="60" y="690">🎉</text>`;
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">Hey ${esc(state.playerName)} 👋</h1><p>One step at a time. You only need to do the next move.</p></div>
+    ${nextMoveCard()}
+    <h2 class="section-title">World map</h2>
+    <div class="map-wrap"><div class="map">
+      <svg viewBox="0 0 360 710" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="litGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+        ${deco}${segs}
+      </svg>
+      ${nodes}${finish}${pin}
+    </div></div>
+    <p class="map-hint">Tap a world to see its quests. Beat a world's boss to open the next one.</p>
+  </section>`;
+}
+
+function backBtn(href, label) {
+  return `<button type="button" class="btn ghost back-btn" data-action="go" data-href="${href}"><span aria-hidden="true">←</span> ${esc(label)}</button>`;
+}
+
+function viewWorld(n) {
+  const w = WORLDS.find(x => x.num === n);
+  if (!w) return viewNotFound();
+  const unlocked = worldUnlocked(w);
+  const nm = nextMove();
+  const done = worldStepsDone(w) + (bossBeaten(w.num) ? 1 : 0), total = w.steps.length + 1;
+  const rows = w.steps.map(s => {
+    const d = stepDone(s.num);
+    const isNext = nm && nm.type === "step" && nm.step.num === s.num;
+    return `<button type="button" class="qrow ${d ? "done" : ""} ${isNext ? "next" : ""}" data-action="go" data-href="#/quest/${s.num}" ${unlocked ? "" : "disabled"}
+        aria-label="Step ${s.num}: ${esc(s.title)}. ${d ? "Completed" : isNext ? "Your next move" : "Not done"}. ${s.xp} XP.">
+      <span class="qnum" aria-hidden="true">${d ? "✓" : s.num}</span>
+      <span class="qmain"><span class="qtitle">${esc(s.title)}</span>
+        <span class="qmeta">${isNext ? `<span class="next-tag">NEXT</span>` : ""}<span>⏱ ${esc(s.time)}</span>${trackChip(s.track)}</span></span>
+      <span class="chip xp" aria-hidden="true">+${s.xp}</span>
+    </button>`;
+  }).join("");
+  const b = w.boss, bu = bossUnlocked(w), bb = bossBeaten(w.num);
+  const bossState = bb ? "beaten" : bu ? "ready" : "";
+  const bossRow = `<button type="button" class="qrow boss ${bossState}" data-action="go" data-href="#/boss/${w.num}" ${unlocked ? "" : "disabled"}
+      aria-label="Boss battle: ${esc(b.name)}. ${bb ? "Defeated" : bu ? "Ready to fight" : "Locked until all steps are done"}. ${b.xp} XP.">
+    <span class="qnum" aria-hidden="true">${bb ? "👑" : bu ? b.emoji : "🔒"}</span>
+    <span class="qmain"><span class="qtitle">⚔️ Boss · ${esc(b.name)}</span>
+      <span class="qmeta">${bb ? `<span class="chip good">Defeated</span>` : bu ? `<span class="chip warn">Ready to fight!</span>` : `<span>Finish ${w.steps.length - worldStepsDone(w)} more step${w.steps.length - worldStepsDone(w) === 1 ? "" : "s"} to unlock</span>`}</span></span>
+    <span class="chip xp" aria-hidden="true">+${b.xp}</span>
+  </button>`;
+  const prev = WORLDS.find(x => x.num === n - 1);
+  return `<section class="screen">
+    ${backBtn("#/map", "Map")}
+    <div class="card">
+      <div class="world-hero">
+        <div class="world-emoji" aria-hidden="true">${w.emoji}</div>
+        <div><div class="eyebrow">World ${w.num} · ${esc(w.weeks)}</div><h1 tabindex="-1">${esc(w.world)}</h1><p>${esc(w.quest)} · ${esc(w.focus)}</p></div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="World progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div style="width:${done / total * 100}%"></div></div>
+      <p class="small muted" style="margin:8px 0 0">${done} of ${total} quests done</p>
+    </div>
+    ${unlocked ? "" : `<div class="locked-note"><span style="font-size:28px" aria-hidden="true">🔒</span><span>This world is locked. Beat <strong>Boss ${prev.num}: ${esc(prev.boss.name)}</strong> in ${esc(prev.world)} to open it. No rush: one world at a time.</span></div>`}
+    <h2 class="section-title">Quests</h2>
+    <div class="qlist">${rows}${bossRow}</div>
+  </section>`;
+}
+
+function viewQuest(num) {
+  const s = STEP_BY_NUM[num];
+  if (!s) return viewNotFound();
+  const w = s.world;
+  if (!worldUnlocked(w)) return `<section class="screen">${backBtn(`#/world/${w.num}`, w.world)}<div class="card"><h1 tabindex="-1">🔒 Locked</h1><p class="muted">Step ${esc(s.num)} is in a world you haven't opened yet. Finish the world before it first.</p><button class="btn primary" type="button" data-action="go" data-href="#/map">Back to the map</button></div></section>`;
+  const d = stepDone(s.num);
+  const nm = nextMove();
+  const isNext = nm && nm.type === "step" && nm.step.num === s.num;
+  const subs = state.subtasks[s.num] || [];
+  const ticked = s.do.filter((_, i) => subs[i]).length;
+  const todos = s.do.map((t, i) => `<li><label class="todo"><input type="checkbox" id="sub-${s.num}-${i}" data-action="sub" data-num="${s.num}" data-i="${i}" ${subs[i] ? "checked" : ""}><span>${fmt(t)}</span></label></li>`).join("");
+  const res = s.resources.length ? `<h2>📚 Resources</h2><div class="res-grid">${s.resources.map(resButton).join("")}</div>` : "";
+  const tmpl = s.template ? `<h2>📝 Handoff note template</h2><pre class="template" id="tmplText">${esc(HANDOFF_TEMPLATE)}</pre>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-action="copy-template">📋 Copy template</button><button type="button" class="btn sm" data-action="download-template">⬇️ Download .md</button></div>` : "";
+  const bossBlocked = bossBeaten(w.num);
+  let footer;
+  if (d) {
+    const after = nextMove();
+    const nextBtn = after
+      ? `<button type="button" class="btn ${after.type === "boss" ? "danger" : "primary"} xl" data-action="go" data-href="${after.href}">${after.type === "boss" ? `⚔️ Next move: fight ${esc(after.world.boss.name)}` : `Next move: Step ${after.step.num} ▶`}</button>`
+      : `<button type="button" class="btn gold xl" data-action="go" data-href="#/map">🏆 All done! Back to map</button>`;
+    footer = `<div class="done-banner"><span class="big" aria-hidden="true">🎉</span><span>Quest complete · +${s.xp} XP earned<br><span class="small muted">${esc(niceDate(state.completedSteps[s.num]))}</span></span></div>
+      ${nextBtn}
+      <div class="undo-row"><button type="button" class="btn ghost sm" data-action="undo" data-num="${s.num}" ${bossBlocked ? "disabled" : ""}>↩ Undo (misclick?)</button>
+      ${bossBlocked ? `<span class="small muted">Boss ${w.num} is beaten, so undo the boss first.</span>` : ""}</div>`;
+  } else {
+    footer = `<button type="button" class="btn primary xl" id="completeBtn" data-action="complete" data-num="${s.num}">✅ Complete quest · +${s.xp} XP</button>
+      <p class="small muted" style="text-align:center;margin:10px 0 0">Tap this when the “done when” check is true.</p>`;
+  }
+  return `<section class="screen">
+    ${backBtn(`#/world/${w.num}`, `World ${w.num} · ${w.world}`)}
+    <article class="card qcard">
+      <div class="chips"><span class="chip">STEP ${s.num}</span>${trackChip(s.track)}<span class="chip">⏱ ${esc(s.time)}</span><span class="chip xp">+${s.xp} XP</span></div>
+      <h1 tabindex="-1">${esc(s.title)}</h1>
+      ${isNext ? `<div class="next-flag">🎯 This is your next move. Just this one.</div>` : ""}
+      <h2>🧭 To-do <span class="count">${ticked} of ${s.do.length} ticked</span></h2>
+      <ul class="todos">${todos}</ul>
+      <h2>✅ Done when</h2>
+      <div class="done-when"><p>${fmt(s.doneWhen)}</p></div>
+      ${res}${tmpl}
+      <div class="builds"><span aria-hidden="true">${w.boss.emoji}</span><span>Builds toward Boss ${w.num}: ${esc(w.boss.name)}</span></div>
+      <div class="qfooter">${footer}</div>
+    </article>
+  </section>`;
+}
+
+function viewBoss(n) {
+  const w = WORLDS.find(x => x.num === n);
+  if (!w) return viewNotFound();
+  const b = w.boss;
+  const unlocked = bossUnlocked(w), beaten = bossBeaten(w.num);
+  const hp = beaten ? 0 : b.xp;
+  const arena = `<div class="card arena ${unlocked || beaten ? "" : "locked"}" id="arena">
+    <span class="boss-tag">BOSS · WORLD ${w.num}</span><br>
+    <span class="boss-sprite ${beaten ? "dead" : ""}" id="bossSprite" aria-hidden="true">${b.emoji}</span>
+    <h1 class="boss-name" tabindex="-1">${esc(b.name)}</h1>
+    <div class="hp"><div class="hp-label"><span>HP</span><span id="hpText">${hp} / ${b.xp}</span></div>
+      <div class="hpbar" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="${b.xp}" aria-valuenow="${hp}" id="hpBar"><div class="hpghost" id="hpGhost" style="width:${hp / b.xp * 100}%"></div><div class="hpfill" id="hpFill" style="width:${hp / b.xp * 100}%; position:relative"></div></div></div>
+  </div>`;
+  const info = `<h2 class="section-title" style="margin-top:0">⚔️ Your real-world challenge</h2><p style="margin:0;font-size:17px;font-weight:700">${fmt(b.challenge)}</p>
+    <h2 class="section-title">🏁 Win when</h2><p style="margin:0">${fmt(b.winWhen)}</p>
+    <div class="row" style="margin-top:12px"><span class="chip">⏱ ${esc(b.time)}</span><span class="chip xp">+${b.xp} XP</span></div>`;
+  let action;
+  if (!worldUnlocked(w)) {
+    action = `<div class="locked-note"><span aria-hidden="true" style="font-size:26px">🔒</span><span>This world is still locked.</span></div>`;
+  } else if (beaten) {
+    const after = nextMove();
+    action = `<div class="victory"><div class="big" aria-hidden="true">👑</div><h2>Boss defeated!</h2><p class="muted small">${esc(niceDate(state.bossesBeaten[String(w.num)]))} · +${b.xp} XP</p></div>
+      ${after ? `<button type="button" class="btn primary xl" data-action="go" data-href="${after.href}">Next move: ${after.type === "boss" ? esc(after.world.boss.name) : `Step ${after.step.num}`} ▶</button>` : `<button type="button" class="btn gold xl" data-action="go" data-href="#/rewards">🏆 Claim your rewards</button>`}
+      <div class="undo-row"><button type="button" class="btn ghost sm" data-action="undo-boss" data-n="${w.num}">↩ Undo (misclick?)</button></div>`;
+  } else if (!unlocked) {
+    action = `<div class="locked-note" style="display:block"><strong style="color:var(--text)">🔒 Finish this world's steps to unlock the fight</strong>
+      <ul class="req-list">${w.steps.map(s => `<li><span class="${stepDone(s.num) ? "ok" : ""}" aria-hidden="true">${stepDone(s.num) ? "✓" : "○"}</span><button type="button" class="btn ghost sm" data-action="go" data-href="#/quest/${s.num}">Step ${s.num} · ${esc(s.title)}<span class="sr-only">${stepDone(s.num) ? " (done)" : " (not done)"}</span></button></li>`).join("")}</ul></div>`;
+  } else {
+    action = `<label class="confirm"><input type="checkbox" id="bossConfirm" data-action="boss-confirm"><span><strong>I really did this challenge in real life.</strong><br><span class="small muted">Be honest. The XP only means something if the win is real.</span></span></label>
+      <button type="button" class="btn danger xl" id="defeatBtn" data-action="defeat" data-n="${w.num}" disabled>⚔️ Defeat boss</button>`;
+  }
+  return `<section class="screen">
+    ${backBtn(`#/world/${w.num}`, `World ${w.num} · ${w.world}`)}
+    ${arena}
+    <div class="card">${info}<div style="margin-top:16px">${action}</div></div>
+  </section>`;
+}
+
+function viewTrophies() {
+  const count = Object.keys(state.badges).length;
+  const grid = BADGES.map(b => {
+    const got = state.badges[b.name];
+    return `<div class="badge ${got ? "" : "locked"}" role="listitem" aria-label="${esc(b.name)}: ${got ? "unlocked" : "locked"}. ${esc(b.how)}">
+      ${got ? "" : `<span class="lockico" aria-hidden="true">🔒</span>`}
+      <div class="medal" aria-hidden="true"><span>${b.icon}</span></div>
+      <h3>${esc(b.name)}</h3><p>${esc(b.how)}</p>
+      ${got ? `<div class="when">Unlocked ${esc(niceDate(got))}</div>` : ""}
+    </div>`;
+  }).join("");
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">🏆 Trophy room</h1><p>${count} of ${BADGES.length} badges unlocked. Locked ones show what to do.</p></div>
+    <div class="progress" role="progressbar" aria-label="Badges unlocked" aria-valuemin="0" aria-valuemax="${BADGES.length}" aria-valuenow="${count}" style="margin:0 4px 16px"><div style="width:${count / BADGES.length * 100}%; background:linear-gradient(90deg,var(--xp2),var(--xp))"></div></div>
+    <div class="badge-grid" role="list">${grid}</div>
+  </section>`;
+}
+
+function viewRewards() {
+  const xp = totalXp(), lvl = levelFor(xp);
+  const rows = LEVELS.map(l => {
+    const reached = xp >= l.minXp, claimed = state.claimedRewards[l.level];
+    let act;
+    if (claimed) act = `<span class="chip good">✓ Claimed ${esc(niceDate(claimed))}</span>`;
+    else if (reached) act = `<button type="button" class="btn gold sm" data-action="claim" data-level="${l.level}">Claim 🎁</button>`;
+    else act = `<span class="chip">🔒 ${l.minXp - xp} XP to go</span>`;
+    return `<div class="reward ${reached ? "unlocked" : ""} ${claimed ? "claimed" : ""}">
+      <div class="lv"><small>LV</small><b>${l.level}</b></div>
+      <div class="rmain"><div class="rt">${esc(l.title)} ${l.level === lvl.level ? `<span class="chip xp">You are here</span>` : ""}</div>
+        <div class="rr">🎁 ${esc(l.reward)}</div>
+        <div class="small muted" style="margin-top:2px">${l.minXp === 0 ? "Start" : `${l.minXp} XP`}</div></div>
+      <div class="ract">${act}</div>
+    </div>`;
+  }).join("");
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">🎁 Rewards</h1><p>Real-life treats for leveling up. Rewards are ideas. Swap any of them for something you'd enjoy more.</p></div>
+    ${rows}
+  </section>`;
+}
+
+function viewStreak() {
+  const st = streakStats();
+  const cur = st.cur;
+  const inRange = cur >= 0 && cur < STREAK_WEEKS;
+  const slots = state.streakWeeks.map((on, i) => {
+    const ws = weekStart(i), we = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 6);
+    const future = i > cur;
+    return `<button type="button" class="flame-slot ${on ? "on" : ""} ${i === cur ? "current" : ""}" id="flame-${i}" data-action="toggle-week" data-i="${i}" ${future ? "disabled" : ""}
+        aria-pressed="${on}" aria-label="Week ${i + 1}, ${shortDate(ws)} to ${shortDate(we)}: ${on ? "applied" : "not marked"}${i === cur ? ", this week" : ""}${future ? ", upcoming" : ""}">
+      <span class="f" aria-hidden="true">🔥</span><span class="w">W${i + 1}</span></button>`;
+  }).join("");
+  let mainBtn;
+  if (cur < 0) mainBtn = `<button type="button" class="btn fire xl" disabled>Week 1 starts Mon, Dec 7</button>`;
+  else if (cur >= STREAK_WEEKS) mainBtn = `<button type="button" class="btn fire xl" disabled>The 12 weeks are done. Amazing run!</button>`;
+  else if (state.streakWeeks[cur]) mainBtn = `<button type="button" class="btn xl" data-action="toggle-week" data-i="${cur}" aria-pressed="true">✓ Week ${cur + 1} marked. Tap to undo</button>`;
+  else mainBtn = `<button type="button" class="btn fire xl" id="appliedBtn" data-action="toggle-week" data-i="${cur}" aria-pressed="false">🔥 I applied this week</button>`;
+  const ws = inRange ? weekStart(cur) : null;
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">🔥 Application streak</h1><p>${inRange ? `This is week ${cur + 1} of 12 (${shortDate(ws)} – ${shortDate(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 6))}).` : "12 weeks, starting Mon, Dec 7, 2026."} A week counts when you send at least one application.</p></div>
+    <div class="card">
+      <div class="flames">${slots}</div>
+      <div class="stat-row">
+        <div class="stat"><b>${st.current}</b><span>Current streak</span></div>
+        <div class="stat"><b>${st.best}</b><span>Best streak</span></div>
+        <div class="stat"><b>${st.weeksDone}/12</b><span>Weeks applied</span></div>
+      </div>
+      ${mainBtn}
+      <p class="small muted" style="margin:12px 0 0">Three weeks in a row earns the Streak: 3 Weeks badge, six earns Streak: 6 Weeks. Missed marking a past week? Tap its flame to fix it.</p>
+    </div>
+  </section>`;
+}
+
+function viewToday() {
+  ensureDaily();
+  const now = new Date(), dow = now.getDay();
+  const items = DAILY_QUESTS.map(q => {
+    const on = !!state.daily.checks[q.id];
+    const applyDay = q.days ? q.days.includes(dow) : true;
+    return `<label class="today-item ${on ? "checked" : ""}"><input type="checkbox" id="daily-${q.id}" data-action="daily" data-id="${q.id}" ${on ? "checked" : ""}>
+      <span><span class="tt">${esc(q.title)}</span> <span class="chip">${esc(q.lead)}</span> ${q.days ? (applyDay ? `<span class="chip warn">Apply day</span>` : `<span class="chip">Optional today</span>`) : ""}<br><span class="td">${esc(q.detail)}</span></span></label>`;
+  }).join("");
+  const doneCount = DAILY_QUESTS.filter(q => state.daily.checks[q.id]).length;
+  const rhythm = RHYTHM.map(r => `<tr class="${r.days.includes(dow) ? "today" : ""}"><td>${esc(r.when)}${r.days.includes(dow) && r.days.length < 7 ? ' <span class="sr-only">(today)</span>' : ""}</td><td>${esc(r.what)}</td><td style="white-space:nowrap">${esc(r.time)}</td></tr>`).join("");
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">☀️ Today</h1><p>${esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}</p></div>
+    ${nextMoveCard()}
+    <h2 class="section-title">Daily quests (optional) · ${doneCount}/${DAILY_QUESTS.length}</h2>
+    <div class="card">${items}<p class="small muted" style="margin:12px 0 0">Small extras. They don't add XP, they just keep you moving. They reset every day.</p></div>
+    <h2 class="section-title">Your weekly rhythm</h2>
+    <div class="card"><p style="margin:0 0 10px">You have two jobs, so keep it small. About 5 hours a week is enough.</p>
+      <div style="overflow-x:auto"><table class="rhythm"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Time</th></tr></thead><tbody>${rhythm}</tbody></table></div></div>
+  </section>`;
+}
+
+function viewMore() {
+  const parked = PARKED.map(p => `<li><span class="chip ${p.tone || ""}" style="flex:none">${esc(p.status)}</span><div><div class="pt">${esc(p.title)}</div><div class="pd">${esc(p.detail)}</div></div></li>`).join("");
+  return `<section class="screen">
+    <div class="page-head"><h1 tabindex="-1">⚙️ More</h1><p>Settings, backups, and the extras from your roadmap.</p></div>
+    <div class="callout"><b>Dad's main goal:</b> Land an IAM, Azure, or Entra job within about 3 months, with FDE running alongside it. Keep applying every week, especially to TCS, Wipro, Infosys, and Cognizant.</div>
+
+    <h2 class="section-title">Player</h2>
+    <div class="card">
+      <label for="nameInput" style="font-weight:800;display:block;margin-bottom:8px">Player name</label>
+      <div class="field"><input type="text" id="nameInput" maxlength="30" value="${esc(state.playerName)}" autocomplete="off"><button type="button" class="btn primary" data-action="save-name">Save</button></div>
+      <div class="row" style="margin-top:14px"><span>Sound effects</span><span class="spacer"></span><button type="button" class="btn sm" data-action="toggle-mute" aria-pressed="${!state.muted}">${state.muted ? "🔇 Off" : "🔊 On"}</button></div>
+    </div>
+
+    <h2 class="section-title">Cloud sync (phone + laptop)</h2>
+    <div class="card" id="syncPanel">${Sync.panelHtml()}</div>
+
+    <h2 class="section-title">Backup your progress</h2>
+    <div class="card">
+      <p class="muted" style="margin:0 0 12px">Progress is saved in this browser automatically, even without signing in. Export a file now and then so you never lose it.</p>
+      <div class="row"><button type="button" class="btn primary" data-action="export">⬇️ Export progress</button><button type="button" class="btn" data-action="import">⬆️ Import progress</button><span class="spacer"></span><button type="button" class="btn ghost" data-action="reset" style="color:#ff9aa8">🗑️ Reset</button></div>
+    </div>
+
+    <h2 class="section-title">Handoff note template</h2>
+    <div class="card"><p class="muted" style="margin:0 0 10px">For step 2.2. Copy it and fill it in at the end of each task.</p>
+      <pre class="template">${esc(HANDOFF_TEMPLATE)}</pre>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-action="copy-template">📋 Copy template</button><button type="button" class="btn sm" data-action="download-template">⬇️ Download .md</button></div></div>
+
+    <h2 class="section-title">Parked / later</h2>
+    <div class="card"><p class="muted" style="margin:0 0 4px">Side quests for later. You can ignore these for now. They are not blocking anything.</p>
+      <ul class="parked">${parked}</ul>
+      <div class="row" style="margin-top:8px">${resButton({ label: "Board video", href: BOARD_VIDEO })}</div></div>
+
+    <h2 class="section-title">Dad's guidance tracker</h2>
+    <div class="card"><p class="muted" style="margin:0 0 10px">Your FDE tracker, Amjad's FDE Journey, keeps Dad's full action list.</p>${resButton({ label: "Open tracker", href: DAD_TRACKER })}</div>
+
+    <p class="footnote">Based on “Amjad's Roadmap: One Step at a Time” (Dec 7, 2026). Progress is saved on this device. Signing in to sync is optional. No tracking.</p>
+  </section>`;
+}
+
+function viewNotFound() {
+  return `<section class="screen"><div class="card"><h1 tabindex="-1">Lost in the fog 🌫️</h1><p class="muted">That page doesn't exist.</p><button class="btn primary" type="button" data-action="go" data-href="#/map">Back to the map</button></div></section>`;
+}
+
+// =====================================================================
+// ROUTER + RENDER
+// =====================================================================
+function parseRoute() {
+  // A sign-in link returns with auth data in the hash; show the map while sync reads it.
+  if (AUTH_HASH_RE.test(location.hash)) return { name: "map", arg: undefined };
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  return { name: parts[0] || "map", arg: parts[1] };
+}
+
+let lastRouteKey = null;
+function render() {
+  ensureDaily();
+  const r = parseRoute();
+  const key = r.name + "/" + (r.arg || "");
+  const routeChanged = key !== lastRouteKey;
+  lastRouteKey = key;
+  const activeId = !routeChanged && document.activeElement && document.activeElement.id;
+  let html;
+  switch (r.name) {
+    case "map": html = viewMap(); break;
+    case "world": html = viewWorld(parseInt(r.arg, 10)); break;
+    case "quest": html = viewQuest(r.arg); break;
+    case "boss": html = viewBoss(parseInt(r.arg, 10)); break;
+    case "trophies": html = viewTrophies(); break;
+    case "rewards": html = viewRewards(); break;
+    case "streak": html = viewStreak(); break;
+    case "today": html = viewToday(); break;
+    case "more": html = viewMore(); break;
+    default: html = viewNotFound();
+  }
+  const main = $("#main");
+  main.innerHTML = html;
+  const tabFor = { map: "map", world: "map", quest: "map", boss: "map", today: "today", streak: "streak", trophies: "trophies", rewards: "rewards", more: "more" }[r.name];
+  document.querySelectorAll(".tab").forEach(t => { if (t.dataset.tab === tabFor) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
+  if (routeChanged) {
+    window.scrollTo(0, 0);
+    const h = main.querySelector("h1");
+    if (h && !modalOpen) h.focus({ preventScroll: true });
+    document.title = (h ? h.textContent.trim() + " · " : "") + "Amjad's Quest";
+  } else {
+    main.querySelectorAll(".screen").forEach(s => { s.style.animation = "none"; });
+    if (activeId) { const el = document.getElementById(activeId); if (el) el.focus({ preventScroll: true }); }
+  }
+  updateNavDots();
+}
+
+// =====================================================================
+// ACTIONS
+// =====================================================================
+function completeStep(num, btn) {
+  if (stepDone(num)) return;
+  const s = STEP_BY_NUM[num];
+  if (!s || !worldUnlocked(s.world)) return;
+  const prevXp = totalXp();
+  state.completedSteps[num] = nowIso();
+  state.subtasks[num] = s.do.map(() => true);
+  popFrom(btn, `+${s.xp} XP`);
+  Sound.play("complete");
+  if (!reducedMotion()) confetti(60);
+  render();
+  afterChange(prevXp);
+}
+
+async function undoStep(num) {
+  const s = STEP_BY_NUM[num];
+  if (!s || !stepDone(num) || bossBeaten(s.world.num)) return;
+  const ok = await confirmModal("Undo this quest?", `<p>Step ${esc(s.num)} · <strong>${esc(s.title)}</strong> will go back to not done, and you'll lose <strong>${s.xp} XP</strong>. Your to-do ticks stay.</p>`, "Yes, undo it", "danger");
+  if (!ok) return;
+  const prevXp = totalXp();
+  delete state.completedSteps[num];
+  Sound.play("undo");
+  render();
+  popFrom($("#hudXpBar"), `−${s.xp} XP`, true);
+  afterChange(prevXp);
+  toast({ kind: "info", icon: "↩", title: `Step ${s.num} undone`, sub: `−${s.xp} XP` });
+}
+
+async function undoBoss(n) {
+  const w = WORLDS.find(x => x.num === n);
+  if (!w || !bossBeaten(n)) return;
+  const ok = await confirmModal("Undo this boss win?", `<p><strong>${esc(w.boss.name)}</strong> comes back to full health, and you'll lose <strong>${w.boss.xp} XP</strong>.${WORLDS[n] ? ` World ${n + 1} will lock again until you beat it, but nothing you did there is lost.` : ""}</p>`, "Yes, undo it", "danger");
+  if (!ok) return;
+  const prevXp = totalXp();
+  delete state.bossesBeaten[String(n)];
+  Sound.play("undo");
+  render();
+  popFrom($("#hudXpBar"), `−${w.boss.xp} XP`, true);
+  afterChange(prevXp);
+  toast({ kind: "info", icon: "↩", title: `Boss ${n} undone`, sub: `−${w.boss.xp} XP` });
+}
+
+let bossFighting = false;
+function defeatBoss(n) {
+  const w = WORLDS.find(x => x.num === n);
+  if (!w || bossFighting || bossBeaten(n) || !bossUnlocked(w)) return;
+  const confirmBox = $("#bossConfirm");
+  if (!confirmBox || !confirmBox.checked) return;
+  bossFighting = true;
+  const b = w.boss;
+  const btn = $("#defeatBtn"), sprite = $("#bossSprite"), arena = $("#arena");
+  const fill = $("#hpFill"), ghost = $("#hpGhost"), text = $("#hpText"), bar = $("#hpBar");
+  btn.disabled = true; confirmBox.disabled = true;
+  btn.textContent = "⚔️ Attacking…";
+  const hits = 5, fast = reducedMotion();
+  const dmg = Array.from({ length: hits }, (_, i) => i < hits - 1 ? Math.round(b.xp / hits + (Math.random() - 0.5) * b.xp * 0.12) : 0);
+  dmg[hits - 1] = b.xp - dmg.slice(0, hits - 1).reduce((a, x) => a + x, 0);
+  let hp = b.xp, i = 0;
+  const gap = fast ? 60 : 420;
+  function strike() {
+    hp = Math.max(0, hp - dmg[i]);
+    fill.style.width = (hp / b.xp * 100) + "%";
+    ghost.style.width = (hp / b.xp * 100) + "%";
+    text.textContent = `${hp} / ${b.xp}`;
+    bar.setAttribute("aria-valuenow", String(hp));
+    Sound.play("hit");
+    if (!fast) {
+      sprite.classList.remove("hit"); void sprite.offsetWidth; sprite.classList.add("hit");
+      arena.classList.remove("flash"); void arena.offsetWidth; arena.classList.add("flash");
+      const r = sprite.getBoundingClientRect(), ar = arena.getBoundingClientRect();
+      const d = document.createElement("div");
+      d.className = "dmg"; d.textContent = `-${dmg[i]}`; d.setAttribute("aria-hidden", "true");
+      d.style.left = (r.left - ar.left + r.width / 2 + (Math.random() - 0.5) * 80) + "px";
+      d.style.top = (r.top - ar.top + 10) + "px";
+      arena.appendChild(d); setTimeout(() => d.remove(), 850);
+    }
+    i++;
+    if (i < hits) setTimeout(strike, gap);
+    else setTimeout(finish, fast ? 60 : 380);
+  }
+  function finish() {
+    sprite.classList.remove("hit"); sprite.classList.add("defeated");
+    Sound.play("victory");
+    const prevXp = totalXp();
+    state.bossesBeaten[String(n)] = nowIso();
+    save();
+    popFrom(sprite, `+${b.xp} XP`);
+    confetti(160);
+    setTimeout(() => {
+      bossFighting = false;
+      render();
+      afterChange(prevXp, { toastDelay: 200 });
+      if (WORLDS[n] && !reducedMotion()) setTimeout(() => toast({ icon: WORLDS[n].emoji, kicker: "New world unlocked!", title: `World ${n + 1}: ${WORLDS[n].world}`, href: `#/world/${n + 1}` }), 150);
+    }, fast ? 100 : 1100);
+  }
+  setTimeout(strike, fast ? 0 : 150);
+}
+
+function claimReward(level, btn) {
+  const l = LEVELS.find(x => x.level === level);
+  if (!l || state.claimedRewards[level] || totalXp() < l.minXp) return;
+  state.claimedRewards[level] = nowIso();
+  save();
+  Sound.play("claim");
+  confetti(100);
+  if (btn) popFrom(btn, "🎁 Claimed!");
+  toast({ icon: "🎁", kicker: "Reward claimed", title: l.reward, sub: "Go enjoy it. You earned it." });
+  render();
+}
+
+function toggleWeek(i, el) {
+  const cur = currentWeekIndex();
+  if (i < 0 || i >= STREAK_WEEKS || i > cur) return;
+  const prevXp = totalXp();
+  state.streakWeeks[i] = !state.streakWeeks[i];
+  const on = state.streakWeeks[i];
+  Sound.play(on ? "flame" : "uncheck");
+  render();
+  if (on) {
+    const slot = $("#flame-" + i);
+    if (slot) { slot.classList.add("pop"); popFrom(slot, "🔥"); }
+    toast({ kind: "info", icon: "🔥", title: `Week ${i + 1} is lit!`, sub: "Small and steady beats big and rare." });
+  }
+  afterChange(prevXp);
+}
+
+function setDaily(id, on) {
+  ensureDaily();
+  if (on) state.daily.checks[id] = true; else delete state.daily.checks[id];
+  save();
+  Sound.play(on ? "check" : "uncheck");
+  const all = DAILY_QUESTS.every(q => state.daily.checks[q.id]);
+  render();
+  if (on && all) { toast({ kind: "info", icon: "☀️", title: "Daily quests done!", sub: "That's a good day. See you tomorrow." }); confetti(70); }
+}
+
+function exportProgress() {
+  const payload = { app: "amjads-quest", version: 1, exportedAt: nowIso(), state };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `amjads-quest-progress-${todayKey()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast({ kind: "info", icon: "⬇️", title: "Progress exported", sub: "Keep that file somewhere safe." });
+}
+
+function importFile(file) {
+  const reader = new FileReader();
+  reader.onload = async () => {
+    let raw;
+    try { raw = JSON.parse(reader.result); } catch (e) { raw = null; }
+    const candidate = raw && typeof raw === "object" ? (raw.state && typeof raw.state === "object" ? raw.state : raw) : null;
+    const known = candidate && ["completedSteps", "bossesBeaten", "streakWeeks", "applicationWeeks", "badges", "playerName"].some(k => k in candidate);
+    if (!known) {
+      openModal({ title: "That file didn't work", body: "<p>It doesn't look like an Amjad's Quest progress file. Nothing was changed.</p>", actions: [{ label: "OK", value: true, cls: "primary" }] });
+      return;
+    }
+    const next = normalize(candidate);
+    next.onboarded = true;
+    const steps = Object.keys(next.completedSteps).length, bosses = Object.keys(next.bossesBeaten).length;
+    const ok = await confirmModal("Import this progress?", `<p>The file has <strong>${steps} steps</strong> and <strong>${bosses} bosses</strong> done for <strong>${esc(next.playerName)}</strong>. It will replace the progress in this browser.</p>`, "Import", "primary");
+    if (!ok) return;
+    const muted = state.muted;
+    state = next;
+    state.muted = muted;
+    syncBadges();
+    ensureDaily();
+    save();
+    hudShownXp = null;
+    updateHUD();
+    render();
+    toast({ kind: "info", icon: "⬆️", title: "Progress imported", sub: `${totalXp()} XP · Level ${levelFor(totalXp()).level}` });
+  };
+  reader.readAsText(file);
+}
+
+async function resetProgress() {
+  const r = await openModal({
+    title: "Reset all progress?",
+    body: `<p>This clears every quest, boss, badge, streak week, reward claim, and daily check in this browser. It can't be undone.</p><p>Tip: export a backup first.</p>`,
+    actions: [{ label: "Cancel", value: false, cls: "ghost" }, { label: "Export first", value: "export" }, { label: "Yes, reset everything", value: true, cls: "danger" }],
+  });
+  if (r.value === "export") { exportProgress(); return; }
+  if (r.value !== true) return;
+  state = defaults();
+  save();
+  hudShownXp = null;
+  updateHUD();
+  location.hash = "#/map";
+  render();
+  toast({ kind: "info", icon: "🧼", title: "Fresh start", sub: "All progress was reset." });
+  setTimeout(showWelcome, 400);
+}
+
+function copyTemplate() {
+  const done = () => toast({ kind: "info", icon: "📋", title: "Template copied", sub: "Paste it into a new note." });
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = HANDOFF_TEMPLATE; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) done(); else toast({ kind: "info", icon: "⚠️", title: "Couldn't copy", sub: "Use Download .md instead." });
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(HANDOFF_TEMPLATE).then(done, fallback);
+  else fallback();
+}
+function downloadTemplate() {
+  const blob = new Blob([HANDOFF_TEMPLATE], { type: "text/markdown" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "handoff-template.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function saveName() {
+  const inp = $("#nameInput");
+  const v = (inp && inp.value || "").trim().slice(0, 30);
+  if (!v) { toast({ kind: "info", icon: "✏️", title: "Name can't be empty" }); return; }
+  state.playerName = v;
+  save();
+  updateHUD();
+  render();
+  toast({ kind: "info", icon: "👋", title: `Hi, ${v}!`, sub: "Name saved." });
+}
+
+function toggleMute() {
+  state.muted = !state.muted;
+  save();
+  updateHUD();
+  if (!state.muted) Sound.play("check");
+  if (parseRoute().name === "more") render();
+}
+
+function showWelcome() {
+  const nm = nextMove();
+  openModal({
+    title: "Welcome to your quest 🗺️",
+    body: `<p>Your career roadmap is now a game. Four worlds, sixteen quests, four bosses, and real rewards.</p>
+      <ol class="welcome-steps">
+        <li>The app always shows <strong>one next move</strong>. Just do that one.</li>
+        <li>Tick the to-dos, then tap <strong>Complete quest</strong> for XP.</li>
+        <li>Clear a world's quests to fight its <strong>boss</strong> (a real-life challenge).</li>
+        <li>Level up, earn badges, and <strong>claim real rewards</strong>.</li>
+      </ol>
+      <label class="lbl" for="welcomeName">What should we call you?</label>
+      <input type="text" id="welcomeName" name="name" maxlength="30" value="${esc(state.playerName)}" autocomplete="off">
+      ${nm && nm.type === "step" ? `<p style="margin-top:12px">First move: <strong>Step ${nm.step.num} · ${esc(nm.step.title)}</strong> (${esc(nm.step.time)}).</p>` : ""}`,
+    actions: [{ label: "Let's go ▶", value: true, cls: "primary", primary: true }],
+    dismissable: true,
+  }).then(r => {
+    const name = (r.inputs.name || "").trim().slice(0, 30);
+    if (name) state.playerName = name;
+    state.onboarded = true;
+    save();
+    updateHUD();
+    render();
+  });
+}
+
+// =====================================================================
+// CLOUD SYNC (optional). The game works fully without it, using localStorage.
+// Only the public URL + publishable key are used here. Tokens are never logged or shown.
+// =====================================================================
+const SUPABASE_URL = "https://gghudlladrtxorqwpxmz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_r15sKrvONYl4rWTWEYXTSA_8G8KD48T";
+const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+const SUPABASE_SESSION_KEY = "sb-gghudlladrtxorqwpxmz-auth-token";
+const SYNC_TABLE = "quest_progress";
+const AUTH_HASH_RE = /(^#|&)(access_token|refresh_token|error_description|error_code)=/;
+
+// JSON with sorted keys, so a jsonb round trip (which reorders keys) compares equal.
+function stableJson(v) {
+  if (Array.isArray(v)) return "[" + v.map(stableJson).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + stableJson(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+}
+const sameTime = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
+
+const Sync = (() => {
+  const STATUS_TEXT = { off: "Signed out", ok: "Synced", syncing: "Syncing…", pending: "Waiting to sync (offline)", error: "Sync problem, retrying soon" };
+  let client = null, user = null, status = "off", libState = "idle";
+  let lastRemoteAt = null, pushTimer = null, retryTimer = null, retryDelay = 5000, lastPull = 0;
+  let chain = Promise.resolve();
+  const signedIn = () => !!(client && user);
+  const enqueue = fn => (chain = chain.then(fn, fn));
+
+  function setStatus(s) { status = s; paint(); }
+  function paint() {
+    const d = $("#syncDot");
+    if (d) {
+      const show = !!user || (!client && !!lsGet(SUPABASE_SESSION_KEY));
+      d.hidden = !show;
+      d.dataset.state = status;
+      d.title = "Cloud sync: " + STATUS_TEXT[status];
+      d.setAttribute("aria-label", d.title);
+    }
+    const p = $("#syncPanel");
+    if (p && !(p.querySelector("#syncEmail") && !user && client)) p.innerHTML = panelHtml();
+  }
+
+  function panelHtml() {
+    if (!client) {
+      if (libState === "failed") return `<p class="muted" style="margin:0 0 12px">Cloud sync isn't available right now (you may be offline). Your progress is still saved on this device.</p>
+        <div class="row"><button type="button" class="btn" data-action="sync-retry">Try again</button></div>`;
+      return `<p class="muted" style="margin:0">Loading cloud sync…</p>`;
+    }
+    if (!user) return `<p class="muted" style="margin:0 0 12px">Sign in with your email to keep the same progress on your phone and laptop. We'll email you a sign-in link, no password needed.</p>
+      <label for="syncEmail" style="font-weight:800;display:block;margin-bottom:8px">Email</label>
+      <div class="field"><input type="email" id="syncEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"><button type="button" class="btn primary" id="syncSendBtn" data-action="sync-send">Send sign-in link</button></div>`;
+    const last = lsGet(K_SYNCED);
+    return `<div class="sync-who"><span class="sync-dot" data-state="${status}" aria-hidden="true"></span><div style="min-width:0">
+        <div class="em">${esc(user.email || "Signed in")}</div>
+        <div class="muted small">${esc(STATUS_TEXT[status])} · Last synced: ${last ? esc(new Date(last).toLocaleString()) : "not yet"}</div></div></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-action="sync-now">🔄 Sync now</button><button type="button" class="btn ghost" data-action="sync-signout">Sign out</button></div>`;
+  }
+
+  function loadLib() {
+    return new Promise((resolve, reject) => {
+      if (window.supabase && window.supabase.createClient) return resolve();
+      const s = document.createElement("script");
+      s.src = SUPABASE_CDN; s.async = true;
+      s.onload = () => (window.supabase && window.supabase.createClient ? resolve() : reject(new Error("bad library")));
+      s.onerror = () => { s.remove(); reject(new Error("library failed to load")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // Remove sign-in data from the address bar once Supabase has read it.
+  function cleanAuthHash() {
+    if (AUTH_HASH_RE.test(location.hash)) {
+      history.replaceState(null, "", location.pathname + location.search + "#/map");
+      render();
+    }
+  }
+
+  async function start() {
+    if (client || libState === "loading") return;
+    libState = "loading"; paint();
+    try { await loadLib(); }
+    catch (e) {
+      libState = "failed";
+      if (lsGet(SUPABASE_SESSION_KEY)) status = "pending";
+      cleanAuthHash();
+      paint();
+      return;
+    }
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" },
+    });
+    libState = "ready";
+    client.auth.onAuthStateChange((event, session) => {
+      const next = (session && session.user) || null;
+      const prevId = user && user.id;
+      user = next;
+      if (next && next.id !== prevId) {
+        // Don't call Supabase inside this callback; defer (recommended by supabase-js).
+        setTimeout(() => {
+          cleanAuthHash();
+          if (event === "SIGNED_IN") toast({ kind: "info", icon: "☁️", title: "Signed in", sub: "Syncing your progress…" });
+          pull(true);
+        }, 0);
+      } else if (!next && prevId) {
+        lastRemoteAt = null;
+        setStatus("off");
+      }
+      paint();
+    });
+    try { await client.auth.getSession(); } catch (e) { /* handled by auth state */ }
+    cleanAuthHash();
+    paint();
+  }
+
+  function pull(force) {
+    if (!signedIn()) return chain;
+    if (!force && Date.now() - lastPull < 3000) return chain;
+    lastPull = Date.now();
+    return enqueue(() => run("pull"));
+  }
+
+  // Called by save() after every local progress change.
+  function changed() {
+    if (!signedIn()) return;
+    lsSet(K_PENDING, "1");
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => enqueue(() => run("push")), 2000);
+  }
+
+  function flush() {
+    if (!signedIn()) return;
+    enqueue(() => run(lsGet(K_PENDING) ? "push" : "pull"));
+  }
+
+  function retryLater(isError) {
+    lsSet(K_PENDING, "1");
+    setStatus(navigator.onLine && isError ? "error" : "pending");
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(flush, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 60000);
+  }
+
+  async function upload(data, ts) {
+    const { error } = await client.from(SYNC_TABLE).upsert({ user_id: user.id, data, updated_at: ts }, { onConflict: "user_id" });
+    if (error) throw error;
+    lastRemoteAt = ts;
+    lsSet(K_UPDATED, ts);
+  }
+
+  // Put merged/remote progress into the game and localStorage without triggering another upload.
+  function adopt(next, ts) {
+    state = next;
+    syncBadges();
+    const json = JSON.stringify(state);
+    try { localStorage.setItem(STORAGE_KEY, json); } catch (e) { /* storage blocked */ }
+    lastSavedJson = json;
+    lsSet(K_UPDATED, ts);
+    hudShownXp = null;
+    updateHUD();
+    if (!bossFighting) render();
+  }
+
+  async function run(mode) {
+    if (!signedIn()) return;
+    if (!navigator.onLine) { retryLater(false); return; }
+    clearTimeout(retryTimer);
+    setStatus("syncing");
+    try {
+      const { data: row, error } = await client.from(SYNC_TABLE).select("data, updated_at").eq("user_id", user.id).maybeSingle();
+      if (error) throw error;
+      const localAt = lsGet(K_UPDATED) || nowIso();
+      if (!row) {
+        await upload(state, localAt);                       // first sync: upload local progress
+      } else if (mode === "push" && sameTime(row.updated_at, lastRemoteAt)) {
+        await upload(state, localAt);                       // nobody else changed it: plain upload
+      } else {
+        const merged = normalize(mergeProgress(state, localAt, row.data, row.updated_at));
+        const prev = state;
+        state = merged; syncBadges(); const mergedJson = stableJson(state); state = prev;
+        const localChanged = mergedJson !== stableJson(prev);
+        const remoteChanged = mergedJson !== stableJson(row.data);
+        if (remoteChanged) {
+          const ts = nowIso();
+          if (localChanged) adopt(merged, ts);
+          await upload(merged, ts);                         // save merged result to both places
+        } else {
+          if (localChanged) adopt(merged, row.updated_at);
+          lastRemoteAt = row.updated_at;
+          lsSet(K_UPDATED, row.updated_at);
+        }
+      }
+      lsSet(K_PENDING, null);
+      lsSet(K_SYNCED, nowIso());
+      retryDelay = 5000;
+      setStatus("ok");
+    } catch (e) {
+      retryLater(true);
+    }
+  }
+
+  async function sendLink() {
+    const inp = $("#syncEmail"), btn = $("#syncSendBtn");
+    const email = ((inp && inp.value) || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast({ kind: "info", icon: "✉️", title: "Enter a valid email" });
+      if (inp) inp.focus();
+      return;
+    }
+    if (!client || !navigator.onLine) { toast({ kind: "info", icon: "📴", title: "You're offline", sub: "Connect to the internet, then try again." }); return; }
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    let error = null;
+    try {
+      ({ error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }));
+    } catch (e) { error = e; }
+    if (btn) { btn.disabled = false; btn.textContent = "Send sign-in link"; }
+    if (error) toast({ kind: "info", icon: "⚠️", title: "Couldn't send the link", sub: String(error.message || "Please try again.") });
+    else toast({ kind: "info", icon: "📬", title: "Check your email", sub: "Tap the link in it to sign in on this device." });
+  }
+
+  async function signOut() {
+    if (!client) return;
+    clearTimeout(pushTimer); clearTimeout(retryTimer);
+    try { await client.auth.signOut(); } catch (e) { /* local session is cleared anyway */ }
+    user = null; lastRemoteAt = null;
+    lsSet(K_PENDING, null); lsSet(K_SYNCED, null);
+    setStatus("off");
+    toast({ kind: "info", icon: "👋", title: "Signed out", sub: "Your progress stays saved on this device." });
+  }
+
+  function init() {
+    window.addEventListener("online", () => { if (!client) start(); else flush(); });
+    window.addEventListener("offline", () => { if (user) setStatus("pending"); });
+    window.addEventListener("focus", () => pull(false));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(false); });
+    start();
+  }
+
+  return {
+    init, changed, panelHtml, sendLink, signOut,
+    syncNow: () => { if (signedIn()) { lastPull = Date.now(); enqueue(() => run("pull")); } },
+    retry: () => { libState = "idle"; start(); },
+  };
+})();
+
+// =====================================================================
+// EVENTS
+// =====================================================================
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]");
+  if (!el || el.disabled) return;
+  const a = el.dataset.action;
+  switch (a) {
+    case "go": Sound.play("tap"); if (location.hash === el.dataset.href) render(); else location.hash = el.dataset.href; break;
+    case "complete": completeStep(el.dataset.num, el); break;
+    case "undo": undoStep(el.dataset.num); break;
+    case "undo-boss": undoBoss(parseInt(el.dataset.n, 10)); break;
+    case "defeat": defeatBoss(parseInt(el.dataset.n, 10)); break;
+    case "claim": claimReward(parseInt(el.dataset.level, 10), el); break;
+    case "toggle-week": toggleWeek(parseInt(el.dataset.i, 10), el); break;
+    case "export": exportProgress(); break;
+    case "import": $("#importFile").click(); break;
+    case "reset": resetProgress(); break;
+    case "copy-template": copyTemplate(); break;
+    case "download-template": downloadTemplate(); break;
+    case "save-name": saveName(); break;
+    case "toggle-mute": toggleMute(); break;
+    case "sync-send": Sync.sendLink(); break;
+    case "sync-now": Sync.syncNow(); break;
+    case "sync-signout": Sync.signOut(); break;
+    case "sync-retry": Sync.retry(); break;
+  }
+});
+
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (!el.dataset) return;
+  const a = el.dataset.action;
+  if (a === "sub") {
+    const num = el.dataset.num, i = +el.dataset.i, s = STEP_BY_NUM[num];
+    if (!s) return;
+    const arr = state.subtasks[num] ? state.subtasks[num].slice() : s.do.map(() => false);
+    arr[i] = el.checked;
+    state.subtasks[num] = arr;
+    save();
+    Sound.play(el.checked ? "check" : "uncheck");
+    render();
+    if (el.checked && arr.every(Boolean) && !stepDone(num)) {
+      toast({ kind: "info", icon: "✨", title: "All to-dos ticked!", sub: "Check the “done when”, then complete the quest." });
+    }
+  } else if (a === "daily") {
+    setDaily(el.dataset.id, el.checked);
+  } else if (a === "boss-confirm") {
+    const b = $("#defeatBtn");
+    if (b) b.disabled = !el.checked;
+    Sound.play(el.checked ? "check" : "uncheck");
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target && e.target.id === "nameInput") { e.preventDefault(); saveName(); }
+  if (e.key === "Enter" && e.target && e.target.id === "syncEmail") { e.preventDefault(); Sync.sendLink(); }
+});
+
+$("#importFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) importFile(f);
+  e.target.value = "";
+});
+$("#muteBtn").addEventListener("click", toggleMute);
+$("#hudStreak").addEventListener("click", () => { location.hash = "#/streak"; });
+$("#hudBadges").addEventListener("click", () => { location.hash = "#/trophies"; });
+$("#hudLevel").addEventListener("click", () => { location.hash = "#/rewards"; });
+
+window.addEventListener("hashchange", render);
+window.addEventListener("storage", e => {
+  if (e.key === STORAGE_KEY) { state = load(); lastSavedJson = e.newValue; hudShownXp = null; updateHUD(); render(); }
+});
+function checkNewDay() { if (ensureDaily()) { updateNavDots(); const n = parseRoute().name; if (n === "today" || n === "map") render(); } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNewDay(); });
+setInterval(checkNewDay, 60000);
+
+// =====================================================================
+// BOOT
+// =====================================================================
+syncBadges();
+save();
+updateHUD();
+if (!location.hash) history.replaceState(null, "", "#/map");
+render();
+if (!state.onboarded) setTimeout(showWelcome, 350);
+(function authLinkError() {
+  const m = location.hash.match(/error_description=([^&]*)/);
+  if (m) toast({ kind: "info", icon: "⚠️", title: "Sign-in link didn't work", sub: decodeURIComponent(m[1].replace(/\+/g, " ")) + ". Send a new link from More." });
+})();
+Sync.init();
+
+window.__amjadsQuest = { getState: () => JSON.parse(JSON.stringify(state)), totalXp, levelFor, mergeProgress };
+})();
+</script>
+</body>
+</html>
