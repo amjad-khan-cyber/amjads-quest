@@ -468,6 +468,133 @@ table.rhythm { width: 100%; border-collapse: collapse; font-size: 14px; }
 .modal input[type=text] { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,0.3); }
 canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
 
+/* ---------- Practice: reviews, flashcards, quizzes, interview ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 0 rgba(0,0,0,0.2); color: var(--text); min-height: 44px; min-width: 0; }
+.tile:hover { background: var(--card2); }
+.tile .tn { font-size: 22px; font-weight: 900; }
+.tile .tl { font-size: 13px; color: var(--muted); font-weight: 700; }
+.due-list { list-style: none; padding: 0; margin: 10px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+.due-list li { font-size: 14px; padding: 8px 10px; border-radius: 10px; background: rgba(127,127,160,0.10); overflow-wrap: anywhere; }
+.pbox textarea, .note-box { display: block; width: 100%; max-width: 100%; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,0.25); min-height: 104px; resize: vertical; line-height: 1.45; }
+.pbox select { display: block; width: 100%; max-width: 100%; min-height: 44px; font-size: 16px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line2); background: var(--bg2); }
+.pbox .row { margin-top: 10px; }
+.pq { font-size: 18px; font-weight: 800; margin: 10px 0 12px; overflow-wrap: anywhere; }
+.reveal { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.3); overflow-wrap: anywhere; }
+.reveal h3 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.reveal h3:first-child { margin-top: 0; }
+.reveal ul { margin: 0; padding-left: 20px; }
+.reveal li { margin: 4px 0; }
+.mine { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.say-card { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(124, 92, 255, 0.10); border: 1px solid rgba(124, 92, 255, 0.35); }
+.say-card p { margin: 6px 0 10px; }
+.say-card details { margin-top: 10px; }
+.say-card summary { cursor: pointer; font-weight: 700; color: var(--muted); padding: 8px 0; }
+.say-card textarea { min-height: 80px; margin-top: 6px; }
+.score-big { font-size: 46px; font-weight: 900; color: var(--xp); text-align: center; line-height: 1.1; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 20px; min-width: 64px; }
+.timer.low { color: var(--danger); }
+.chk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.chk input { width: 22px; height: 22px; accent-color: var(--accent); }
+.fc-wrap { perspective: 1200px; }
+.fc { position: relative; display: block; width: 100%; height: 300px; border: 0; padding: 0; background: none; text-align: left; color: var(--text); transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.2,.8,.2,1); }
+.fc-wrap.flipped .fc { transform: rotateY(180deg); }
+.fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line2); background: linear-gradient(180deg, var(--card), var(--bg2)); box-shadow: var(--shadow); overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.fc-back { transform: rotateY(180deg); border-color: rgba(52, 211, 153, 0.55); }
+.fc-text { font-size: 17px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fc-back .fc-text { font-weight: 500; font-size: 16px; }
+.fc-hint { margin-top: auto; font-size: 12px; color: var(--dim); }
+.fc-grade { margin-top: 14px; }
+.fc-wrap:not(.flipped) + .fc-grade { visibility: hidden; }
+.fc-grade .btn { flex: 1; }
+/* Progress rings */
+.ring { position: relative; display: inline-grid; place-items: center; flex: none; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+.ring .rb { fill: none; stroke: rgba(127,127,160,0.25); }
+.ring .rf { fill: none; stroke: var(--accent2); stroke-linecap: round; animation: ringIn 1.1s cubic-bezier(.2,.9,.2,1) both; }
+.ring.complete .rf { stroke: var(--xp); }
+.ring.zero .rf { opacity: 0; }
+@keyframes ringIn { from { stroke-dashoffset: var(--c); } }
+.ring .world-emoji { border-radius: 50%; width: 74px; height: 74px; font-size: 38px; }
+.world-rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wring { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--text); min-width: 0; }
+.wring .ring { font-size: 24px; }
+.wring .wl { font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.2; }
+.wring.locked { opacity: 0.55; filter: grayscale(1); }
+.wring.unlock-pop { animation: unlockPop2 1.2s cubic-bezier(.2,1.4,.4,1); }
+.node.unlock-pop { animation: unlockPop 1.2s cubic-bezier(.2,1.4,.4,1); }
+@keyframes unlockPop { 0% { transform: translate(-50%, -50%) scale(0.3) rotate(-30deg); filter: brightness(2.5); } 60% { transform: translate(-50%, -50%) scale(1.2); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes unlockPop2 { 0% { transform: scale(0.3) rotate(-30deg); filter: brightness(2.5); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+/* Small effects */
+.spark { position: fixed; z-index: 85; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; left: 0; top: 0; animation: spark 0.7s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes spark { from { transform: translate(var(--x), var(--y)) translate(-50%, -50%) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; } }
+.todo input.just { animation: tickPop 0.55s cubic-bezier(.2,1.6,.4,1); }
+.todo input.just::after { animation: tickDraw 0.45s 0.05s both; }
+@keyframes tickPop { 0% { transform: scale(0.6); } 50% { transform: scale(1.35) rotate(-8deg); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.25); } 100% { transform: scale(1); } }
+@keyframes tickDraw { from { transform: scale(0) rotate(-45deg); } to { transform: scale(1); } }
+.xp-fly { position: fixed; z-index: 88; left: 0; top: 0; pointer-events: none; font-weight: 900; font-size: 26px; color: var(--xp); text-shadow: 0 3px 0 #9a5d00, 0 0 18px rgba(255, 209, 102, 0.8); white-space: nowrap; }
+/* Daily streak flame */
+#hudFlameIco { display: inline-block; transform: scale(var(--fs, 1)); transform-origin: 50% 85%; transition: transform 0.3s; }
+.hud-chip.flame:not(.on) #hudFlameIco { filter: grayscale(1); opacity: 0.5; }
+.hud-chip.flame.t2 #hudFlameIco { filter: drop-shadow(0 0 4px rgba(255, 138, 61, 0.8)); }
+.hud-chip.flame.t3 #hudFlameIco { filter: drop-shadow(0 0 7px rgba(255, 138, 61, 1)); animation: flicker 1.4s ease-in-out infinite; }
+@keyframes flicker { 50% { transform: scale(calc(var(--fs, 1) * 1.08)) rotate(-4deg); } }
+.big-flame { display: inline-block; font-size: calc(44px * var(--fs, 1)); line-height: 1; transform-origin: 50% 85%; }
+.big-flame.off { filter: grayscale(1); opacity: 0.4; }
+.day-dots { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
+.day-dot { aspect-ratio: 1; border-radius: 50%; background: rgba(127,127,160,0.22); }
+.day-dot.on { background: var(--flame); box-shadow: 0 0 6px rgba(255, 138, 61, 0.6); }
+.day-dot.today { outline: 2px solid var(--accent2); outline-offset: 1px; }
+
+/* ---------- Light theme ---------- */
+html[data-theme="light"] {
+  --bg: #f3f4fb; --bg2: #ffffff; --card: #ffffff; --card2: #eef0fa;
+  --line: rgba(20, 24, 60, 0.10); --line2: rgba(20, 24, 60, 0.20);
+  --text: #161a33; --muted: #4a5175; --dim: #6b7194;
+  --xp: #a86300; --accent: #6a46ff; --accent2: #0e8fae; --good: #0f9f6e;
+  --shadow: 0 8px 22px rgba(30, 35, 80, 0.10);
+  color-scheme: light;
+}
+html[data-theme="light"] body { background: radial-gradient(1200px 600px at 10% -10%, rgba(124, 92, 255, 0.12), transparent 60%), radial-gradient(900px 500px at 110% 20%, rgba(34, 211, 238, 0.10), transparent 60%), var(--bg); }
+html[data-theme="light"] .hud { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="light"] .nav { background: rgba(255, 255, 255, 0.92); }
+html[data-theme="light"] .btn, html[data-theme="light"] .hud-chip, html[data-theme="light"] .chip, html[data-theme="light"] .qnum, html[data-theme="light"] .reward .lv, html[data-theme="light"] .stat { background: rgba(20, 24, 60, 0.05); }
+html[data-theme="light"] .btn:hover:not(:disabled), html[data-theme="light"] .hud-chip:hover { background: rgba(20, 24, 60, 0.09); }
+html[data-theme="light"] .btn.primary { background: linear-gradient(180deg, #8f74ff, #6a46ff); }
+html[data-theme="light"] .btn.gold { background: linear-gradient(180deg, #ffe08a, #ffb020); }
+html[data-theme="light"] .btn.fire { background: linear-gradient(180deg, #ffa25e, #ff6a2b); }
+html[data-theme="light"] .btn.danger { background: linear-gradient(180deg, #ff7a8c, #ec3a55); }
+html[data-theme="light"] .btn.ghost { background: transparent; }
+html[data-theme="light"] .chip.xp { background: rgba(255, 176, 32, 0.16); }
+html[data-theme="light"] .chip.job { color: #0e7490; background: rgba(34, 211, 238, 0.12); }
+html[data-theme="light"] .chip.fde { color: #5b3fd6; background: rgba(124, 92, 255, 0.12); }
+html[data-theme="light"] .chip.habits, html[data-theme="light"] .chip.good { color: #047857; background: rgba(52, 211, 153, 0.15); }
+html[data-theme="light"] .chip.warn { color: #b45309; background: rgba(255, 138, 61, 0.14); }
+html[data-theme="light"] .qrow.done .qnum { background: var(--good); color: #fff; }
+html[data-theme="light"] .qrow.next .qnum { background: var(--accent2); color: #fff; }
+html[data-theme="light"] code { background: rgba(20, 24, 60, 0.07); }
+html[data-theme="light"] .xpbar, html[data-theme="light"] .progress { background: rgba(20, 24, 60, 0.09); }
+html[data-theme="light"] .cp textarea, html[data-theme="light"] .ask-box input, html[data-theme="light"] .pbox textarea, html[data-theme="light"] .note-box,
+html[data-theme="light"] .field input[type=text], html[data-theme="light"] .field input[type=email], html[data-theme="light"] .modal input[type=text], html[data-theme="light"] .todo input { background: #fff; }
+html[data-theme="light"] .todo input:checked { background: var(--good); }
+html[data-theme="light"] .todo input:checked::after { color: #fff; }
+html[data-theme="light"] .tutor-result, html[data-theme="light"] .earlier li { background: rgba(20, 24, 60, 0.03); }
+html[data-theme="light"] .bubble.tutor { background: rgba(20, 24, 60, 0.05); }
+html[data-theme="light"] .next-move { background: linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(34, 211, 238, 0.08) 60%, #fff); }
+html[data-theme="light"] .next-move.boss { background: linear-gradient(135deg, rgba(255, 93, 115, 0.18), rgba(124, 92, 255, 0.08) 60%, #fff); }
+html[data-theme="light"] .next-flag { color: #0e7490; }
+html[data-theme="light"] .verdict.pass { color: #047857; }
+html[data-theme="light"] .verdict.almost { color: #92400e; }
+html[data-theme="light"] .flame-slot.on .w { color: #9a3412; }
+html[data-theme="light"] .seg-base { stroke: rgba(20, 24, 60, 0.12); }
+html[data-theme="light"] .seg-dash { stroke: rgba(20, 24, 60, 0.3); }
+html[data-theme="light"] .arena { color: #f3f5ff; }
+html[data-theme="light"] .modal { background: linear-gradient(180deg, #ffffff, #f1f2fb); }
+html[data-theme="light"] .modal.levelup { background: radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.45), transparent 60%), linear-gradient(180deg, #ffffff, #f1f2fb); }
+html[data-theme="light"] .modal.levelup > h2 { color: #b86e00; text-shadow: none; }
+html[data-theme="light"] .toast { background: linear-gradient(90deg, #ffffff, #f1f2fb); }
+html[data-theme="light"] .callout b { color: #a86300; }
+
 @media (max-width: 420px) {
   .hud-inner { gap: 7px; padding: 0 8px; }
   .hud-chip { padding: 0 7px; font-size: 13px; }
@@ -479,6 +606,10 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 </style>
+<script>
+// Apply the saved theme before first paint (device setting, not synced). Default: dark.
+(function () { try { if (localStorage.getItem("amjads-quest-v1:theme") === "light") { document.documentElement.dataset.theme = "light"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#f3f4fb"; } } catch (e) { /* storage blocked */ } })();
+</script>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -490,7 +621,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
       <div class="xpbar" role="progressbar" aria-label="Experience toward next level" id="hudXpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xpfill" id="hudXpFill"></div></div>
       <div class="xptext" id="hudXpText">0 XP</div>
     </div>
-    <button class="hud-chip flame" id="hudStreak" type="button" aria-label="Application streak"><span class="ico" aria-hidden="true">🔥</span><span id="hudStreakNum">0</span></button>
+    <button class="hud-chip flame" id="hudStreak" type="button" aria-label="Daily streak"><span class="ico" aria-hidden="true" id="hudFlameIco">🔥</span><span id="hudStreakNum">0</span></button>
     <button class="hud-chip" id="hudBadges" type="button" aria-label="Badges"><span class="ico" aria-hidden="true">🏅</span><span id="hudBadgeNum">0</span></button>
     <button class="hud-chip mute-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on"><span aria-hidden="true" id="muteIco">🔇</span></button>
   </div>
@@ -500,8 +631,8 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
-    <a class="tab" href="#/map" data-tab="map"><span class="ti" aria-hidden="true">🗺️</span>Map</a>
     <a class="tab" href="#/today" data-tab="today"><span class="ti" aria-hidden="true">☀️</span>Today</a>
+    <a class="tab" href="#/map" data-tab="map"><span class="ti" aria-hidden="true">🗺️</span>Map</a>
     <a class="tab" href="#/streak" data-tab="streak"><span class="ti" aria-hidden="true">🔥</span>Streak</a>
     <a class="tab" href="#/trophies" data-tab="trophies"><span class="ti" aria-hidden="true">🏆</span>Trophies</a>
     <a class="tab" href="#/rewards" data-tab="rewards"><span class="ti" aria-hidden="true">🎁</span>Rewards</a>
@@ -740,6 +871,8 @@ const DAD_TRACKER = "https://cursor.com/canvas/store-108925b6-f361-4e12-a47a-6b5
 const WEEK1_START = new Date(2026, 11, 7); // Mon Dec 7, 2026 (local time)
 const STREAK_WEEKS = 12;
 const STORAGE_KEY = "amjads-quest-v1";
+const REVIEW_DAYS = [1, 3, 7, 16]; // spaced review gaps, in days
+const EPOCH = "1970-01-01T00:00:00.000Z";
 
 const ALL_STEPS = WORLDS.flatMap(w => w.steps.map(s => Object.assign({}, s, { world: w })));
 const STEP_BY_NUM = Object.fromEntries(ALL_STEPS.map(s => [s.num, s]));
@@ -782,6 +915,15 @@ function defaults() {
     daily: { date: todayKey(), checks: {} },
     muted: true,
     onboarded: false,
+    // Learning features (added later; all optional in old saves)
+    activityDays: {},   // "YYYY-MM-DD": true, any day with activity (daily streak)
+    reviews: {},        // cpId: { stage, due, done, at } spaced review schedule
+    passedAnswers: {},  // cpId: { answer, at } latest passing answer, kept for offline use
+    spoken: {},         // cpId: { n, at } "explain it out loud" practice
+    flash: {},          // cpId: { r, knew, again, at } flashcard results
+    bossQuiz: {},       // world: { best, total, last, at }
+    interview: {},      // question id: { r, n, at }
+    notes: {},          // step num: { text, at }
   };
 }
 
@@ -826,7 +968,28 @@ function normalize(raw) {
   if (typeof raw.muted === "boolean") d.muted = raw.muted;
   if (typeof raw.onboarded === "boolean") d.onboarded = raw.onboarded;
   else if (Object.keys(d.completedSteps).length) d.onboarded = true;
+  normalizeLearning(raw, d);
   return d;
+}
+
+function normalizeLearning(raw, d) {
+  const isDay = k => /^\d{4}-\d{2}-\d{2}$/.test(k);
+  const isCp = k => /^\d\.\d-c\d{1,2}$/.test(k);
+  const iso = v => (typeof v === "string" && !isNaN(Date.parse(v)) ? v : EPOCH);
+  const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+  const int = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : lo);
+  const each = (v, ok, fn) => Object.keys(obj(v)).forEach(k => { const x = v[k]; if (ok(k) && x && typeof x === "object") fn(k, x); });
+  Object.keys(obj(raw.activityDays)).filter(k => isDay(k) && raw.activityDays[k]).sort().slice(-400).forEach(k => { d.activityDays[k] = true; });
+  each(raw.reviews, isCp, (k, v) => {
+    const done = v.done === true;
+    d.reviews[k] = { stage: int(v.stage, 0, REVIEW_DAYS.length), due: done ? null : (typeof v.due === "string" && isDay(v.due) ? v.due : todayKey()), done, at: iso(v.at) };
+  });
+  each(raw.passedAnswers, isCp, (k, v) => { if (typeof v.answer === "string" && v.answer.trim()) d.passedAnswers[k] = { answer: v.answer.slice(0, 4000), at: iso(v.at) }; });
+  each(raw.spoken, isCp, (k, v) => { d.spoken[k] = { n: Math.max(1, int(v.n, 0, 1e6)), at: iso(v.at) }; });
+  each(raw.flash, isCp, (k, v) => { d.flash[k] = { r: v.r === "again" ? "again" : "knew", knew: int(v.knew, 0, 1e6), again: int(v.again, 0, 1e6), at: iso(v.at) }; });
+  each(raw.bossQuiz, k => WORLDS.some(w => String(w.num) === k), (k, v) => { d.bossQuiz[k] = { best: int(v.best, 0, 20), total: int(v.total, 0, 20), last: int(v.last, 0, 20), at: iso(v.at) }; });
+  each(raw.interview, k => /^[a-z0-9.\-]{1,24}$/i.test(k), (k, v) => { d.interview[k] = { r: v.r === "practice" ? "practice" : "good", n: Math.max(1, int(v.n, 0, 1e6)), at: iso(v.at) }; });
+  each(raw.notes, k => !!STEP_BY_NUM[k], (k, v) => { if (typeof v.text === "string" && v.text.trim()) d.notes[k] = { text: v.text.slice(0, 5000), at: iso(v.at) }; });
 }
 
 /* MERGE-START: pure function, no outside references (unit-tested by test-merge.html) */
@@ -834,6 +997,10 @@ function normalize(raw) {
 // - completedSteps, bossesBeaten, badges (or badgesEarned): union (earliest date kept)
 // - streakWeeks (or applicationWeeks): per-week max
 // - any number field present in both (XP-like counters): max
+// - activityDays: union (a day with activity on either device counts)
+// - reviews, passedAnswers, spoken, flash, bossQuiz, interview, notes: merged per key;
+//   when both sides have the same key, the entry with the later `at` wins
+//   (tie: the newer side). bossQuiz keeps the higher `best` of the two.
 // - every other field: the value from the side with the newer updated_at
 function mergeProgress(local, localAt, remote, remoteAt) {
   local = local && typeof local === "object" ? local : {};
@@ -883,10 +1050,29 @@ function mergeProgress(local, localAt, remote, remoteAt) {
     return res;
   }
 
+  const SETS = ["activityDays"];
+  const KEYED = ["reviews", "passedAnswers", "spoken", "flash", "bossQuiz", "interview", "notes"];
+  function keyed(a, b) {
+    const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+    const oa = isObj(a) ? a : {}, ob = isObj(b) ? b : {}, res = {};
+    new Set(Object.keys(oa).concat(Object.keys(ob))).forEach(k => {
+      const x = oa[k], y = ob[k];
+      if (x == null) { res[k] = clone(y); return; }
+      if (y == null) { res[k] = clone(x); return; }
+      const tx = (isObj(x) && Date.parse(x.at)) || 0, ty = (isObj(y) && Date.parse(y.at)) || 0;
+      const pick = clone(tx > ty ? x : ty > tx ? y : (newer === remote ? y : x));
+      if (isObj(pick) && typeof x.best === "number" && typeof y.best === "number") pick.best = Math.max(x.best, y.best);
+      res[k] = pick;
+    });
+    return res;
+  }
+
   UNION.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = union(local[k], remote[k]); });
   WEEKS.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = weekMax(local[k], remote[k]); });
+  SETS.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = union(local[k], remote[k]); });
+  KEYED.forEach(k => { if (has(local, k) || has(remote, k)) out[k] = keyed(local[k], remote[k]); });
   Object.keys(out).forEach(k => {
-    if (UNION.includes(k) || WEEKS.includes(k)) return;
+    if (UNION.includes(k) || WEEKS.includes(k) || SETS.includes(k) || KEYED.includes(k)) return;
     const a = local[k], b = remote[k];
     if (typeof a === "number" && typeof b === "number" && isFinite(a) && isFinite(b)) out[k] = Math.max(a, b);
   });
@@ -982,6 +1168,28 @@ function streakStats() {
   for (; i >= 0 && w[i]; i--) current++;
   return { best, current, weeksDone: w.filter(Boolean).length, cur };
 }
+
+// ---------- Daily streak (any activity counts) ----------
+function addDaysKey(key, n) { const [y, m, d] = key.split("-").map(Number); return dateKey(new Date(y, m - 1, d + n)); }
+// Mark today as active. The caller saves. Returns true if today was new.
+function markActivity() {
+  const k = todayKey();
+  if (state.activityDays[k]) return false;
+  state.activityDays[k] = true;
+  const keys = Object.keys(state.activityDays).sort();
+  if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(x => { delete state.activityDays[x]; });
+  return true;
+}
+function dailyStreak() {
+  const days = state.activityDays, today = todayKey();
+  let k = days[today] ? today : addDaysKey(today, -1), current = 0;
+  while (days[k]) { current++; k = addDaysKey(k, -1); }
+  let best = 0, run = 0, prev = null;
+  Object.keys(days).sort().forEach(d => { run = prev && addDaysKey(prev, 1) === d ? run + 1 : 1; prev = d; if (run > best) best = run; });
+  return { current, best: Math.max(best, current), today: !!days[today] };
+}
+const flameScale = n => (n <= 0 ? 1 : Math.min(1.6, 1 + Math.log2(n + 1) * 0.15));
+const flameTier = n => (n >= 7 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0);
 
 const BADGE_RULES = {
   "First Blood": () => Object.keys(state.completedSteps).length > 0,
@@ -1152,6 +1360,107 @@ function confetti(count) {
   })(start);
 }
 
+// Small particle burst at a screen point (skipped with reduced motion).
+function burst(x, y, n) {
+  if (reducedMotion()) return;
+  const colors = ["#34d399", "#ffd166", "#22d3ee", "#7c5cff", "#ff8a3d"];
+  for (let i = 0; i < (n || 12); i++) {
+    const a = (Math.PI * 2 * i) / (n || 12) + Math.random() * 0.5, dist = 26 + Math.random() * 30;
+    const s = document.createElement("span");
+    s.className = "spark"; s.setAttribute("aria-hidden", "true");
+    s.style.setProperty("--x", x + "px"); s.style.setProperty("--y", y + "px");
+    s.style.setProperty("--dx", Math.cos(a) * dist + "px"); s.style.setProperty("--dy", Math.sin(a) * dist + "px");
+    s.style.background = colors[i % colors.length];
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+}
+function burstAt(el, n) { if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+
+// "+XP" flies from where it was earned to the level bar in the header.
+function flyXp(fromEl, text) {
+  const bar = $("#hudXpBar");
+  if (reducedMotion() || !bar || !document.body.animate) return;
+  const r = fromEl && document.contains(fromEl) ? fromEl.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+  const t = bar.getBoundingClientRect(), x1 = t.left + t.width * 0.6, y1 = t.top + t.height / 2;
+  const el = document.createElement("div");
+  el.className = "xp-fly"; el.textContent = text; el.setAttribute("aria-hidden", "true");
+  document.body.appendChild(el);
+  const at = (x, y, s) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
+  const anim = el.animate([
+    { transform: at(x0, y0, 0.5), opacity: 0 },
+    { transform: at(x0, y0 - 30, 1.25), opacity: 1, offset: 0.22 },
+    { transform: at(x1, y1, 0.55), opacity: 0.95, offset: 0.92 },
+    { transform: at(x1, y1, 0.4), opacity: 0 },
+  ], { duration: 1150, easing: "cubic-bezier(.45,0,.3,1)" });
+  const done = () => {
+    el.remove();
+    const hud = $("#hud"); hud.classList.remove("bump"); void hud.offsetWidth; hud.classList.add("bump");
+    burst(x1, y1, 10);
+  };
+  anim.onfinish = done;
+  anim.oncancel = () => el.remove();
+}
+
+const K_SEEN_UNLOCKS = STORAGE_KEY + ":seenUnlocks"; // device-only: which world unlocks were celebrated
+const Fx = {
+  pendingTicks: [],
+  queueTicks(num, idxs) { if (idxs && idxs.length) this.pendingTicks.push({ num, idxs }); },
+  // Runs after every render: animates fresh to-do ticks and world unlocks.
+  afterRender(name, arg) {
+    const ticks = this.pendingTicks; this.pendingTicks = [];
+    if (name === "quest" && !reducedMotion()) {
+      ticks.filter(t => t.num === arg).forEach(t => t.idxs.forEach((i, j) => {
+        const inp = document.getElementById(`sub-${t.num}-${i}`);
+        if (!inp) return;
+        inp.classList.add("just");
+        setTimeout(() => burstAt(inp, 12), 60 + j * 90);
+      }));
+    }
+    if (name === "map" || name === "today") this.checkUnlocks();
+  },
+  checkUnlocks() {
+    const now = WORLDS.filter(worldUnlocked).map(w => w.num);
+    let seen = null;
+    try { seen = JSON.parse(lsGet(K_SEEN_UNLOCKS) || "null"); } catch (e) { seen = null; }
+    lsSet(K_SEEN_UNLOCKS, JSON.stringify(now));
+    if (!Array.isArray(seen)) return; // first run: remember, don't celebrate old unlocks
+    const fresh = now.filter(n => !seen.includes(n));
+    if (!fresh.length) return;
+    Sound.play("badge");
+    fresh.forEach((n, i) => {
+      const el = document.querySelector(`[data-world="${n}"]`);
+      if (el) { el.classList.add("unlock-pop"); setTimeout(() => burstAt(el, 18), 300 + i * 200); }
+    });
+    if (!reducedMotion()) confetti(90);
+    const w = WORLDS[fresh[fresh.length - 1] - 1];
+    toast({ icon: w.emoji, kicker: "World unlocked!", title: `World ${w.num}: ${w.world}`, sub: "New quests are open.", href: `#/world/${w.num}` });
+  },
+};
+
+// SVG progress ring with content in the middle.
+function ringHtml(frac, size, inner, extraCls) {
+  frac = Math.max(0, Math.min(1, frac || 0));
+  const sw = Math.max(4, Math.round(size * 0.08)), r = (size - sw) / 2, c = 2 * Math.PI * r, mid = size / 2;
+  const cls = `ring ${frac >= 1 ? "complete" : ""} ${frac === 0 ? "zero" : ""} ${extraCls || ""}`;
+  return `<span class="${cls}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true" focusable="false">
+    <circle class="rb" cx="${mid}" cy="${mid}" r="${r.toFixed(2)}" stroke-width="${sw}"/>
+    <circle class="rf" cx="${mid}" cy="${mid}" r="${r.toFixed(2)}" stroke-width="${sw}" stroke-dasharray="${c.toFixed(2)}" style="stroke-dashoffset:${(c * (1 - frac)).toFixed(2)};--c:${c.toFixed(2)}"/></svg>${inner}</span>`;
+}
+
+// =====================================================================
+// THEME (device setting, not part of synced progress)
+// =====================================================================
+const K_THEME = STORAGE_KEY + ":theme";
+const currentTheme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+function setTheme(t) {
+  if (t === "light") document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+  lsSet(K_THEME, t === "light" ? "light" : null);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = t === "light" ? "#f3f4fb" : "#0c0f1d";
+}
+
 // =====================================================================
 // MODALS
 // =====================================================================
@@ -1265,10 +1574,13 @@ function updateHUD(o) {
     $("#hudXpText").textContent = text;
   }
   hudShownXp = xp;
-  const st = streakStats();
-  $("#hudStreakNum").textContent = st.current;
-  $("#hudStreak").classList.toggle("on", st.current > 0);
-  $("#hudStreak").setAttribute("aria-label", `Application streak: ${st.current} week${st.current === 1 ? "" : "s"}. Open streak`);
+  const st = streakStats(), ds = dailyStreak(), chip = $("#hudStreak"), tier = flameTier(ds.current);
+  $("#hudStreakNum").textContent = ds.current;
+  chip.classList.toggle("on", ds.current > 0);
+  chip.classList.toggle("t2", tier === 2);
+  chip.classList.toggle("t3", tier === 3);
+  chip.style.setProperty("--fs", flameScale(ds.current).toFixed(2));
+  chip.setAttribute("aria-label", `Daily streak: ${ds.current} day${ds.current === 1 ? "" : "s"}. Application streak: ${st.current} week${st.current === 1 ? "" : "s"}. Open streak`);
   const bc = Object.keys(state.badges).length;
   $("#hudBadgeNum").textContent = bc;
   $("#hudBadges").setAttribute("aria-label", `${bc} of ${BADGES.length} badges. Open trophy room`);
@@ -1290,6 +1602,7 @@ function updateNavDots() {
     a.appendChild(d);
   };
   add("rewards", claimableCount(), "rewards ready to claim");
+  add("today", Learn.dueList().length, "reviews due");
 }
 
 // =====================================================================
@@ -1361,7 +1674,7 @@ function viewMap() {
     const side = x < 180 ? "right" : "left";
     const labelPos = side === "right" ? `left:${pct(x + 58, 360)}` : `right:${pct(360 - x + 58, 360)}`;
     return `<button type="button" class="node ${cls}" style="left:${pct(x, 360)};top:${pct(y, 710)};--p:${Math.round(worldProgress(w) * 100)}"
-        data-action="go" data-href="#/world/${w.num}" aria-label="World ${w.num}: ${esc(w.world)}. ${status}.">
+        data-action="go" data-href="#/world/${w.num}" data-world="${w.num}" aria-label="World ${w.num}: ${esc(w.world)}. ${status}.">
         <span class="face" aria-hidden="true">${w.emoji}</span>
         ${complete ? `<span class="tick" aria-hidden="true">✓</span>` : !unlocked ? `<span class="lock" aria-hidden="true">🔒</span>` : ""}
       </button>
@@ -1431,7 +1744,7 @@ function viewWorld(n) {
     ${backBtn("#/map", "Map")}
     <div class="card">
       <div class="world-hero">
-        <div class="world-emoji" aria-hidden="true">${w.emoji}</div>
+        ${ringHtml(done / total, 96, `<span class="world-emoji" aria-hidden="true">${w.emoji}</span>`)}
         <div><div class="eyebrow">World ${w.num} · ${esc(w.weeks)}</div><h1 tabindex="-1">${esc(w.world)}</h1><p>${esc(w.quest)} · ${esc(w.focus)}</p></div>
       </div>
       <div class="progress" role="progressbar" aria-label="World progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div style="width:${done / total * 100}%"></div></div>
@@ -1495,6 +1808,7 @@ function viewQuest(num) {
       <div class="done-when"><p>${fmt(s.doneWhen)}</p></div>
       ${cps.length ? Tutor.sectionHtml(s.num) : ""}
       ${res}${tmpl}
+      ${notesHtml(s.num)}
       <div class="builds"><span aria-hidden="true">${w.boss.emoji}</span><span>Builds toward Boss ${w.num}: ${esc(w.boss.name)}</span></div>
       <div class="qfooter">${footer}</div>
     </article>
@@ -1535,6 +1849,7 @@ function viewBoss(n) {
   return `<section class="screen">
     ${backBtn(`#/world/${w.num}`, `World ${w.num} · ${w.world}`)}
     ${arena}
+    ${worldUnlocked(w) ? bossQuizHtml(w) : ""}
     <div class="card">${info}<div style="margin-top:16px">${action}</div></div>
   </section>`;
 }
@@ -1597,7 +1912,10 @@ function viewStreak() {
   else mainBtn = `<button type="button" class="btn fire xl" id="appliedBtn" data-action="toggle-week" data-i="${cur}" aria-pressed="false">🔥 I applied this week</button>`;
   const ws = inRange ? weekStart(cur) : null;
   return `<section class="screen">
-    <div class="page-head"><h1 tabindex="-1">🔥 Application streak</h1><p>${inRange ? `This is week ${cur + 1} of 12 (${shortDate(ws)} – ${shortDate(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 6))}).` : "12 weeks, starting Mon, Dec 7, 2026."} A week counts when you send at least one application.</p></div>
+    <div class="page-head"><h1 tabindex="-1">🔥 Streaks</h1><p>Your daily learning streak, plus the weekly application streak.</p></div>
+    ${dailyStreakCard()}
+    <h2 class="section-title">Weekly application streak</h2>
+    <p class="small muted" style="margin:-4px 4px 10px">${inRange ? `This is week ${cur + 1} of 12 (${shortDate(ws)} – ${shortDate(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 6))}).` : "12 weeks, starting Mon, Dec 7, 2026."} A week counts when you send at least one application.</p>
     <div class="card">
       <div class="flames">${slots}</div>
       <div class="stat-row">
@@ -1611,6 +1929,23 @@ function viewStreak() {
   </section>`;
 }
 
+function dailyStreakCard() {
+  const ds = dailyStreak(), today = todayKey();
+  const dots = Array.from({ length: 14 }, (_, i) => {
+    const k = addDaysKey(today, i - 13);
+    return `<span class="day-dot ${state.activityDays[k] ? "on" : ""} ${i === 13 ? "today" : ""}" title="${esc(niceDate(k + "T12:00:00"))}"></span>`;
+  }).join("");
+  return `<div class="card">
+    <div class="row" style="flex-wrap:nowrap">
+      <span class="big-flame ${ds.current ? "" : "off"}" style="--fs:${flameScale(ds.current).toFixed(2)}" aria-hidden="true">🔥</span>
+      <div style="min-width:0"><div style="font-size:22px;font-weight:900">${ds.current} day${ds.current === 1 ? "" : "s"} in a row</div>
+        <div class="small muted">${ds.today ? "Today counts. Nice." : ds.current ? "Do one small thing today to keep it going." : "Do one small thing today to start a streak."} Best: ${ds.best} day${ds.best === 1 ? "" : "s"}.</div></div>
+    </div>
+    <div class="day-dots" role="img" aria-label="Activity over the last 14 days: ${Object.keys(state.activityDays).filter(k => k > addDaysKey(today, -14)).length} active days">${dots}</div>
+    <p class="small muted" style="margin:10px 0 0">Counts any day you pass a checkpoint, tick a to-do, do a review or flashcards, practice an interview question, or complete a quest. The flame grows as the streak gets longer.</p>
+  </div>`;
+}
+
 function viewToday() {
   ensureDaily();
   const now = new Date(), dow = now.getDay();
@@ -1622,9 +1957,36 @@ function viewToday() {
   }).join("");
   const doneCount = DAILY_QUESTS.filter(q => state.daily.checks[q.id]).length;
   const rhythm = RHYTHM.map(r => `<tr class="${r.days.includes(dow) ? "today" : ""}"><td>${esc(r.when)}${r.days.includes(dow) && r.days.length < 7 ? ' <span class="sr-only">(today)</span>' : ""}</td><td>${esc(r.what)}</td><td style="white-space:nowrap">${esc(r.time)}</td></tr>`).join("");
+  const due = Learn.dueList(), nextDue = Learn.nextDue(), deckN = Learn.deckIds().length;
+  const ds = dailyStreak(), st = streakStats();
+  const reviewCard = `<section class="card" aria-labelledby="rvTitle">
+      <div class="row"><h2 id="rvTitle" style="font-size:18px;font-weight:900">📚 Reviews due today</h2><span class="spacer"></span><span class="chip ${due.length ? "warn" : ""}">${due.length}</span></div>
+      ${due.length
+        ? `<ul class="due-list">${due.slice(0, 3).map(id => `<li>${esc(shortText(CHECKPOINT_BY_ID[id].prompt, 95))}</li>`).join("")}${due.length > 3 ? `<li class="muted">+${due.length - 3} more</li>` : ""}</ul>
+           <button type="button" class="btn primary xl" data-action="go" data-href="#/review">Start review (${due.length}) ▶</button>`
+        : `<p class="muted" style="margin:8px 0 0">${nextDue ? `Nothing due today. Next review: ${esc(niceDate(nextDue + "T12:00:00"))}.` : "When you pass a checkpoint with the tutor, it comes back for a quick review after about 1, 3, 7 and 16 days."}</p>`}
+    </section>`;
+  const worlds = WORLDS.map(w => {
+    const unlocked = worldUnlocked(w), done = worldStepsDone(w) + (bossBeaten(w.num) ? 1 : 0), total = w.steps.length + 1;
+    return `<button type="button" class="wring ${unlocked ? "" : "locked"}" data-action="go" data-href="#/world/${w.num}" data-world="${w.num}" aria-label="World ${w.num}: ${esc(w.world)}. ${unlocked ? `${done} of ${total} quests done` : "Locked"}.">
+      ${ringHtml(done / total, 56, `<span aria-hidden="true">${unlocked ? w.emoji : "🔒"}</span>`)}<span class="wl" aria-hidden="true">World ${w.num}<br>${done}/${total}</span></button>`;
+  }).join("");
   return `<section class="screen">
     <div class="page-head"><h1 tabindex="-1">☀️ Today</h1><p>${esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}</p></div>
     ${nextMoveCard()}
+    ${reviewCard}
+    <div class="stat-row">
+      <div class="stat"><b><span aria-hidden="true">🔥</span> ${ds.current}</b><span>Day streak</span></div>
+      <div class="stat"><b>${ds.best}</b><span>Best days</span></div>
+      <div class="stat"><b>${st.current}</b><span>Apply weeks</span></div>
+    </div>
+    <div class="tiles">
+      <button type="button" class="tile" data-action="go" data-href="#/flashcards"><span class="tn" aria-hidden="true">🃏</span><span><b>Flashcards</b></span><span class="tl">${deckN} card${deckN === 1 ? "" : "s"}</span></button>
+      <button type="button" class="tile" data-action="go" data-href="#/interview"><span class="tn" aria-hidden="true">🎤</span><span><b>Interview mode</b></span><span class="tl">${INTERVIEW_QS.length} IAM questions</span></button>
+      <button type="button" class="tile" data-action="go" data-href="#/map"><span class="tn" aria-hidden="true">🗺️</span><span><b>World map</b></span><span class="tl">All worlds and quests</span></button>
+    </div>
+    <h2 class="section-title">Worlds</h2>
+    <div class="world-rings">${worlds}</div>
     <h2 class="section-title">Daily quests (optional) · ${doneCount}/${DAILY_QUESTS.length}</h2>
     <div class="card">${items}<p class="small muted" style="margin:12px 0 0">Small extras. They don't add XP, they just keep you moving. They reset every day.</p></div>
     <h2 class="section-title">Your weekly rhythm</h2>
@@ -1644,7 +2006,16 @@ function viewMore() {
       <label for="nameInput" style="font-weight:800;display:block;margin-bottom:8px">Player name</label>
       <div class="field"><input type="text" id="nameInput" maxlength="30" value="${esc(state.playerName)}" autocomplete="off"><button type="button" class="btn primary" data-action="save-name">Save</button></div>
       <div class="row" style="margin-top:14px"><span>Sound effects</span><span class="spacer"></span><button type="button" class="btn sm" data-action="toggle-mute" aria-pressed="${!state.muted}">${state.muted ? "🔇 Off" : "🔊 On"}</button></div>
+      <div class="row" style="margin-top:10px"><span>Theme</span><span class="spacer"></span><button type="button" class="btn sm" id="themeBtn" data-action="theme" aria-label="Theme: ${currentTheme()}. Switch to ${currentTheme() === "light" ? "dark" : "light"}">${currentTheme() === "light" ? "☀️ Light" : "🌙 Dark"}</button></div>
+      <p class="small muted" style="margin:8px 0 0">The theme is remembered on this device.</p>
     </div>
+
+    <h2 class="section-title">Practice</h2>
+    <div class="card"><div class="row">
+      <button type="button" class="btn" data-action="go" data-href="#/review">📚 Reviews (${Learn.dueList().length} due)</button>
+      <button type="button" class="btn" data-action="go" data-href="#/flashcards">🃏 Flashcards</button>
+      <button type="button" class="btn" data-action="go" data-href="#/interview">🎤 Interview mode</button>
+    </div></div>
 
     <h2 class="section-title">Cloud sync (phone + laptop)</h2>
     <div class="card" id="syncPanel">${Sync.panelHtml()}</div>
@@ -1681,9 +2052,9 @@ function viewNotFound() {
 // =====================================================================
 function parseRoute() {
   // A sign-in link returns with auth data in the hash; show the map while sync reads it.
-  if (AUTH_HASH_RE.test(location.hash)) return { name: "map", arg: undefined };
+  if (AUTH_HASH_RE.test(location.hash)) return { name: "today", arg: undefined };
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  return { name: parts[0] || "map", arg: parts[1] };
+  return { name: parts[0] || "today", arg: parts[1] };
 }
 
 let lastRouteKey = null;
@@ -1697,6 +2068,8 @@ function render() {
   const activeId = activeEl && activeEl.id;
   let selStart = null, selEnd = null, taScroll = 0;
   try { if (activeEl && /^(TEXTAREA|INPUT)$/.test(activeEl.tagName) && typeof activeEl.selectionStart === "number") { selStart = activeEl.selectionStart; selEnd = activeEl.selectionEnd; taScroll = activeEl.scrollTop; } } catch (e) { /* type without selection */ }
+  if (routeChanged) Practice.onRoute(r.name, r.arg);
+  if (r.name === "today" || r.name === "review" || r.name === "flashcards") Learn.syncFromCloud(false);
   let html;
   switch (r.name) {
     case "map": html = viewMap(); break;
@@ -1708,11 +2081,14 @@ function render() {
     case "streak": html = viewStreak(); break;
     case "today": html = viewToday(); break;
     case "more": html = viewMore(); break;
+    case "review": html = viewReview(); break;
+    case "flashcards": html = viewFlashcards(); break;
+    case "interview": html = viewInterview(); break;
     default: html = viewNotFound();
   }
   const main = $("#main");
   main.innerHTML = html;
-  const tabFor = { map: "map", world: "map", quest: "map", boss: "map", today: "today", streak: "streak", trophies: "trophies", rewards: "rewards", more: "more" }[r.name];
+  const tabFor = { map: "map", world: "map", quest: "map", boss: "map", today: "today", review: "today", flashcards: "today", interview: "today", streak: "streak", trophies: "trophies", rewards: "rewards", more: "more" }[r.name];
   document.querySelectorAll(".tab").forEach(t => { if (t.dataset.tab === tabFor) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
   if (routeChanged) {
     window.scrollTo(0, 0);
@@ -1730,6 +2106,7 @@ function render() {
     }
   }
   updateNavDots();
+  Fx.afterRender(r.name, r.arg);
 }
 
 // =====================================================================
@@ -1740,9 +2117,12 @@ function completeStep(num, btn) {
   const s = STEP_BY_NUM[num];
   if (!s || !worldUnlocked(s.world)) return;
   const prevXp = totalXp();
+  const before = state.subtasks[num] || [];
+  Fx.queueTicks(num, s.do.map((_, i) => i).filter(i => !before[i]));
   state.completedSteps[num] = nowIso();
   state.subtasks[num] = s.do.map(() => true);
-  popFrom(btn, `+${s.xp} XP`);
+  markActivity();
+  flyXp(btn, `+${s.xp} XP`);
   Sound.play("complete");
   if (!reducedMotion()) confetti(60);
   render();
@@ -1820,8 +2200,9 @@ function defeatBoss(n) {
     Sound.play("victory");
     const prevXp = totalXp();
     state.bossesBeaten[String(n)] = nowIso();
+    markActivity();
     save();
-    popFrom(sprite, `+${b.xp} XP`);
+    flyXp(sprite, `+${b.xp} XP`);
     confetti(160);
     setTimeout(() => {
       bossFighting = false;
@@ -1851,6 +2232,7 @@ function toggleWeek(i, el) {
   const prevXp = totalXp();
   state.streakWeeks[i] = !state.streakWeeks[i];
   const on = state.streakWeeks[i];
+  if (on) markActivity();
   Sound.play(on ? "flame" : "uncheck");
   render();
   if (on) {
@@ -1863,8 +2245,9 @@ function toggleWeek(i, el) {
 
 function setDaily(id, on) {
   ensureDaily();
-  if (on) state.daily.checks[id] = true; else delete state.daily.checks[id];
+  if (on) { state.daily.checks[id] = true; markActivity(); } else delete state.daily.checks[id];
   save();
+  updateHUD();
   Sound.play(on ? "check" : "uncheck");
   const all = DAILY_QUESTS.every(q => state.daily.checks[q.id]);
   render();
@@ -2071,7 +2454,7 @@ const Sync = (() => {
   // Remove sign-in data from the address bar once Supabase has read it.
   function cleanAuthHash() {
     if (AUTH_HASH_RE.test(location.hash)) {
-      history.replaceState(null, "", location.pathname + location.search + "#/map");
+      history.replaceState(null, "", location.pathname + location.search + "#/today");
       render();
     }
   }
@@ -2348,6 +2731,8 @@ const Tutor = (() => {
       if (myGen !== gen) return;
       const seen = new Set(rows.map(r => String(r.id)));
       answers[num] = newestFirst(rows.concat((localRows[num] || []).filter(r => !seen.has(String(r.id)))));
+      Learn.absorbRows(answers[num]);
+      if (anyPassed(num)) tickTodos(num, passedCpIds(num));
     }, () => { if (myGen === gen) loadErr[num] = true; })
       .finally(() => { if (myGen !== gen) return; loading[num] = false; rerender(num); });
   }
@@ -2359,6 +2744,7 @@ const Tutor = (() => {
     return { passed: cps.filter(cp => rows.some(a => a.checkpoint_id === cp.id && a.verdict === "pass")).length, total: cps.length };
   }
   const questPassed = num => !!answers[num] && questPassedByTutor(num, answers[num], CHECKPOINTS_BY_QUEST);
+  const anyPassed = num => (answers[num] || []).some(a => a && a.verdict === "pass");
 
   // ---------- Calling the function ----------
   async function callCoach(body) {
@@ -2389,13 +2775,14 @@ const Tutor = (() => {
   const errorFrom = res => ({ error: mapCoachError(res.status, res.data && res.data.error, res.data && res.data.retry_after_minutes), code: (res.data && res.data.error) || (res.status === 401 ? "sign_in_required" : "") });
 
   // ---------- Check an answer ----------
-  async function check(cpId) {
+  // answerOverride: text from another screen (Interview mode); otherwise the quest's textarea.
+  async function check(cpId, answerOverride) {
     const cp = CHECKPOINT_BY_ID[cpId];
     if (!cp || checking[cpId]) return;
     const num = cp.quest_id;
     if (!signedIn()) { toast({ kind: "info", icon: "🔑", title: "Sign in under More to use the tutor" }); return; }
-    const taId = "cpa-" + cpId, el = document.getElementById(taId);
-    const answer = ((el ? el.value : drafts[taId]) || "").trim();
+    const taId = "cpa-" + cpId, el = typeof answerOverride === "string" ? null : document.getElementById(taId);
+    const answer = (typeof answerOverride === "string" ? answerOverride : ((el ? el.value : drafts[taId]) || "")).trim();
     if (!answer) { toast({ kind: "info", icon: "✍️", title: "Write your answer first" }); if (el) el.focus(); return; }
     checking[cpId] = true; results[cpId] = null;
     rerender(num);
@@ -2407,7 +2794,7 @@ const Tutor = (() => {
     if (!res.ok || !VERDICT_UI[d.verdict]) {
       results[cpId] = res.ok ? { error: mapCoachError(502, "tutor_bad_response") } : errorFrom(res);
       rerender(num);
-      return;
+      return results[cpId];
     }
     const saved = d.saved !== false;
     const r = { verdict: d.verdict, feedback: String(d.feedback || ""), next_hint: String(d.next_hint || ""), saved, at: d.created_at || nowIso() };
@@ -2418,9 +2805,49 @@ const Tutor = (() => {
       if (answers[num]) answers[num].unshift(row);
     }
     if (r.verdict === "pass") Sound.play("check");
-    if (r.verdict === "pass" && saved && maybeComplete(num, cpId)) return;
+    if (r.verdict === "pass" && saved) Learn.onPass(cpId, answer, r.at, true);
+    if (r.verdict === "pass") tickTodos(num, [cpId]);
+    if (r.verdict === "pass") updateHUD();
+    if (r.verdict === "pass" && saved && maybeComplete(num, cpId)) return r;
     rerender(num);
+    return r;
   }
+
+  // A passed checkpoint ticks that quest's optional to-dos (never unticks anything).
+  // Which optional to-dos (0-based) each checkpoint covers.
+  const CP_TODOS = {
+    "1.1-c1": [0, 1], "1.1-c2": [2],
+    "1.2-c1": [0, 1],
+    "1.3-c1": [0, 1],
+    "1.4-c1": [0, 1], "1.4-c2": [2],
+    "2.1-c1": [2], "2.1-c2": [2], "2.1-c3": [2],
+    "2.2-c1": [0], "2.2-c2": [1],
+    "2.3-c1": [0], "2.3-c2": [1],
+    "3.1-c1": [0], "3.1-c2": [1],
+    "3.2-c1": [2], "3.2-c2": [0],
+    "3.3-c1": [0, 1],
+    "3.4-c1": [0, 1, 2],
+    "3.5-c1": [0, 1],
+    "4.1-c1": [0], "4.1-c2": [1],
+    "4.2-c1": [0, 1],
+    "4.3-c1": [0, 1],
+    "4.4-c1": [0], "4.4-c2": [1],
+  };
+  function tickTodos(num, cpIds) {
+    const s = STEP_BY_NUM[num];
+    if (!s) return;
+    const idx = new Set();
+    (cpIds || []).forEach(id => (CP_TODOS[id] || []).forEach(i => { if (i < s.do.length) idx.add(i); }));
+    if (!idx.size) return;
+    const arr = s.do.map((_, i) => !!(state.subtasks[num] || [])[i]);
+    const fresh = [...idx].filter(i => !arr[i]).sort((a, b) => a - b);
+    if (!fresh.length) return;
+    fresh.forEach(i => { arr[i] = true; });
+    state.subtasks[num] = arr;
+    Fx.queueTicks(num, fresh);
+    save();
+  }
+  const passedCpIds = num => [...new Set((answers[num] || []).filter(a => a && a.verdict === "pass").map(a => a.checkpoint_id))];
 
   // Signed in + every checkpoint passed → complete the quest like completeStep does.
   function maybeComplete(num, cpId) {
@@ -2477,7 +2904,7 @@ const Tutor = (() => {
   function checkpointHtml(cp, i, total, on, rows) {
     const id = cp.id, taId = "cpa-" + id, busy = !!checking[id], res = results[id];
     const mine = rows.filter(a => a.checkpoint_id === id);
-    const passed = mine.some(a => a.verdict === "pass");
+    const passed = mine.some(a => a.verdict === "pass") || !!state.passedAnswers[id];
     const shownLatest = res ? res.saved : !!mine.length;
     const earlier = shownLatest ? mine.slice(1) : mine;
     let result = "";
@@ -2499,6 +2926,7 @@ const Tutor = (() => {
       </div>
       ${hints[id] ? `<div class="tutor-hint">💡 ${esc(cp.hint)}</div>` : ""}
       ${result}
+      ${passed ? sayCardHtml(id) : ""}
       ${open && earlier.length ? `<ul class="earlier">${earlier.map(a => `<li><div class="cp-head">${badge(a.verdict)}<span class="tutor-when">${esc(when(a.created_at))}</span></div>
         <p class="tutor-text">${esc(a.answer || "")}</p>${a.feedback ? `<p class="tutor-text tutor-next">${esc(a.feedback)}</p>` : ""}</li>`).join("")}</ul>` : ""}
     </div>`;
@@ -2549,11 +2977,542 @@ const Tutor = (() => {
   const toggleHint = id => { const cp = CHECKPOINT_BY_ID[id]; if (!cp) return; hints[id] = !hints[id]; rerender(cp.quest_id); };
   const toggleEarlier = id => { const cp = CHECKPOINT_BY_ID[id]; if (!cp) return; earlierOpen[id] = !earlierOpen[id]; rerender(cp.quest_id); };
   const setDraft = (id, v) => { drafts[id] = v; };
+  const getDraft = id => drafts[id];
+  const clearDraft = id => { delete drafts[id]; };
   const setChatCp = (num, id) => { chatCp[num] = id; };
 
   Sync.onAuthChange(() => { reset(); rerender(); });
 
-  return { signedIn, ensureAnswers, reload, progress, questPassed, sectionHtml, check, ask, toggleHint, toggleEarlier, setDraft, setChatCp, reset };
+  return { signedIn, ensureAnswers, reload, progress, questPassed, sectionHtml, check, ask, toggleHint, toggleEarlier, setDraft, getDraft, clearDraft, setChatCp, reset, isMock: () => !!mock() };
+})();
+
+// =====================================================================
+// LEARNING: spaced review data. Works offline from state.passedAnswers;
+// when signed in, passing answers saved in Supabase (quest_answers) are pulled in too.
+// =====================================================================
+const shortText = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+const cpTitle = id => { const cp = CHECKPOINT_BY_ID[id], s = cp && STEP_BY_NUM[cp.quest_id]; return s ? `Step ${s.num} · ${s.title}` : ""; };
+
+const Learn = (() => {
+  let lastCloud = 0, cloudBusy = false;
+
+  // Record a passing answer and start its review schedule (first review 1 day after the pass).
+  // live = true for a pass that just happened: counts as activity and saves.
+  function onPass(cpId, answer, at, live) {
+    if (!CHECKPOINT_BY_ID[cpId]) return false;
+    const when = typeof at === "string" && !isNaN(Date.parse(at)) ? at : nowIso();
+    let changed = false;
+    const prev = state.passedAnswers[cpId];
+    if (typeof answer === "string" && answer.trim() && (!prev || Date.parse(when) > Date.parse(prev.at))) {
+      state.passedAnswers[cpId] = { answer: answer.slice(0, 4000), at: when };
+      changed = true;
+    }
+    if (!state.reviews[cpId]) {
+      state.reviews[cpId] = { stage: 0, due: addDaysKey(dateKey(new Date(when)), REVIEW_DAYS[0]), done: false, at: nowIso() };
+      changed = true;
+    }
+    if (live) { markActivity(); save(); changed = true; }
+    return changed;
+  }
+  // Take tutor answer rows (from Supabase or this session) and keep the latest pass per checkpoint.
+  function absorbRows(rows) {
+    const latest = {};
+    (Array.isArray(rows) ? rows : []).forEach(a => {
+      if (!a || a.verdict !== "pass" || !CHECKPOINT_BY_ID[a.checkpoint_id]) return;
+      const cur = latest[a.checkpoint_id];
+      if (!cur || (Date.parse(a.created_at) || 0) > (Date.parse(cur.created_at) || 0)) latest[a.checkpoint_id] = a;
+    });
+    let changed = false;
+    Object.keys(latest).forEach(id => { if (onPass(id, latest[id].answer, latest[id].created_at, false)) changed = true; });
+    if (changed) save();
+    return changed;
+  }
+  async function fetchPasses() {
+    const m = window.__mockTutor;
+    if (m && m.answers) {
+      const out = [];
+      for (const q of TUTOR_QUESTIONS.quests) ((await m.answers(q.quest_id)) || []).forEach(r => out.push(r));
+      return out;
+    }
+    const c = Sync.getClient();
+    if (!c || !Sync.isSignedIn()) return [];
+    // Same table and columns the tutor already reads; row-level security limits it to this user.
+    const { data, error } = await c.from("quest_answers").select("checkpoint_id, answer, verdict, created_at")
+      .eq("verdict", "pass").order("created_at", { ascending: false }).limit(1000);
+    if (error) throw error;
+    return data || [];
+  }
+  async function syncFromCloud(force) {
+    if (cloudBusy || !Tutor.signedIn()) return;
+    if (!force && Date.now() - lastCloud < 60000) return;
+    cloudBusy = true; lastCloud = Date.now();
+    try {
+      if (absorbRows(await fetchPasses())) {
+        updateNavDots();
+        if (["today", "review", "flashcards", "interview"].includes(parseRoute().name) && !bossFighting) render();
+      }
+    } catch (e) { /* offline or not allowed: local data still works */ }
+    finally { cloudBusy = false; }
+  }
+  const valid = id => !!CHECKPOINT_BY_ID[id];
+  const dueList = () => Object.keys(state.reviews)
+    .filter(id => valid(id) && !state.reviews[id].done && state.reviews[id].due && state.reviews[id].due <= todayKey())
+    .sort((a, b) => (state.reviews[a].due < state.reviews[b].due ? -1 : state.reviews[a].due > state.reviews[b].due ? 1 : a < b ? -1 : 1));
+  const nextDue = () => Object.keys(state.reviews).filter(id => valid(id) && !state.reviews[id].done && state.reviews[id].due > todayKey())
+    .map(id => state.reviews[id].due).sort()[0] || null;
+  const deckIds = () => Object.keys(state.passedAnswers).filter(valid);
+  // Got it: move to the next gap (1 → 3 → 7 → 16 days, then mastered). Needs practice: back to 1 day.
+  function grade(id, got) {
+    const r = state.reviews[id];
+    if (!r) return;
+    if (got) {
+      r.stage = Math.min(r.stage + 1, REVIEW_DAYS.length);
+      if (r.stage >= REVIEW_DAYS.length) { r.done = true; r.due = null; }
+      else r.due = addDaysKey(todayKey(), REVIEW_DAYS[r.stage]);
+    } else {
+      r.stage = 0; r.done = false; r.due = addDaysKey(todayKey(), REVIEW_DAYS[0]);
+    }
+    r.at = nowIso();
+    markActivity();
+    save();
+  }
+  Sync.onAuthChange(u => { if (u) setTimeout(() => syncFromCloud(true), 300); });
+  return { onPass, absorbRows, syncFromCloud, dueList, nextDue, deckIds, grade };
+})();
+
+// Interview questions: IAM checkpoints (graded with their rubric) plus general entry-level questions.
+const INTERVIEW_QS = [
+  { id: "4.4-c1", cp: "4.4-c1", topic: "MFA troubleshooting" },
+  { id: "4.4-c2", cp: "4.4-c2", topic: "STAR story" },
+  { id: "3.2-c1", cp: "3.2-c1", topic: "Users, groups, guests" },
+  { id: "g-jml", topic: "Joiner-mover-leaver",
+    q: "What does joiner-mover-leaver mean, and what would you do at each stage in Entra ID / Active Directory?",
+    sample: "Joiner: create the account (ideally from HR data), add it to role-based groups so the person has the right apps and licenses on day one, and have them register MFA. Mover: when someone changes role, add the new role's access and remove the old access, so permissions don't pile up. Leaver: on the last day, disable the account, revoke sessions, remove group memberships and licenses, hand over the mailbox and files, and collect devices. Automate it from the HR system where possible, and review access regularly.",
+    points: ["Joiner: account + role-based groups + MFA registration", "Mover: add new access AND remove old access", "Leaver: disable, revoke sessions, remove access and licenses, hand over data", "Automation and regular reviews"] },
+  { id: "g-lp", topic: "Least privilege",
+    q: "What is least privilege, and how would you apply it as an IAM admin?",
+    sample: "Least privilege means each person gets only the access they need for their job, for only as long as they need it. For example, a help desk tech gets Helpdesk Administrator or Password Administrator, not Global Administrator. It limits the damage from mistakes or a stolen account. I'd use role-based groups, scoped admin roles or administrative units, PIM for just-in-time admin access, and regular access reviews.",
+    points: ["Only the access needed, only for as long as needed", "A concrete example (e.g. Helpdesk Admin instead of Global Admin)", "Why: limits damage from mistakes or compromised accounts", "Tools: scoped roles, PIM, access reviews"] },
+  { id: "g-groups", topic: "Security groups vs roles",
+    q: "What's the difference between a security group and a Microsoft Entra admin role?",
+    sample: "A security group is a collection of users or devices used to give access to resources: apps, files, SharePoint sites, licenses, or as a target for Conditional Access. An Entra role, like User Administrator or Helpdesk Administrator, gives permissions to manage Entra itself. A group answers 'what can these people use?'; a role answers 'what can this person administer?'. You can assign roles to role-assignable groups, but they're still different things. Microsoft 365 groups are different again: they add a shared mailbox, calendar and Teams.",
+    points: ["Group = access to resources (apps, files, licenses)", "Role = permissions to administer Entra / Microsoft 365", "Example of each", "Bonus: role-assignable groups, Microsoft 365 groups"] },
+  { id: "g-ca", topic: "Conditional Access basics",
+    q: "Explain Conditional Access to someone non-technical, then give one policy you'd create.",
+    sample: "Conditional Access is Entra's if-then rule engine for sign-ins: if a sign-in matches certain conditions, then apply a control. Conditions include the user or group, the app, location or IP, device platform or compliance, and sign-in risk. Controls are block, or allow with requirements like MFA or a compliant device. Example policy: require MFA for all admin roles, and block legacy authentication. I'd test new policies in report-only mode first and exclude break-glass accounts. It needs Entra ID P1 licensing.",
+    points: ["If (signals: user, app, location, device, risk) then (block / require MFA / compliant device)", "One concrete policy", "Report-only mode before turning it on", "Exclude break-glass (emergency) accounts"] },
+  { id: "g-sspr", topic: "SSPR",
+    q: "What is self-service password reset (SSPR), and what do you need to set it up?",
+    sample: "SSPR lets users reset their own password or unlock their account after proving who they are with registered methods, like the Microsoft Authenticator app, a phone number or an email address. It cuts help desk tickets. Admins choose which users it's enabled for, how many methods are required (one or two), and which methods are allowed, and users must register their methods. In hybrid setups with on-prem AD, you need password writeback (through Entra Connect or Cloud Sync) so the new password goes back to AD.",
+    points: ["Users reset/unlock themselves after verifying with registered methods", "Admin choices: who's enabled, number of methods, which methods", "Users must register methods", "Hybrid: password writeback"] },
+  { id: "g-pim", topic: "PIM basics",
+    q: "What is Privileged Identity Management (PIM), and why would a company use it?",
+    sample: "PIM gives just-in-time admin access. Instead of being a permanent Global Administrator, a person is made eligible for a role and activates it only when needed, for a limited time, with MFA, a reason, and optionally an approver. Activations are logged and you can run access reviews on who holds roles. It reduces standing admin access, so a stolen account can do less damage. It needs Entra ID P2 or Entra ID Governance.",
+    points: ["Eligible vs active (permanent) role assignments", "Activate when needed: time limit, MFA, justification, approval", "Audit logs and access reviews", "Why: less standing privilege"] },
+  { id: "g-mfa", topic: "MFA methods",
+    q: "Which MFA methods are strongest, which are weakest, and why?",
+    sample: "Strongest are phishing-resistant methods: FIDO2 security keys, passkeys, Windows Hello for Business and certificate-based authentication, because they're tied to the real site and can't be replayed through a fake login page. Microsoft Authenticator with number matching is a good middle ground. SMS and voice calls are weakest because of SIM swapping and interception. I'd move users to Authenticator or passkeys and use Conditional Access authentication strengths to require phishing-resistant MFA for admins.",
+    points: ["Phishing-resistant: FIDO2, passkeys, Windows Hello, certificates", "Authenticator with number matching in the middle", "SMS/voice weakest (SIM swap, interception)", "How you'd enforce it (authentication strengths)"] },
+  { id: "g-reviews", topic: "Access reviews",
+    q: "What are access reviews and when would you use them?",
+    sample: "Access reviews ask owners, managers or the users themselves to confirm on a schedule that people still need their access to a group, an app or a role. Reviewers approve or deny, and denied access can be removed automatically when the review ends. They're great for guest users, privileged roles and sensitive apps, and they give auditors evidence. They're part of Entra ID Governance (P2).",
+    points: ["Regular re-confirmation of access to groups, apps or roles", "Who reviews: owners, managers, self", "Auto-remove denied access", "Use cases: guests, admin roles, audits"] },
+  { id: "g-lockout", topic: "Account lockouts",
+    q: "A user's account keeps getting locked out. How do you find the cause?",
+    sample: "First find the source. In on-prem AD, look for event ID 4740 on the domain controllers (the PDC emulator gets them all); it shows the computer the bad passwords came from. Common causes: an old password saved in a phone's mail app, a mapped drive, a scheduled task or service running as that user, or a disconnected remote session. In Entra, check the sign-in logs for the lockout error and the IP and app; Smart Lockout may be blocking attempts from an attacker. Fix the source, unlock the account, and reset the password if it might be compromised.",
+    points: ["Find the source first (event 4740 / caller computer, or Entra sign-in logs)", "Common causes: saved old password on phone, mapped drive, service or task", "Consider an attack (Smart Lockout)", "Fix the source, unlock, reset if compromised"] },
+  { id: "g-guest", topic: "Guest access",
+    q: "A contractor from another company needs access to one app for three months. How would you set that up?",
+    sample: "Invite them as a B2B guest in Entra, so they sign in with their own account and we don't manage their password. Add them to a group that grants only that app. Require MFA for guests with Conditional Access, and make the access expire: an access package in entitlement management with an end date works well. Include guests in regular access reviews so access is removed when the project ends.",
+    points: ["B2B guest invite (they use their own identity)", "Least privilege: a group for just that app", "MFA for guests", "Expiry and access reviews"] },
+].map(q => (q.cp ? Object.assign({ q: CHECKPOINT_BY_ID[q.cp].prompt }, q) : q));
+
+// =====================================================================
+// PRACTICE SCREENS: Review, Flashcards, Boss quiz, Interview, Say it out loud, Notes
+// =====================================================================
+function viewReview() { return Practice.reviewHtml(); }
+function viewFlashcards() { return Practice.flashHtml(); }
+function viewInterview() { return Practice.interviewHtml(); }
+function bossQuizHtml(w) { return Practice.bossQuizHtml(w); }
+function sayCardHtml(id) { return Practice.sayCardHtml(id); }
+function notesHtml(num) { return Practice.notesHtml(num); }
+
+const Practice = (() => {
+  let rv = null, fc = null, bq = {}, timer = null, rec = null;
+  const iv = { i: 0, phase: "answer", timed: false, endAt: null, busy: false, result: null };
+  const noteTimers = {};
+  const draft = id => Tutor.getDraft(id) || "";
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const focusHeading = () => { const h = $("#main h1"); if (h) h.focus({ preventScroll: true }); };
+
+  function onRoute(name) {
+    flushNotes();
+    if (name === "review") rv = null;
+    if (name === "flashcards") fc = null;
+    if (name === "boss") bq = {};
+    if (name !== "interview") stopTimer();
+  }
+
+  // The answer key: his earlier passing answer, the rubric and the hint (never the tutor's example answer).
+  function revealHtml(id) {
+    const cp = CHECKPOINT_BY_ID[id], pa = state.passedAnswers[id];
+    return `<div class="reveal">
+      <h3>Your earlier passing answer</h3>
+      ${pa ? `<p class="mine">${esc(pa.answer)}</p><p class="small muted" style="margin:4px 0 0">Passed ${esc(niceDate(pa.at))}</p>`
+           : `<p class="small muted" style="margin:0">${Tutor.signedIn() ? "You haven't passed this checkpoint yet, so there's no earlier answer. Use the points below." : "No passing answer saved on this device. Sign in to load answers you passed before, or use the points below."}</p>`}
+      <h3>What a good answer covers</h3><ul>${cp.rubric.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <h3>Hint</h3><p style="margin:0">💡 ${esc(cp.hint)}</p>
+    </div>`;
+  }
+
+  // ---------- Spaced review ----------
+  function reviewHtml() {
+    if (!rv || !rv.ids.length) rv = { ids: Learn.dueList(), i: 0, phase: "answer", got: 0, practice: 0 };
+    const head = `${backBtn("#/today", "Today")}<div class="page-head"><h1 tabindex="-1">📚 Review</h1><p>Answer from memory first. Then compare with your earlier passing answer and grade yourself.</p></div>`;
+    const all = Object.keys(state.reviews).filter(id => CHECKPOINT_BY_ID[id]);
+    const mastered = all.filter(id => state.reviews[id].done).length;
+    const stats = `<p class="small muted" style="margin:14px 0 0">${all.length} checkpoint${all.length === 1 ? "" : "s"} in your review plan · ${mastered} mastered (all four reviews done).</p>`;
+    const links = `<div class="row" style="margin-top:12px"><button type="button" class="btn" data-action="go" data-href="#/flashcards">🃏 Flashcards</button><button type="button" class="btn" data-action="go" data-href="#/today">☀️ Today</button></div>`;
+    if (!rv.ids.length) {
+      const nd = Learn.nextDue();
+      return `<section class="screen">${head}<div class="card"><h2 style="font-size:20px;font-weight:900">No reviews due right now 🎉</h2>
+        <p class="muted" style="margin:8px 0 0">${nd ? `Next review: ${esc(niceDate(nd + "T12:00:00"))}.` : all.length ? "You've mastered everything in your plan so far." : "Pass a checkpoint with the tutor, and it shows up here about a day later."}</p>${links}${stats}</div></section>`;
+    }
+    if (rv.i >= rv.ids.length) {
+      return `<section class="screen">${head}<div class="card" style="text-align:center"><div style="font-size:46px" aria-hidden="true">🧠</div>
+        <h2 style="font-size:22px;font-weight:900">Reviews done!</h2><p class="muted">Got it: <strong>${rv.got}</strong> · Needs practice: <strong>${rv.practice}</strong></p>${links}${stats}</div></section>`;
+    }
+    const id = rv.ids[rv.i], cp = CHECKPOINT_BY_ID[id], r = state.reviews[id] || { stage: 0 }, taId = "rv-" + id;
+    const nextGot = r.stage + 1 >= REVIEW_DAYS.length ? "mastered, no more reviews" : `next review in ${REVIEW_DAYS[r.stage + 1]} days`;
+    return `<section class="screen">${head}<div class="card pbox">
+      <div class="row"><span class="chip">Review ${rv.i + 1} of ${rv.ids.length}</span><span class="chip">Round ${Math.min(r.stage, REVIEW_DAYS.length - 1) + 1} of ${REVIEW_DAYS.length}</span></div>
+      <p class="small muted" style="margin:10px 0 0">${esc(cpTitle(id))}</p>
+      <p class="pq">${esc(cp.prompt)}</p>
+      <label for="${taId}" class="sr-only">Your answer from memory</label>
+      <textarea id="${taId}" data-draft rows="5" maxlength="4000" placeholder="Answer from memory…" ${rv.phase === "reveal" ? "readonly" : ""}>${esc(draft(taId))}</textarea>
+      ${rv.phase === "answer"
+        ? `<div class="row"><button type="button" class="btn primary" data-action="rv-reveal">👀 Reveal my earlier answer</button></div>`
+        : `${revealHtml(id)}<p class="small muted" style="margin:12px 0 0">Got it: ${nextGot}. Needs practice: back to tomorrow.</p>
+           <div class="row"><button type="button" class="btn" data-action="rv-grade" data-g="practice">🔁 Needs practice</button><button type="button" class="btn primary" data-action="rv-grade" data-g="got">✅ Got it</button></div>`}
+      </div></section>`;
+  }
+  function rvReveal() { if (!rv) return; rv.phase = "reveal"; Sound.play("tap"); render(); }
+  function rvGrade(g) {
+    if (!rv || rv.i >= rv.ids.length) return;
+    const id = rv.ids[rv.i], got = g === "got";
+    Learn.grade(id, got);
+    if (got) rv.got++; else rv.practice++;
+    Tutor.clearDraft("rv-" + id);
+    rv.i++; rv.phase = "answer";
+    Sound.play(got ? "check" : "tap");
+    updateHUD();
+    render();
+    focusHeading();
+    if (rv.i >= rv.ids.length) { Sound.play("complete"); if (rv.got) confetti(60); }
+  }
+
+  // ---------- Flashcards ----------
+  function deck(onlyAgain) {
+    let ids = Learn.deckIds();
+    if (onlyAgain) ids = ids.filter(id => state.flash[id] && state.flash[id].r === "again");
+    const rank = id => { const f = state.flash[id]; return f ? (f.r === "again" ? 0 : 2) : 1; };
+    return shuffle(ids).sort((a, b) => rank(a) - rank(b) || (Date.parse((state.flash[a] || {}).at) || 0) - (Date.parse((state.flash[b] || {}).at) || 0));
+  }
+  function flashHtml() {
+    if (!fc) fc = { ids: deck(false), i: 0, knew: 0, again: 0 };
+    if (!fc.ids.length && Learn.deckIds().length) fc = { ids: deck(false), i: 0, knew: 0, again: 0 };
+    const head = `${backBtn("#/today", "Today")}<div class="page-head"><h1 tabindex="-1">🃏 Flashcards</h1><p>One card for each checkpoint you passed. Front: the question. Back: your latest passing answer.</p></div>`;
+    if (!fc.ids.length) {
+      return `<section class="screen">${head}<div class="card"><h2 style="font-size:20px;font-weight:900">No cards yet</h2>
+        <p class="muted">Pass a checkpoint with the tutor on any quest, and it becomes a card here.${Tutor.signedIn() ? "" : " Passed some on another device? Sign in under More to load them."}</p>
+        <div class="row"><button type="button" class="btn primary" data-action="go" data-href="${(nextMove() || {}).href || "#/map"}">Go to your next quest</button>${Tutor.signedIn() ? "" : `<button type="button" class="btn" data-action="go" data-href="#/more">Sign in</button>`}</div></div></section>`;
+    }
+    if (fc.i >= fc.ids.length) {
+      const again = deck(true).length;
+      return `<section class="screen">${head}<div class="card" style="text-align:center"><div style="font-size:46px" aria-hidden="true">🃏</div>
+        <h2 style="font-size:22px;font-weight:900">Deck done!</h2><p class="muted">Knew it: <strong>${fc.knew}</strong> · Review again: <strong>${fc.again}</strong></p>
+        <div class="row" style="justify-content:center">${again ? `<button type="button" class="btn primary" data-action="fc-restart" data-mode="again">🔁 Just the ${again} to review again</button>` : ""}<button type="button" class="btn" data-action="fc-restart" data-mode="all">🔀 Shuffle all again</button><button type="button" class="btn ghost" data-action="go" data-href="#/today">Today</button></div></div></section>`;
+    }
+    const id = fc.ids[fc.i], cp = CHECKPOINT_BY_ID[id], pa = state.passedAnswers[id], f = state.flash[id];
+    return `<section class="screen">${head}
+      <div class="row" style="margin:0 4px 10px"><span class="chip">Card ${fc.i + 1} of ${fc.ids.length}</span>${f ? `<span class="chip ${f.r === "again" ? "warn" : "good"}">Last time: ${f.r === "again" ? "review again" : "knew it"}</span>` : `<span class="chip">New</span>`}</div>
+      <div class="fc-wrap" id="fcWrap"><button type="button" class="fc" data-action="fc-flip" aria-pressed="false" aria-label="Flashcard. Tap to flip.">
+        <span class="fc-face fc-front" id="fcFront"><span class="eyebrow">Question · ${esc(cpTitle(id))}</span><span class="fc-text">${esc(cp.prompt)}</span><span class="fc-hint">Tap to see your answer</span></span>
+        <span class="fc-face fc-back" id="fcBack" aria-hidden="true"><span class="eyebrow" style="color:var(--good)">Your passing answer</span><span class="fc-text">${esc(pa ? pa.answer : "")}</span><span class="fc-hint">Tap to flip back</span></span>
+      </button></div>
+      <div class="row fc-grade" id="fcGrade"><button type="button" class="btn" data-action="fc-grade" data-g="again" tabindex="-1">🔁 Review again</button><button type="button" class="btn primary" data-action="fc-grade" data-g="knew" tabindex="-1">✅ Knew it</button></div>
+    </section>`;
+  }
+  function fcFlip() {
+    const w = $("#fcWrap");
+    if (!w) return;
+    const on = w.classList.toggle("flipped");
+    w.querySelector(".fc").setAttribute("aria-pressed", String(on));
+    $("#fcFront").setAttribute("aria-hidden", String(on));
+    $("#fcBack").setAttribute("aria-hidden", String(!on));
+    document.querySelectorAll("#fcGrade .btn").forEach(b => { b.tabIndex = on ? 0 : -1; });
+    Sound.play("tap");
+  }
+  function fcGrade(g) {
+    if (!fc || fc.i >= fc.ids.length) return;
+    const id = fc.ids[fc.i], prev = state.flash[id] || { knew: 0, again: 0 }, knew = g === "knew";
+    state.flash[id] = { r: knew ? "knew" : "again", knew: prev.knew + (knew ? 1 : 0), again: prev.again + (knew ? 0 : 1), at: nowIso() };
+    markActivity();
+    save();
+    updateHUD();
+    if (knew) fc.knew++; else fc.again++;
+    fc.i++;
+    Sound.play(knew ? "check" : "tap");
+    render();
+    focusHeading();
+    if (fc.i >= fc.ids.length && !fc.again) confetti(70);
+  }
+  function fcRestart(mode) { fc = { ids: deck(mode === "again"), i: 0, knew: 0, again: 0 }; render(); focusHeading(); }
+
+  // ---------- Boss quiz (optional, self-graded; never blocks the fight) ----------
+  function bossQuizHtml(w) {
+    const n = w.num, q = bq[n], recd = state.bossQuiz[n];
+    const title = `<h2 class="section-title" style="margin-top:0">🧠 Boss quiz · optional warm-up</h2>`;
+    if (!q) {
+      return `<div class="card" id="bossQuiz">${title}
+        <p class="muted" style="margin:0 0 12px">Up to 5 quick questions from this world's checkpoints. Answer, reveal the key, and grade yourself. It doesn't change the fight or your XP.</p>
+        ${recd ? `<p class="small" style="margin:0 0 12px">Best: <strong>${recd.best}/${recd.total}</strong> · Last: ${recd.last}/${recd.total} (${esc(niceDate(recd.at))})</p>` : ""}
+        <button type="button" class="btn primary" data-action="bq-start" data-n="${n}">Start quiz</button></div>`;
+    }
+    if (q.i >= q.ids.length) {
+      const perfect = q.score === q.ids.length;
+      return `<div class="card" id="bossQuiz">${title}<div class="score-big">${q.score} / ${q.ids.length}</div>
+        <p class="muted" style="text-align:center">${perfect ? "Perfect! The boss looks nervous." : q.score >= Math.ceil(q.ids.length * 0.6) ? "Solid. You're ready for this fight." : "Good warm-up. Review the ones you missed, then try again."}</p>
+        <div class="row" style="justify-content:center"><button type="button" class="btn primary" data-action="bq-start" data-n="${n}">🔁 Try again</button><button type="button" class="btn ghost" data-action="bq-close" data-n="${n}">Close</button></div></div>`;
+    }
+    const id = q.ids[q.i], cp = CHECKPOINT_BY_ID[id], taId = `bq-${n}-${id}`;
+    return `<div class="card pbox" id="bossQuiz">${title}
+      <div class="row" style="margin-top:0"><span class="chip">Question ${q.i + 1} of ${q.ids.length}</span><span class="chip xp">Score ${q.score}</span></div>
+      <p class="small muted" style="margin:10px 0 0">${esc(cpTitle(id))}</p>
+      <p class="pq">${esc(cp.prompt)}</p>
+      <label for="${taId}" class="sr-only">Your answer</label>
+      <textarea id="${taId}" data-draft rows="4" maxlength="4000" placeholder="Quick answer from memory…" ${q.phase === "reveal" ? "readonly" : ""}>${esc(draft(taId))}</textarea>
+      ${q.phase === "answer"
+        ? `<div class="row"><button type="button" class="btn primary" data-action="bq-reveal" data-n="${n}">👀 Reveal the key</button><button type="button" class="btn ghost sm" data-action="bq-close" data-n="${n}">Quit quiz</button></div>`
+        : `${revealHtml(id)}<div class="row"><button type="button" class="btn" data-action="bq-grade" data-n="${n}" data-g="miss">❌ Missed it</button><button type="button" class="btn primary" data-action="bq-grade" data-n="${n}" data-g="got">✅ Got it</button></div>`}
+    </div>`;
+  }
+  function bqStart(n) {
+    const w = WORLDS.find(x => x.num === n);
+    if (!w) return;
+    const ids = shuffle(w.steps.flatMap(s => (CHECKPOINTS_BY_QUEST[s.num] || []).map(c => c.id))).slice(0, 5);
+    ids.forEach(id => Tutor.clearDraft(`bq-${n}-${id}`));
+    bq[n] = { ids, i: 0, phase: "answer", score: 0 };
+    Sound.play("tap");
+    render();
+  }
+  function bqReveal(n) { if (bq[n]) { bq[n].phase = "reveal"; render(); } }
+  function bqGrade(n, g) {
+    const q = bq[n];
+    if (!q || q.i >= q.ids.length) return;
+    if (g === "got") q.score++;
+    Sound.play(g === "got" ? "hit" : "tap");
+    q.i++; q.phase = "answer";
+    if (q.i >= q.ids.length) {
+      const prev = state.bossQuiz[n];
+      state.bossQuiz[n] = { best: Math.max(prev ? prev.best : 0, q.score), total: q.ids.length, last: q.score, at: nowIso() };
+      markActivity();
+      save();
+      updateHUD();
+      Sound.play("victory");
+      if (q.score === q.ids.length) confetti(90);
+    }
+    render();
+    const box = $("#bossQuiz");
+    if (box && !reducedMotion()) box.scrollIntoView({ block: "nearest" });
+  }
+  function bqClose(n) { delete bq[n]; render(); }
+
+  // ---------- Interview mode ----------
+  const fmtClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
+  function interviewHtml() {
+    const list = INTERVIEW_QS, i = Math.max(0, Math.min(iv.i, list.length - 1)), q = list[i];
+    const taId = "iv-" + q.id, recd = state.interview[q.id], on = Tutor.signedIn();
+    const left = iv.endAt ? iv.endAt - Date.now() : 120000;
+    const timerRow = `<div class="row"><label class="chk"><input type="checkbox" id="ivTimed" data-action="iv-timed" ${iv.timed ? "checked" : ""}> ⏱ 2-minute timer</label>
+      ${iv.timed ? `<span class="timer ${iv.endAt && left <= 20000 ? "low" : ""}" id="ivClock" role="timer" aria-label="Time left">${fmtClock(left)}</span>
+        ${iv.endAt ? `<button type="button" class="btn ghost sm" data-action="iv-timer-stop">Reset</button>` : `<button type="button" class="btn sm" data-action="iv-timer-start">▶ Start timer</button>`}` : ""}</div>`;
+    let tutorBlock = "";
+    if (q.cp && iv.busy) tutorBlock = `<div class="tutor-result" role="status">🧑‍🏫 Tutor is thinking…</div>`;
+    else if (q.cp && iv.result && iv.result.cp === q.cp) {
+      const r = iv.result.r;
+      if (r.error) tutorBlock = `<div class="tutor-result err" role="alert">⚠️ ${esc(r.error)}</div>`;
+      else {
+        const label = { pass: "✅ Pass", almost: "🟡 Almost", not_yet: "🔁 Not yet" }[r.verdict] || "🔁 Not yet";
+        tutorBlock = `<div class="tutor-result ${esc(r.verdict)}" role="status"><span class="verdict ${esc(r.verdict)}">${label}</span>
+          ${r.feedback ? `<p class="tutor-text">${esc(r.feedback)}</p>` : ""}${r.next_hint ? `<p class="tutor-text tutor-next">💡 ${esc(r.next_hint)}</p>` : ""}</div>`;
+      }
+    }
+    const reveal = q.cp ? revealHtml(q.cp)
+      : `<div class="reveal"><h3>Sample answer</h3><p class="mine">${esc(q.sample)}</p><h3>Key points to hit</h3><ul>${q.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
+    const note = q.cp
+      ? (on ? `🧑‍🏫 "Check with tutor" runs the same check as Step ${esc(CHECKPOINT_BY_ID[q.cp].quest_id)}: it's saved as an attempt on that checkpoint, and a Pass counts there too.`
+            : `Sign in under More to have the tutor check this one, or compare with the answer key.`)
+      : `Self-graded: compare with the sample answer. Your answer stays on this device.`;
+    return `<section class="screen">${backBtn("#/today", "Today")}
+      <div class="page-head"><h1 tabindex="-1">🎤 Interview mode</h1><p>Entry-level IAM and Entra questions. Answer like you're in the room: short, clear, one example.</p></div>
+      <div class="card pbox">
+        <label for="ivPick" class="small muted" style="display:block;margin-bottom:6px">Question</label>
+        <select id="ivPick" data-action="iv-pick">${list.map((x, k) => `<option value="${k}" ${k === i ? "selected" : ""}>${state.interview[x.id] ? "✓ " : ""}${k + 1}. ${esc(x.topic)}</option>`).join("")}</select>
+        ${timerRow}
+        <div class="row"><span class="chip">${i + 1} of ${list.length}</span><span class="chip ${q.cp ? "fde" : "job"}">${q.cp ? `Checkpoint ${esc(q.cp)}` : "General"}</span>${recd ? `<span class="chip ${recd.r === "good" ? "good" : "warn"}">Last: ${recd.r === "good" ? "nailed it" : "needs practice"}</span>` : ""}</div>
+        <p class="pq">${esc(q.q)}</p>
+        <label for="${taId}" class="sr-only">Your answer</label>
+        <textarea id="${taId}" data-draft rows="6" maxlength="4000" placeholder="Type your answer as you'd say it…">${esc(draft(taId))}</textarea>
+        <div class="row">
+          ${iv.phase === "answer" ? `<button type="button" class="btn primary" data-action="iv-reveal">👀 ${q.cp ? "Reveal answer key" : "Reveal sample answer"}</button>` : ""}
+          ${q.cp && on ? `<button type="button" class="btn" data-action="iv-tutor" ${iv.busy ? "disabled" : ""}>${iv.busy ? "Tutor is thinking…" : "🧑‍🏫 Check with tutor"}</button>` : ""}
+        </div>
+        ${tutorBlock}
+        ${iv.phase === "reveal" ? `${reveal}<div class="row"><button type="button" class="btn" data-action="iv-grade" data-g="practice">🔁 Needs practice</button><button type="button" class="btn primary" data-action="iv-grade" data-g="good">✅ Nailed it</button></div>` : ""}
+        <p class="small muted" style="margin:12px 0 0">${note}</p>
+      </div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn" data-action="iv-move" data-d="-1">◀ Previous</button><button type="button" class="btn" data-action="iv-move" data-d="rand">🔀 Random</button><span class="spacer"></span><button type="button" class="btn primary" data-action="iv-move" data-d="1">Next ▶</button></div>
+    </section>`;
+  }
+  function stopTimer() { clearInterval(timer); timer = null; iv.endAt = null; }
+  function tick() {
+    const left = iv.endAt ? iv.endAt - Date.now() : 0, el = $("#ivClock");
+    if (el) { el.textContent = fmtClock(left); el.classList.toggle("low", left <= 20000); }
+    if (left <= 0) {
+      clearInterval(timer); timer = null;
+      Sound.play("uncheck");
+      toast({ kind: "info", icon: "⏰", title: "Time's up", sub: "Finish your sentence, then reveal the answer." });
+    }
+  }
+  function ivTimerStart() { stopTimer(); iv.endAt = Date.now() + 120000; timer = setInterval(tick, 250); Sound.play("tap"); render(); }
+  function ivTimerStop() { stopTimer(); render(); }
+  function ivTimed(on) { iv.timed = !!on; if (!on) stopTimer(); render(); }
+  function ivPick(i) { if (isNaN(i)) return; iv.i = i; iv.phase = "answer"; iv.result = null; stopTimer(); render(); }
+  function ivMove(d) {
+    const n = INTERVIEW_QS.length;
+    if (d === "rand") { let k = iv.i; if (n > 1) while (k === iv.i) k = Math.floor(Math.random() * n); iv.i = k; }
+    else iv.i = (iv.i + Number(d) + n) % n;
+    iv.phase = "answer"; iv.result = null; stopTimer();
+    Sound.play("tap");
+    render();
+    focusHeading();
+  }
+  function ivReveal() { iv.phase = "reveal"; clearInterval(timer); timer = null; Sound.play("tap"); render(); }
+  function ivGrade(g) {
+    const q = INTERVIEW_QS[iv.i], prev = state.interview[q.id];
+    state.interview[q.id] = { r: g === "good" ? "good" : "practice", n: (prev ? prev.n : 0) + 1, at: nowIso() };
+    markActivity();
+    save();
+    updateHUD();
+    Sound.play(g === "good" ? "check" : "tap");
+    toast({ kind: "info", icon: g === "good" ? "🎤" : "🔁", title: g === "good" ? "Nice answer" : "Marked for practice", sub: "On to the next question." });
+    ivMove(1);
+  }
+  async function ivTutor() {
+    const q = INTERVIEW_QS[iv.i];
+    if (!q.cp || iv.busy) return;
+    const text = (Tutor.getDraft("iv-" + q.id) || "").trim();
+    if (!text) { toast({ kind: "info", icon: "✍️", title: "Write your answer first" }); return; }
+    iv.busy = true; iv.result = null;
+    render();
+    let r;
+    try { r = await Tutor.check(q.cp, text); } catch (e) { r = null; }
+    iv.busy = false;
+    iv.result = { cp: q.cp, r: r || { error: "The tutor couldn't answer just now. Try again." } };
+    if (r && r.verdict === "pass") {
+      const prev = state.interview[q.id];
+      state.interview[q.id] = { r: "good", n: (prev ? prev.n : 0) + 1, at: nowIso() };
+      markActivity();
+      save();
+      updateHUD();
+    }
+    if (parseRoute().name === "interview") render();
+  }
+
+  // ---------- Say it out loud ----------
+  const speechCtor = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  function sayCardHtml(id) {
+    const did = state.spoken[id], sr = !!speechCtor(), tid = "say-" + id, txt = draft(tid);
+    return `<div class="say-card" id="saycard-${id}">
+      <div class="cp-head"><strong>🗣️ Explain it out loud</strong>${did ? `<span class="chip good">✓ Practiced ${did.n > 1 ? did.n + "× · " : ""}${esc(niceDate(did.at))}</span>` : ""}</div>
+      <p>An interviewer asks you this. Say your answer out loud in 30–60 seconds, in plain words, like you're explaining it to a hiring manager. Nothing is recorded.</p>
+      <div class="row"><button type="button" class="btn ${did ? "" : "primary"} sm" data-action="said-it" data-cp="${id}">${did ? "🗣️ I said it again" : "✅ I said it"}</button>
+        ${sr ? `<button type="button" class="btn ghost sm" id="saylisten-${id}" data-action="say-listen" data-cp="${id}">${rec && rec.cpId === id ? "⏹ Stop listening" : "🎙️ Transcribe (optional)"}</button>` : ""}</div>
+      <details ${txt ? "open" : ""}><summary>${sr ? "See transcript or type it instead" : "Type what you'd say (optional)"}</summary>
+        <label for="${tid}" class="sr-only">What you said</label><textarea id="${tid}" data-draft rows="3" maxlength="4000" placeholder="Optional: the key points you said.">${esc(txt)}</textarea></details>
+    </div>`;
+  }
+  function saidIt(id, btn) {
+    if (!CHECKPOINT_BY_ID[id]) return;
+    const prev = state.spoken[id];
+    state.spoken[id] = { n: (prev ? prev.n : 0) + 1, at: nowIso() };
+    markActivity();
+    save();
+    updateHUD();
+    Sound.play("check");
+    burstAt(btn, 14);
+    toast({ kind: "info", icon: "🗣️", title: "Practiced out loud", sub: "Saying it makes it stick for interviews." });
+    render();
+  }
+  // Optional speech-to-text. Only starts when he taps it, so the mic is never required.
+  function listen(id) {
+    if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } return; }
+    const SR = speechCtor();
+    if (!SR) return;
+    try { rec = new SR(); } catch (e) { rec = null; return; }
+    rec.cpId = id;
+    rec.lang = "en-US"; rec.interimResults = false; rec.continuous = true;
+    const label = t => { const b = document.getElementById("saylisten-" + id); if (b) b.textContent = t; };
+    rec.onresult = e => {
+      let t = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
+      if (!t.trim()) return;
+      const tid = "say-" + id, cur = Tutor.getDraft(tid) || "", v = (cur.trim() ? cur.trimEnd() + " " : "") + t.trim();
+      Tutor.setDraft(tid, v);
+      const ta = document.getElementById(tid);
+      if (ta) { ta.value = v; const d = ta.closest("details"); if (d) d.open = true; }
+    };
+    rec.onerror = () => toast({ kind: "info", icon: "🎙️", title: "Couldn't use the microphone", sub: "No problem. Just say it out loud, or type it instead." });
+    rec.onend = () => { rec = null; label("🎙️ Transcribe (optional)"); };
+    try { rec.start(); label("⏹ Stop listening"); } catch (e) { rec = null; }
+  }
+
+  // ---------- Notes per quest ----------
+  function notesHtml(num) {
+    const id = "note-" + num, d = Tutor.getDraft(id), saved = state.notes[num];
+    const text = d !== undefined ? d : (saved ? saved.text : "");
+    return `<h2>📝 My notes</h2>
+      <label for="${id}" class="sr-only">My notes for step ${esc(num)}</label>
+      <textarea id="${id}" class="note-box" data-draft data-note="${esc(num)}" rows="4" maxlength="5000" placeholder="Personal takeaways, links, things to remember…">${esc(text)}</textarea>
+      <p class="small muted" style="margin:6px 0 0" id="noteStatus-${esc(num)}" aria-live="polite">${saved ? `Saved · ${esc(niceDate(saved.at))}` : "Saves automatically as you type."}</p>`;
+  }
+  function noteTyped(num) {
+    clearTimeout(noteTimers[num]);
+    const st = document.getElementById("noteStatus-" + num);
+    if (st) st.textContent = "Saving…";
+    noteTimers[num] = setTimeout(() => noteCommit(num), 700);
+  }
+  function noteCommit(num) {
+    clearTimeout(noteTimers[num]); delete noteTimers[num];
+    const id = "note-" + num, v = Tutor.getDraft(id);
+    if (v === undefined || !STEP_BY_NUM[num]) return;
+    const text = v.slice(0, 5000), prev = state.notes[num];
+    if (text.trim()) { if (!prev || prev.text !== text) state.notes[num] = { text, at: nowIso() }; }
+    else delete state.notes[num];
+    save();
+    Tutor.clearDraft(id);
+    const st = document.getElementById("noteStatus-" + num);
+    if (st) st.textContent = text.trim() ? "Saved ✓" : "Notes cleared.";
+  }
+  function flushNotes() { Object.keys(noteTimers).forEach(noteCommit); }
+
+  return {
+    onRoute, reviewHtml, rvReveal, rvGrade, flashHtml, fcFlip, fcGrade, fcRestart,
+    bossQuizHtml, bqStart, bqReveal, bqGrade, bqClose,
+    interviewHtml, ivTimerStart, ivTimerStop, ivTimed, ivPick, ivMove, ivReveal, ivGrade, ivTutor,
+    sayCardHtml, saidIt, listen, notesHtml, noteTyped, flushNotes, stopTimer,
+  };
 })();
 
 // =====================================================================
@@ -2587,6 +3546,24 @@ document.addEventListener("click", e => {
     case "tutor-earlier": Tutor.toggleEarlier(el.dataset.cp); break;
     case "tutor-send": Tutor.ask(el.dataset.num); break;
     case "tutor-reload": Tutor.reload(el.dataset.num); break;
+    case "theme": setTheme(currentTheme() === "light" ? "dark" : "light"); Sound.play("tap"); render(); break;
+    case "rv-reveal": Practice.rvReveal(); break;
+    case "rv-grade": Practice.rvGrade(el.dataset.g); break;
+    case "fc-flip": Practice.fcFlip(); break;
+    case "fc-grade": Practice.fcGrade(el.dataset.g); break;
+    case "fc-restart": Practice.fcRestart(el.dataset.mode); break;
+    case "bq-start": Practice.bqStart(parseInt(el.dataset.n, 10)); break;
+    case "bq-reveal": Practice.bqReveal(parseInt(el.dataset.n, 10)); break;
+    case "bq-grade": Practice.bqGrade(parseInt(el.dataset.n, 10), el.dataset.g); break;
+    case "bq-close": Practice.bqClose(parseInt(el.dataset.n, 10)); break;
+    case "iv-move": Practice.ivMove(el.dataset.d); break;
+    case "iv-reveal": Practice.ivReveal(); break;
+    case "iv-grade": Practice.ivGrade(el.dataset.g); break;
+    case "iv-tutor": Practice.ivTutor(); break;
+    case "iv-timer-start": Practice.ivTimerStart(); break;
+    case "iv-timer-stop": Practice.ivTimerStop(); break;
+    case "said-it": Practice.saidIt(el.dataset.cp, el); break;
+    case "say-listen": Practice.listen(el.dataset.cp); break;
   }
 });
 
@@ -2594,6 +3571,7 @@ document.addEventListener("click", e => {
 document.addEventListener("input", e => {
   const el = e.target;
   if (el && el.id && el.dataset && "draft" in el.dataset) Tutor.setDraft(el.id, el.value);
+  if (el && el.dataset && el.dataset.note) Practice.noteTyped(el.dataset.note);
 });
 
 document.addEventListener("change", e => {
@@ -2606,7 +3584,9 @@ document.addEventListener("change", e => {
     const arr = state.subtasks[num] ? state.subtasks[num].slice() : s.do.map(() => false);
     arr[i] = el.checked;
     state.subtasks[num] = arr;
+    if (el.checked) { markActivity(); Fx.queueTicks(num, [i]); }
     save();
+    updateHUD();
     Sound.play(el.checked ? "check" : "uncheck");
     render();
     if (el.checked && arr.every(Boolean) && !stepDone(num)) {
@@ -2614,6 +3594,10 @@ document.addEventListener("change", e => {
     }
   } else if (a === "daily") {
     setDaily(el.dataset.id, el.checked);
+  } else if (a === "iv-pick") {
+    Practice.ivPick(parseInt(el.value, 10));
+  } else if (a === "iv-timed") {
+    Practice.ivTimed(el.checked);
   } else if (a === "tutor-cp") {
     Tutor.setChatCp(el.dataset.num, el.value);
   } else if (a === "boss-confirm") {
@@ -2645,8 +3629,9 @@ window.addEventListener("hashchange", render);
 window.addEventListener("storage", e => {
   if (e.key === STORAGE_KEY) { state = load(); lastSavedJson = e.newValue; hudShownXp = null; updateHUD(); render(); }
 });
-function checkNewDay() { if (ensureDaily()) { updateNavDots(); const n = parseRoute().name; if (n === "today" || n === "map") render(); } }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNewDay(); });
+function checkNewDay() { if (ensureDaily()) { updateNavDots(); const n = parseRoute().name; if (n === "today" || n === "map" || n === "review") render(); } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNewDay(); else Practice.flushNotes(); });
+window.addEventListener("pagehide", () => Practice.flushNotes());
 setInterval(checkNewDay, 60000);
 
 // =====================================================================
@@ -2655,7 +3640,7 @@ setInterval(checkNewDay, 60000);
 syncBadges();
 save();
 updateHUD();
-if (!location.hash) history.replaceState(null, "", "#/map");
+if (!location.hash) history.replaceState(null, "", "#/today");
 render();
 if (!state.onboarded) setTimeout(showWelcome, 350);
 (function authLinkError() {
