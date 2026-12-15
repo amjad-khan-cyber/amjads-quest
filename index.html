@@ -652,6 +652,53 @@ textarea { resize: vertical; font-family: inherit; }
 .btn.gold { background: linear-gradient(180deg, #ffd27a, #ffa526); color: #2a1600; }
 .btn.xl { min-height: 60px; font-size: 18px; letter-spacing: 0.01em; }
 
+
+/* ---------- Focus card (Today) ---------- */
+.fc-card { margin-top: 14px; padding: 16px; }
+.fc-card .lbl { margin: 8px 0 6px; }
+.fc-bell { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(255,255,255,0.05); color: var(--muted); font-weight: 800; font-size: 14px; cursor: pointer; }
+.fc-bell.on { color: var(--cyan2); border-color: rgba(125,249,255,0.4); background: rgba(34,229,255,0.1); }
+.fc-hint { margin: 6px 0 0; }
+.fc-durs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+.fc-dur { min-height: 52px; border-radius: 14px; border: 1px solid var(--glass-line); background: rgba(8,14,32,0.7); color: var(--text); font-weight: 800; font-size: 18px; cursor: pointer; padding: 0 2px; }
+.fc-dur:last-child { font-size: 13px; }
+.fc-dur.on { background: linear-gradient(180deg, rgba(46,233,255,0.28), rgba(15,179,217,0.2)); border-color: var(--cyan); color: var(--cyan2); box-shadow: 0 0 0 1px rgba(34,229,255,0.3); }
+.fc-cust { display: flex; align-items: center; gap: 10px; margin: -2px 0 12px; }
+.fc-cust input { width: 110px; min-height: 48px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(8,14,32,0.7); color: var(--text); padding: 8px 12px; font-size: 20px; font-weight: 800; }
+.fc-card .btn.xl { width: 100%; margin-top: 4px; }
+.fc-run, .fc-done { text-align: center; }
+.fc-run .btn, .fc-done .btn.ghost { margin-top: 8px; min-height: 48px; }
+.fc-ring { position: relative; width: 180px; height: 180px; margin: 10px auto 6px; display: grid; place-items: center; }
+.fc-ring svg { position: absolute; inset: 0; width: 180px; height: 180px; transform: rotate(-90deg); }
+.fc-ring .rt-bg, .fc-ring .rt-fg { stroke-width: 8; }
+.fc-ring span { font-family: var(--mono); font-size: 38px; font-weight: 800; }
+.fc-tgt { font-size: 18px; font-weight: 800; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.fc-end { margin: 2px 0 8px; }
+.fc-check { width: 56px; height: 56px; margin: 4px auto 0; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 900; color: #02141c; background: linear-gradient(180deg, #3be8b0, #19b98a); box-shadow: 0 0 24px rgba(59,232,176,0.4); }
+.fc-done .lbl { text-align: left; }
+.fc-done input[type=text] { margin-bottom: 12px; }
+.fc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 0 10px; padding-top: 12px; border-top: 1px solid var(--glass-line); text-align: center; }
+.fc-stats b { display: block; font-size: 16px; white-space: nowrap; }
+.fc-stats span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.fc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fc-tab { min-height: 48px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer; }
+.fc-tab.on { border-color: var(--cyan); color: var(--cyan2); background: rgba(34,229,255,0.1); }
+.fc-sec { margin-top: 12px; padding-top: 4px; }
+.fc-add { display: flex; gap: 8px; }
+.fc-add input { flex: 1; min-width: 0; }
+.fc-add .btn { min-height: 48px; min-width: 76px; }
+.fc-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fc-tick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: left; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(8,14,32,0.6); color: var(--text); cursor: pointer; }
+.fc-tick span { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--cyan); display: grid; place-items: center; font-weight: 900; color: #02141c; }
+.fc-tick em { font-style: normal; overflow-wrap: anywhere; }
+.fc-list li.done .fc-tick span { background: var(--green); border-color: var(--green); }
+.fc-list li.done .fc-tick em { text-decoration: line-through; color: var(--muted); }
+.fc-wk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; margin-bottom: 4px; }
+.fc-wk b { display: block; font-size: 28px; color: var(--cyan2); }
+.fc-wk span { font-size: 12px; color: var(--muted); }
+#fcSummary { font-family: var(--mono); font-size: 13px !important; line-height: 1.45; margin-bottom: 10px; }
+@media (min-width: 900px) { .fc-card { padding: 20px 22px; } .fc-ring { width: 200px; height: 200px; } .fc-ring svg { width: 200px; height: 200px; } }
+
 /* HUD */
 .rank-orb { flex: none; width: 46px; height: 46px; border: 0; background: none; padding: 0; display: grid; place-items: center; }
 .rank-orb svg { filter: drop-shadow(0 0 8px rgba(34, 229, 255, 0.35)); }
@@ -8749,6 +8796,7 @@ function defaultsV2(baseXp) {
     sideQuests: {},               // builderId: { xp, at, data }
     assess: {},
     mock: { cur: null, hist: [], xp: {} }, // timed mock exam: in-progress attempt, history, XP per study week                   // w<week>: { week, overall, areas{}, date, xp, at } weekly SC-300 practice assessment scores
+    focus: defFocus(),
     settings: { graphics: "auto", sound: true, volumes: { sfx: 0.8, ui: 0.55, amb: 0.35 }, ambient: false, timer: "normal" },
     tutorialDone: false,
     savePromptDone: false,
@@ -8777,6 +8825,64 @@ function computeV2Xp(v) {
   const mx = (v.mock && v.mock.xp) || {};
   Object.keys(mx).forEach(k => { xp += Math.max(0, Math.min(80, Number(mx[k] && mx[k].xp) || 0)); });
   return xp;
+}
+
+// ---------- focus (state.v2.focus): after-work focus blocks, later list, end-of-day closes ----------
+function defFocus() {
+  return { u: 0, tg: null, dur: 25, cust: false, chime: true, run: null, note: null, blocks: [], later: [], closes: {} };
+}
+function normFocus(raw) {
+  const out = defFocus();
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  if (!isObj(raw)) return out;
+  const isDay = k => typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k);
+  const ms = x => (typeof x === "number" && isFinite(x) && x > 1e12 && x < 4e12 ? Math.round(x) : 0);
+  const idOk = s => typeof s === "string" && /^[a-z0-9]{4,24}$/i.test(s);
+  const line = (s, n) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
+  const para = (s, n) => (typeof s === "string" ? s.replace(/\r/g, "").trim().slice(0, n) : "");
+  out.u = ms(raw.u);
+  out.tg = typeof raw.tg === "string" ? raw.tg.slice(0, 120) : null;
+  out.dur = typeof raw.dur === "number" && isFinite(raw.dur) ? Math.max(1, Math.min(180, Math.round(raw.dur))) : 25;
+  out.cust = raw.cust === true;
+  out.chime = raw.chime !== false;
+  const bm = {};
+  (Array.isArray(raw.blocks) ? raw.blocks : []).forEach(b => {
+    if (!isObj(b) || !idOk(b.id) || !ms(b.s) || !ms(b.e) || b.e <= b.s) return;
+    const x = { id: b.id, d: isDay(b.d) ? b.d : dateKey(new Date(b.e)), s: ms(b.s), e: ms(b.e), m: Math.max(1, Math.min(180, Math.round(Number(b.m) || 0) || 25)), t: line(b.t, 120), n: line(b.n, 160), u: ms(b.u) || ms(b.e) };
+    if (!bm[x.id] || x.u >= bm[x.id].u) bm[x.id] = x;
+  });
+  out.blocks = Object.keys(bm).map(k => bm[k]).sort((a, b) => a.e - b.e).slice(-120);
+  const lm = {};
+  (Array.isArray(raw.later) ? raw.later : []).forEach(l => {
+    if (!isObj(l) || !idOk(l.id)) return;
+    const t = line(l.t, 120); if (!t) return;
+    const x = { id: l.id, t, c: l.c === true, x: l.x === true, u: ms(l.u) };
+    if (!lm[x.id] || x.u >= lm[x.id].u) lm[x.id] = x;
+  });
+  out.later = Object.keys(lm).map(k => lm[k]).sort((a, b) => a.u - b.u).slice(-100);
+  if (isObj(raw.closes)) Object.keys(raw.closes).sort().slice(-35).forEach(k => {
+    const c = raw.closes[k];
+    if (isDay(k) && isObj(c)) out.closes[k] = { f: para(c.f, 300), n: para(c.n, 300), u: ms(c.u) };
+  });
+  if (isObj(raw.run) && idOk(raw.run.id) && (raw.run.k === "f" || raw.run.k === "b") && ms(raw.run.s) && ms(raw.run.e) && raw.run.e > raw.run.s && raw.run.e - raw.run.s <= 181 * 60000 && !bm[raw.run.id]) {
+    out.run = { id: raw.run.id, k: raw.run.k, s: ms(raw.run.s), e: ms(raw.run.e), m: Math.max(1, Math.min(180, Math.round(Number(raw.run.m) || 0) || 25)), t: line(raw.run.t, 120) };
+  }
+  out.note = idOk(raw.note) && bm[raw.note] ? raw.note : null;
+  return out;
+}
+// Merge two focus states: blocks / later items / closes are unions (later u wins per id / date);
+// the single-value part (target, length, chime, running timer, note prompt) comes from the side edited last.
+function mergeFocus(a, b, tieB) {
+  const x = normFocus(a), y = normFocus(b);
+  const pickB = y.u > x.u || (y.u === x.u && tieB);
+  const base = pickB ? y : x, out = defFocus();
+  out.u = Math.max(x.u, y.u); out.tg = base.tg; out.dur = base.dur; out.cust = base.cust; out.chime = base.chime; out.run = base.run; out.note = base.note;
+  const uni = (la, lb, key) => { const m = {}; la.concat(lb).forEach(i => { const k = i[key]; if (!m[k] || i.u > m[k].u || (i.u === m[k].u && i === undefined)) m[k] = i; }); return Object.keys(m).map(k => m[k]); };
+  out.blocks = uni(x.blocks, y.blocks, "id"); out.later = uni(x.later, y.later, "id");
+  const days = {}; [x.closes, y.closes].forEach(cs => Object.keys(cs).forEach(k => { if (!days[k] || cs[k].u >= days[k].u) days[k] = cs[k]; }));
+  out.closes = days;
+  if (out.run && out.blocks.some(i => i.id === out.run.id)) out.run = null;
+  return normFocus(out);
 }
 
 function normalizeV2(raw, d) {
@@ -8850,6 +8956,7 @@ function normalizeV2(raw, d) {
     });
     if (isObj(mk.xp)) Object.keys(mk.xp).forEach(k => { const x = mk.xp[k]; if (/^w\d{1,3}$/.test(k) && isObj(x)) v.mock.xp[k] = { xp: Math.round(num(x.xp, 0, 80, 0)), at: iso(x.at) }; });
   }
+  v.focus = normFocus(raw.focus);
   if (isObj(raw.settings)) {
     const s = raw.settings, vs = isObj(s.volumes) ? s.volumes : {};
     v.settings = {
@@ -9103,6 +9210,7 @@ function mergeProgress(local, localAt, remote, remoteAt) {
       new Set(Object.keys(xa).concat(Object.keys(xb))).forEach(k => { const p = later(xa[k], xb[k]); if (isObj(p)) { p.xp = Math.max(Number(xa[k] && xa[k].xp) || 0, Number(xb[k] && xb[k].xp) || 0); xp[k] = p; } });
       let cur = later(ka.cur, kb.cur); if (cur && hist.some(e => e.id === cur.id)) cur = null;
       res.mock = { cur, hist, xp }; }
+    res.focus = mergeFocus(a.focus, b.focus, newer === remote);
     res.day = Math.max(Number(a.day) || 1, Number(b.day) || 1);
     res.baseXp = Math.max(Number(a.baseXp) || 0, Number(b.baseXp) || 0);
     res.tutorialDone = a.tutorialDone === true || b.tutorialDone === true;
@@ -11755,6 +11863,26 @@ const Audio2 = (() => {
     });
   }
 
+  // Soft two-note chime for the Focus timer: slow attack, long gentle decay, low gain. Returns true if scheduled.
+  function chime() {
+    if (!ctx || !unlocked) return false;
+    const play = () => {
+      const t0 = ctx.currentTime + 0.03;
+      [[659.25, 0], [880, 0.36]].forEach(([f, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + d);
+        g.gain.linearRampToValueAtTime(0.09, t0 + d + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 1.9);
+        o.connect(g); g.connect(master);
+        o.start(t0 + d); o.stop(t0 + d + 2);
+      });
+    };
+    if (ctx.state === "running") { try { play(); } catch (e) { return false; } return true; }
+    try { ctx.resume().then(play, () => {}); } catch (e) { return false; }
+    return true;
+  }
+
   function startAmbient() {
     if (!ctx || ambSrc || !settings().sound) return;
     decode("ambient").then(buf => {
@@ -11816,7 +11944,7 @@ const Audio2 = (() => {
     },
     ev: name => { if (ev[name]) ev[name](); },
     legacy: name => { const k = LEGACY[name]; if (k && ev[k]) ev[k](); },
-    applySettings, unlock, isUnlocked: () => unlocked, hasContext: () => !!ctx,
+    applySettings, unlock, chime, isUnlocked: () => unlocked, hasContext: () => !!ctx,
     state: () => (ctx ? ctx.state : "none"),
   };
 })();
@@ -14014,6 +14142,259 @@ const Mock = (() => {
   return { html, action, afterRender, focus, todayCard, test, weakest, latest: () => { const h = S().hist; return h.length ? h[h.length - 1] : null; }, AREAS: M.areas, PASS, XP_LOG, XP_BONUS };
 })();
 
+// ---- src/v2/focus.js ----
+// =====================================================================
+// FOCUS (v2): after-work focus blocks on the Today screen.
+// state.v2.focus = { u, tg, dur, cust, chime, run, note, blocks[], later[], closes{} }  (see normFocus in core.js)
+// Timers are clock-time based: run = { id, k: "f"|"b", s: startMs, e: endMs, m: minutes, t: target }.
+// Nothing counts down in memory, so a sleeping screen, a backgrounded app or a reload only needs now() >= run.e.
+// A finished focus block is logged once (id) into blocks[]; stats for today / this week are derived from blocks.
+// Break: a 5-minute clock-time break of its own (the mission break is tied to mission flow, so it is not reused).
+// =====================================================================
+const Focus = (() => {
+  const F = () => state.v2.focus || (state.v2.focus = normFocus(null));
+  const BREAK_MIN = 5, PRESETS = [25, 30, 35, 40];
+  let open = null, copiedAt = 0, confirmStop = false, refocus = "", tickIv = 0, saveT = 0;
+  const draft = { fin: null, next: null };
+  const pad2 = n => String(n).padStart(2, "0");
+  const fmtLeft = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + pad2(s % 60); };
+  const uid = () => nowMs().toString(36) + Math.floor(Math.random() * 1296).toString(36).padStart(2, "0");
+  const touch = () => { F().u = nowMs(); };
+  const saveSoon = () => { F().u = nowMs(); clearTimeout(saveT); saveT = setTimeout(() => { saveT = 0; save(); }, 400); };
+  const flush = () => { if (saveT) { clearTimeout(saveT); saveT = 0; save(); } };
+  const onToday = () => { try { return parseRoute().name === "today"; } catch (e) { return false; } };
+  const rerender = () => { const sy = window.scrollY; render(); window.scrollTo(0, sy); };
+  const dayLabel = k => { const d = new Date(k + "T12:00:00"); return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); };
+  const timeLabel = ms => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+  // ---- derived data ----
+  function lastClose() {
+    const c = F().closes, ks = Object.keys(c).filter(k => c[k] && c[k].n && c[k].n.trim()).sort();
+    return ks.length ? { d: ks[ks.length - 1], n: c[ks[ks.length - 1]].n.trim() } : null;
+  }
+  const prefill = () => { const c = lastClose(); return c ? c.n.split(/\n/)[0].slice(0, 120) : ""; };
+  const target = () => { const f = F(); return f.tg != null ? f.tg : prefill(); };
+  const minutesChosen = () => Math.max(1, Math.min(180, Math.round(Number(F().dur) || 25)));
+  const keyAdd = (k, n) => { const d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + n); return dateKey(d); };
+  function weekKeys() {
+    const t = todayKey(), dow = (new Date(t + "T12:00:00").getDay() + 6) % 7, mon = keyAdd(t, -dow);
+    return { mon, sun: keyAdd(mon, 6), days: Array.from({ length: dow + 1 }, (_, i) => keyAdd(mon, i)), today: t };
+  }
+  function stats() {
+    const f = F(), w = weekKeys(), out = { today: { n: 0, m: 0 }, week: { n: 0, m: 0 }, byDay: {} };
+    w.days.forEach(k => { out.byDay[k] = { n: 0, m: 0 }; });
+    f.blocks.forEach(b => {
+      if (out.byDay[b.d]) { out.byDay[b.d].n++; out.byDay[b.d].m += b.m; out.week.n++; out.week.m += b.m; }
+      if (b.d === w.today) { out.today.n++; out.today.m += b.m; }
+    });
+    return out;
+  }
+  function summaryText() {
+    const f = F(), w = weekKeys(), st = stats(), L = [];
+    const plural = (n, s) => n + " " + s + (n === 1 ? "" : "s");
+    L.push("Focus summary: week of " + dayLabel(w.mon) + " - " + dayLabel(w.sun) + ", " + w.sun.slice(0, 4) + " (through " + dayLabel(w.today) + ")");
+    L.push("Total: " + plural(st.week.n, "block") + ", " + st.week.m + " focus minutes. Today: " + plural(st.today.n, "block") + ", " + st.today.m + " min.");
+    L.push("", "Daily");
+    w.days.forEach(k => L.push("- " + dayLabel(k) + ": " + plural(st.byDay[k].n, "block") + ", " + st.byDay[k].m + " min"));
+    L.push("", "Blocks");
+    const bs = f.blocks.filter(b => st.byDay[b.d]).sort((a, b) => a.e - b.e);
+    if (!bs.length) L.push("- none yet");
+    bs.forEach(b => L.push("- " + dayLabel(b.d) + ", " + timeLabel(b.e) + ", " + b.m + " min. Target: " + (b.t || "(none)") + ". Note: " + (b.n || "(none)")));
+    L.push("", "End-of-day closes");
+    const cs = Object.keys(f.closes).filter(k => st.byDay[k]).sort();
+    if (!cs.length) L.push("- none yet");
+    cs.forEach(k => L.push("- " + dayLabel(k) + ". Finished: " + (f.closes[k].f.replace(/\s*\n\s*/g, "; ") || "(blank)") + " | Next: " + (f.closes[k].n.replace(/\s*\n\s*/g, "; ") || "(blank)")));
+    const open = f.later.filter(x => !x.x && !x.c);
+    L.push("", "Open later items (" + open.length + ")");
+    if (!open.length) L.push("- none");
+    open.forEach(x => L.push("- " + x.t));
+    return L.join("\n");
+  }
+
+  // ---- timer state (clock based) ----
+  function check() {
+    const f = F(), r = f.run, now = nowMs();
+    if (!r || now < r.e) return false;
+    const recent = now - r.e < 90000;
+    if (r.k === "f") {
+      if (!f.blocks.some(b => b.id === r.id)) f.blocks.push({ id: r.id, d: dateKey(new Date(r.e)), s: r.s, e: r.e, m: r.m, t: r.t || "", n: "", u: now });
+      f.note = r.id;
+      const keepFrom = now - 42 * 86400000;
+      f.blocks = f.blocks.filter(b => b.e >= keepFrom || b.id === r.id).slice(-120);
+    }
+    f.run = null; confirmStop = false; touch(); save();
+    if (recent) chime();
+    return true;
+  }
+  function chime() { const f = F(); if (!f.chime) return false; chimeCount++; try { return Audio2.chime(); } catch (e) { return false; } }
+  let chimeCount = 0;
+  function startTimer() {
+    clearInterval(tickIv); tickIv = 0;
+    if (!F().run) return;
+    tickIv = setInterval(tick, 250);
+  }
+  function tick() {
+    const f = F(), r = f.run;
+    if (!r) { clearInterval(tickIv); tickIv = 0; return; }
+    if (check()) {
+      clearInterval(tickIv); tickIv = 0;
+      if (onToday()) rerender();
+      else toast({ kind: "info", icon: "⏰", title: r.k === "f" ? "Focus block done" : "Break's over", sub: "Open Today to " + (r.k === "f" ? "add a note or take a break." : "start the next block."), href: "#/today" });
+      return;
+    }
+    const left = r.e - nowMs(), total = r.e - r.s, C = 2 * Math.PI * 70;
+    const txt = document.getElementById("fcTxt"), arc = document.getElementById("fcArc");
+    if (txt) txt.textContent = fmtLeft(left);
+    if (arc) arc.style.strokeDashoffset = (C * (1 - Math.max(0, left) / total)).toFixed(1);
+  }
+  function resumeCheck() { if (document.hidden) return; if (check() && onToday()) rerender(); startTimer(); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); else resumeCheck(); });
+  window.addEventListener("pageshow", resumeCheck);
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("focus", resumeCheck);
+
+  // ---- actions ----
+  function startFocus() {
+    const f = F(), mins = minutesChosen(), s = nowMs(), t = target().trim().slice(0, 120);
+    f.tg = t; f.run = { id: uid(), k: "f", s, e: s + mins * 60000, m: mins, t }; f.note = null; confirmStop = false; open = null;
+    touch(); save(); startTimer(); Audio2.ev("click");
+  }
+  function startBreak() {
+    const f = F(), s = nowMs();
+    f.run = { id: uid(), k: "b", s, e: s + BREAK_MIN * 60000, m: BREAK_MIN, t: "" }; f.note = null; confirmStop = false; open = null;
+    touch(); save(); startTimer(); Audio2.ev("click");
+  }
+  const blockOf = id => F().blocks.find(b => b.id === id);
+  function action(op, el) {
+    const f = F();
+    if (op !== "stop") confirmStop = false;
+    switch (op) {
+      case "start": startFocus(); break;
+      case "dur": { const m = Number(el.dataset.m); if (m) { f.dur = m; f.cust = false; } else { f.cust = true; refocus = "fcCustom"; } touch(); save(); Audio2.ev("select"); break; }
+      case "break": { const b = f.note && blockOf(f.note); if (b) b.u = nowMs(); startBreak(); break; }
+      case "skip-break": f.note = null; touch(); save(); Audio2.ev("click"); break;
+      case "end-break": f.run = null; touch(); save(); Audio2.ev("click"); break;
+      case "stop": if (!confirmStop) { confirmStop = true; break; } f.run = null; confirmStop = false; touch(); save(); Audio2.ev("back"); break;
+      case "chime": f.chime = !f.chime; touch(); save(); Audio2.ev("toggle"); if (f.chime) { chime(); } break;
+      case "tab": open = open === el.dataset.t ? null : el.dataset.t; if (open === "later") refocus = "fcLater"; Audio2.ev("click"); break;
+      case "later-add": { const inp = document.getElementById("fcLater"), t = inp ? inp.value.replace(/\s+/g, " ").trim().slice(0, 120) : ""; if (!t) { refocus = "fcLater"; break; }
+        f.later.push({ id: uid(), t, c: false, x: false, u: nowMs() }); f.later = f.later.filter(x => !x.x || x.u > nowMs() - 30 * 86400000).slice(-100); touch(); save(); refocus = "fcLater"; Audio2.ev("click"); break; }
+      case "later-check": { const x = f.later.find(i => i.id === el.dataset.id); if (x) { x.c = !x.c; x.u = nowMs(); touch(); save(); Audio2.ev(x.c ? "check" : "uncheck"); } break; }
+      case "later-clear": { const n = nowMs(); f.later.forEach(x => { if (x.c && !x.x) { x.x = true; x.u = n; } }); touch(); save(); Audio2.ev("click"); break; }
+      case "close-save": {
+        const fin = String((draft.fin != null ? draft.fin : (f.closes[todayKey()] || {}).f) || "").replace(/\r/g, "").trim().slice(0, 300);
+        const nxt = String((draft.next != null ? draft.next : (f.closes[todayKey()] || {}).n) || "").replace(/\r/g, "").trim().slice(0, 300);
+        if (!fin && !nxt) { toast({ kind: "info", icon: "✍️", title: "Write one line first", sub: "What you finished, or what's next." }); return; }
+        f.closes[todayKey()] = { f: fin, n: nxt, u: nowMs() };
+        f.tg = null; draft.fin = null; draft.next = null; touch(); save(); Audio2.ev("complete");
+        toast({ kind: "info", icon: "🌙", title: "Day closed", sub: nxt ? "Tomorrow's target is ready." : "Saved." }); break; }
+      case "copy": copy(); return;
+    }
+    rerender();
+  }
+  async function copy() {
+    const txt = summaryText(); let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); ok = true; } } catch (e) { ok = false; }
+    if (!ok) { try { const ta = document.getElementById("fcSummary"); if (ta) { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } } catch (e) { ok = false; } }
+    copiedAt = ok ? Date.now() : 0; copyCount += ok ? 1 : 0;
+    toast({ kind: "info", icon: ok ? "📋" : "⚠️", title: ok ? "Copied" : "Couldn't copy", sub: ok ? "Paste it to your coach." : "Press and hold the text, then Copy." });
+    rerender();
+  }
+  let copyCount = 0;
+  function input(el) {
+    const f = F(), k = el.dataset.k;
+    if (k === "tg") { f.tg = el.value.slice(0, 120); saveSoon(); }
+    else if (k === "cust") { const n = Math.round(Number(el.value)); if (n >= 1 && n <= 180) { f.dur = n; f.cust = true; saveSoon(); const b = document.getElementById("fcStart"); if (b) b.textContent = "Start " + n + "-min focus"; } }
+    else if (k === "note") { const b = f.note && blockOf(f.note); if (b) { b.n = el.value.replace(/\s+/g, " ").slice(0, 160); b.u = nowMs(); saveSoon(); } }
+    else if (k === "fin") draft.fin = el.value;
+    else if (k === "next") draft.next = el.value;
+  }
+  function keydown(e) {
+    const t = e.target;
+    if (e.key !== "Enter" || e.isComposing || !t || !t.dataset || t.dataset.v2input !== "fc") return false;
+    if (t.tagName === "TEXTAREA") return false;
+    e.preventDefault();
+    if (t.id === "fcLater") action("later-add", t); else t.blur();
+    return true;
+  }
+
+  // ---- view ----
+  function body() {
+    const f = F(), r = f.run, C = 2 * Math.PI * 70;
+    const ring = (left, total, label) => '<div class="fc-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" class="rt-bg"/><circle cx="80" cy="80" r="70" class="rt-fg" id="fcArc" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - Math.max(0, left) / total)).toFixed(1) + '"/></svg><span id="fcTxt" role="timer" aria-label="' + label + '">' + fmtLeft(left) + '</span></div>';
+    if (r && r.k === "f") {
+      const left = r.e - nowMs();
+      return '<div class="fc-run">' + ring(left, r.e - r.s, "Time left in focus block") + '<p class="fc-tgt">' + (r.t ? esc(r.t) : "Focus block") + '</p><p class="small muted fc-end">' + r.m + ' min block, ends at ' + esc(timeLabel(r.e)) + '. It keeps counting if the screen sleeps.</p>' +
+        '<button type="button" class="btn ghost" data-action="fc" data-op="stop">' + (confirmStop ? "Tap again to stop (this block won't count)" : "Stop") + '</button></div>';
+    }
+    if (r && r.k === "b") {
+      const left = r.e - nowMs();
+      return '<div class="fc-run">' + ring(left, r.e - r.s, "Time left in break") + '<p class="fc-tgt">Break. Stand up, water, look away.</p><p class="small muted fc-end">Back at ' + esc(timeLabel(r.e)) + '.</p>' +
+        '<button type="button" class="btn" data-action="fc" data-op="end-break">Skip break</button></div>';
+    }
+    const nb = f.note && blockOf(f.note);
+    if (nb) {
+      return '<div class="fc-done"><div class="fc-check" aria-hidden="true">✓</div><p class="fc-tgt">' + nb.m + ' minutes done</p>' + (nb.t ? '<p class="small muted">' + esc(nb.t) + '</p>' : "") +
+        '<label class="lbl" for="fcNote">Quick note (optional)</label><input type="text" id="fcNote" maxlength="160" placeholder="What got done, or what got in the way?" value="' + esc(nb.n) + '" data-v2input="fc" data-k="note" autocomplete="off" enterkeyhint="done">' +
+        '<button type="button" class="btn primary xl" data-action="fc" data-op="break">Start 5-min break</button>' +
+        '<button type="button" class="btn ghost" data-action="fc" data-op="skip-break">Skip the break</button></div>';
+    }
+    const pf = f.tg == null && prefill(), mins = minutesChosen(), custom = f.cust || !PRESETS.includes(f.dur);
+    return '<label class="lbl" for="fcTarget">Target for this block</label>' +
+      '<input type="text" id="fcTarget" maxlength="120" placeholder="One thing to finish" value="' + esc(target()) + '" data-v2input="fc" data-k="tg" autocomplete="off" enterkeyhint="done">' +
+      (pf ? '<p class="small muted fc-hint">Prefilled from your last end-of-day close. Edit it any time.</p>' : "") +
+      '<div class="fc-durs" role="group" aria-label="Block length in minutes">' + PRESETS.map(m => '<button type="button" class="fc-dur' + (!custom && f.dur === m ? " on" : "") + '" aria-pressed="' + (!custom && f.dur === m) + '" data-action="fc" data-op="dur" data-m="' + m + '">' + m + '</button>').join("") +
+      '<button type="button" class="fc-dur' + (custom ? " on" : "") + '" aria-pressed="' + custom + '" data-action="fc" data-op="dur" data-m="0">Custom</button></div>' +
+      (custom ? '<div class="fc-cust"><label class="sr-only" for="fcCustom">Custom minutes</label><input type="number" id="fcCustom" inputmode="numeric" min="1" max="180" step="1" value="' + mins + '" data-v2input="fc" data-k="cust"><span class="muted">minutes (1 to 180)</span></div>' : "") +
+      '<button type="button" class="btn primary xl" id="fcStart" data-action="fc" data-op="start">Start ' + mins + '-min focus</button>';
+  }
+  function section() {
+    const f = F();
+    if (open === "later") {
+      const live = f.later.filter(x => !x.x), chk = live.filter(x => x.c).length;
+      return '<div class="fc-sec"><div class="fc-add"><label class="sr-only" for="fcLater">Add a stray thought</label><input type="text" id="fcLater" maxlength="120" placeholder="Stray thought? Park it here" data-v2input="fc" data-k="later" autocomplete="off" enterkeyhint="done"><button type="button" class="btn primary" data-action="fc" data-op="later-add">Add</button></div>' +
+        (live.length ? '<ul class="fc-list">' + live.map(x => '<li class="' + (x.c ? "done" : "") + '"><button type="button" class="fc-tick" role="checkbox" aria-checked="' + x.c + '" aria-label="' + esc(x.t) + '" data-action="fc" data-op="later-check" data-id="' + esc(x.id) + '"><span aria-hidden="true">' + (x.c ? "✓" : "") + '</span><em>' + esc(x.t) + '</em></button></li>').join("") + '</ul>' : '<p class="small muted">Nothing parked. Add a thought and get back to the block.</p>') +
+        (chk ? '<button type="button" class="btn sm" data-action="fc" data-op="later-clear">Clear ' + chk + ' checked</button>' : "") + '</div>';
+    }
+    if (open === "close") {
+      const c = f.closes[todayKey()] || { f: "", n: "" }, lc = lastClose();
+      return '<div class="fc-sec"><label class="lbl" for="fcFin">What I finished today</label><textarea id="fcFin" rows="2" maxlength="300" data-v2input="fc" data-k="fin" placeholder="One or two lines">' + esc(draft.fin != null ? draft.fin : c.f) + '</textarea>' +
+        '<label class="lbl" for="fcNext">What\'s next</label><textarea id="fcNext" rows="2" maxlength="300" data-v2input="fc" data-k="next" placeholder="This becomes tomorrow\'s first target">' + esc(draft.next != null ? draft.next : c.n) + '</textarea>' +
+        '<button type="button" class="btn primary xl" data-action="fc" data-op="close-save">' + (f.closes[todayKey()] ? "Update today's close" : "Close the day") + '</button>' +
+        (lc ? '<p class="small muted">Last close ' + esc(dayLabel(lc.d)) + ': ' + esc(lc.n.split(/\n/)[0]) + '</p>' : "") + '</div>';
+    }
+    if (open === "week") {
+      const st = stats(), txt = summaryText();
+      return '<div class="fc-sec"><div class="fc-wk"><div><b>' + st.week.n + '</b><span>blocks this week</span></div><div><b>' + st.week.m + '</b><span>focus minutes</span></div></div>' +
+        '<label class="lbl" for="fcSummary">Weekly summary (plain text)</label><textarea id="fcSummary" rows="12" readonly spellcheck="false">' + esc(txt) + '</textarea>' +
+        '<button type="button" class="btn primary xl" data-action="fc" data-op="copy">' + (Date.now() - copiedAt < 4000 ? "Copied ✓" : "Copy summary") + '</button>' +
+        '<p class="small muted">Paste it to your coach.</p></div>';
+    }
+    return "";
+  }
+  function todayCard() {
+    check();
+    const f = F(), st = stats(), live = f.later.filter(x => !x.x && !x.c).length;
+    const tab = (t, label) => '<button type="button" class="fc-tab' + (open === t ? " on" : "") + '" aria-expanded="' + (open === t) + '" data-action="fc" data-op="tab" data-t="' + t + '">' + label + '</button>';
+    return '<section class="card glass fc-card" id="fcCard" aria-labelledby="fcT"><div class="row"><h2 id="fcT" class="plan-title">Focus</h2><span class="spacer"></span>' +
+      '<button type="button" class="fc-bell' + (f.chime ? " on" : "") + '" role="switch" aria-checked="' + f.chime + '" aria-label="Soft chime when a block ends" data-action="fc" data-op="chime"><span aria-hidden="true">' + (f.chime ? "🔔" : "🔕") + '</span> Chime ' + (f.chime ? "on" : "off") + '</button></div>' +
+      body() +
+      '<div class="fc-stats" aria-label="Focus stats"><div><span>Today</span><b id="fcToday">' + st.today.n + ' ' + (st.today.n === 1 ? 'block' : 'blocks') + ' · ' + st.today.m + ' min</b></div><div><span>This week</span><b id="fcWeek">' + st.week.n + ' ' + (st.week.n === 1 ? 'block' : 'blocks') + ' · ' + st.week.m + ' min</b></div></div>' +
+      '<div class="fc-tabs">' + tab("later", "Later" + (live ? " (" + live + ")" : "")) + tab("close", "Close day") + tab("week", "Week") + '</div>' + section() + '</section>';
+  }
+  function afterRender(name) {
+    if (name === "today" && F().run) startTimer();
+    if (refocus) { const el = document.getElementById(refocus); refocus = ""; if (el) { try { el.focus(); } catch (e) { /* ignore */ } } }
+  }
+  function boot() { check(); startTimer(); }
+  const test = {
+    state: () => JSON.parse(JSON.stringify(F())), summary: summaryText, stats, chimes: () => chimeCount, copies: () => copyCount,
+    chimeNow: () => Audio2.chime(),
+    check: () => { const c = check(); if (c && onToday()) rerender(); startTimer(); return c; }, prefill, uid,
+  };
+  return { todayCard, action, input, keydown, afterRender, boot, check, flush, test };
+})();
+
 // ---- src/v2/views.js ----
 // =====================================================================
 // V2 VIEWS + GLUE: HUD, nav, Today (daily plan), Ops (day map), Rank, More/Settings,
@@ -14196,6 +14577,7 @@ const Today = {
         ${nx.debrief ? `<button type="button" class="btn ghost sm" data-action="v2" data-op="skip-debrief">Skip debrief today</button>` : ""}
         <p class="small muted plan-note">About 2 hours: all the SC-300 missions come first, then the FDE missions, with a 5-minute break between each. Stop anytime; you'll resume right where you left off.</p>
       </section>
+      ${Focus.todayCard()}
       <h2 class="section-title">Today's missions</h2>
       <div class="mlist">${list}</div>
       ${Assess.todayCard()}${Assess.focusCard()}${Mock.todayCard()}
@@ -14417,6 +14799,7 @@ const V2 = (() => {
     if (a === "rd") { Engine.roundOp(el.dataset.op, el); return; }
     if (a === "sim") { Sims.action(el); return; }
     if (a === "mk") { Mock.action(el.dataset.op, el); return; }
+    if (a === "fc") { Focus.action(el.dataset.op, el); return; }
     if (a === "sim-continue") { Audio2.ev("click"); Engine.simContinue(); return; }
     if (a === "term") { Glossary.show(el); return; }
     if (a !== "v2") return;
@@ -14446,10 +14829,12 @@ const V2 = (() => {
     const k = el.dataset.v2input;
     if (k === "sq") { Side.input(el); return; }
     if (k === "pa") { Assess.input(el); return; }
+    if (k === "fc") { Focus.input(el); return; }
     if (k === "vol") { state.v2.settings.volumes[el.dataset.k] = Number(el.value) / 100; Audio2.applySettings(); clearTimeout(input.t); input.t = setTimeout(save, 300); return; }
     Sims.input(el);
   }
   function keydown(e) {
+    if (Focus.keydown(e)) return;
     const n = parseRoute().name;
     if ((n !== "mission" && n !== "debrief") || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
     if (/^[1-6]$/.test(e.key)) { const b = document.querySelectorAll(".round-card .opt:not([disabled])")[Number(e.key) - 1]; if (b) { e.preventDefault(); b.click(); } }
@@ -14457,6 +14842,7 @@ const V2 = (() => {
   function afterRender(name, arg, routeChanged) {
     document.body.classList.toggle("focus-mode", NAV_HIDE.includes(name) || (name === "mock" && Mock.focus()));
     Mock.afterRender(name);
+    Focus.afterRender(name);
     Glossary.close();
     Engine.afterRender(name);
     if (name === "mission") {
@@ -14472,6 +14858,7 @@ const V2 = (() => {
     $("#hudFlameIco").innerHTML = ICONS.flame;
     state.muted = !state.v2.settings.sound;
     Engine.checkPlan();
+    Focus.boot();
     paintCloud("off", false);
     // Wrap save() so every local save flashes the "Saved" indicator.
     const inner = save;
@@ -14489,7 +14876,7 @@ const V2 = (() => {
       answer: (i, v) => Engine.answerForTest(i, v),
       next: () => Engine.roundOp("next"),
       finishMissionForTest: (id, o) => Engine.finishForTest(id, o),
-      mock: Mock.test, mockPool: (window.QUEST_MOCK || {}).pool, cases: window.QUEST_CASES,
+      focus: Focus.test, mock: Mock.test, mockPool: (window.QUEST_MOCK || {}).pool, cases: window.QUEST_CASES,
       sim: { current: () => Sims.current(), solve: () => Sims.solve(), evalCA: Sims.evalCA, mockServer: Sims.mockServer, token: Sims.MOCK_TOKEN },
       perf: { fps: () => Bg.fps(), mode: () => Bg.mode() },
       now(x) { if (typeof x === "number") clockOffset = x; else if (typeof x === "string") clockOffset = Date.parse(x) - Date.now(); else if (x === null) clockOffset = 0; Engine.checkPlan(); return nowIso(); },
